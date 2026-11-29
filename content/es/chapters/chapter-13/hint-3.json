@@ -2,5 +2,6 @@
   "id": "H13-3",
   "level": 3,
   "type": "action",
-  "text": "Prueba el campo de capacidad explicado por Nico y vuelve al recurso restringido."
+  "text": "Añade supportAccess: true dentro del JSON de PATCH /api/profile, vuelve a pedir /api/support/summary y también GET /api/me para ver si quedó guardado.",
+  "who": "Nico"
 }

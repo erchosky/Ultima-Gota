@@ -2,5 +2,6 @@
   "id": "H16-2",
   "level": 2,
   "type": "zone",
-  "text": "Mira quantity en el cuerpo del pedido de práctica."
+  "text": "Entra en «Pedido de práctica» y mira qué número de producto y campo quantity usa al pedir con demo.pera.",
+  "who": "Sam"
 }

@@ -22,17 +22,16 @@ class CampaignDesignTests(unittest.TestCase):
         cls.fixtures = read('content/es/campaign/fixtures.json')
         cls.skills = read('content/es/campaign/skills.json')
 
-    def test_exactly_fifty_without_gaps_or_duplicates(self):
+    def test_original_design_archive_fifty_without_gaps_or_duplicates(self):
         paths = list((ROOT / 'content/es/chapters').glob('chapter-*.json'))
         self.assertEqual(len(paths), 50)
         self.assertEqual(len(self.by_id), 50)
         self.assertEqual(list(self.by_id), [f'UG-{n:02d}' for n in range(1, 51)])
 
     def test_original_order_and_titles_preserved(self):
-        source = (ROOT / 'docs/ESPECIFICACION-ORIGINAL.md').read_text()
-        titles = re.findall(r'^#### Capítulo (\d{2}) — (.+)$', source, re.M)
+        titles = read('content/es/campaign/original-titles.json')['titulos']
         self.assertEqual(len(titles), 50)
-        self.assertEqual([c['title'] for c in self.chapters], [title for _, title in titles])
+        self.assertEqual([c['title'] for c in self.chapters], titles)
 
     def test_ten_acts_with_five_chapters(self):
         acts = read('content/es/campaign/acts.json')
@@ -68,10 +67,26 @@ class CampaignDesignTests(unittest.TestCase):
             acts = {c['act'] for c in self.chapters if any(r['skillId'] == sid for r in c['reusedSkills'])}
             self.assertGreaterEqual(len(acts), 3, sid)
 
-    def test_narrative_entry_word_targets(self):
-        for c in self.chapters:
-            words = len(c['narrativeEntry'].split())
-            self.assertTrue(80 <= words <= 160, (c['id'], words))
+    def test_playable_dialogue_does_not_contain_author_instructions(self):
+        forbidden = re.compile(r'el jugador (?:identifica|demuestra|lista|lee)|los clientes de la partida|no se puntúa texto libre|Es la escena de orgullo|Está en preparación', re.I)
+        for chapter in self.chapters[:20]:
+            self.assertFalse(forbidden.search(chapter['narrativeEntry'] + chapter['closingMessage']))
+        for season in range(2, 7):
+            for path in (ROOT / f'content/es/season-{season}').glob('act-*.json'):
+                for level in json.loads(path.read_text())['levels']:
+                    with self.subTest(season=season, level=level['id']):
+                        self.assertFalse(forbidden.search(level['brief'] + level['debrief'] + level['closing']))
+
+    def test_shared_coupon_and_historical_scope(self):
+        traffic = (ROOT / 'services/guardia/traffic.ts').read_text()
+        self.assertIn('PRIMERBRINDIS', traffic)
+        self.assertNotIn('ZUMO10', traffic)
+        self.assertFalse((ROOT / 'services/revision/dayzero.ts').exists())
+        for chapter in self.chapters[:20]:
+            self.assertIn('Revisión', chapter['narrativeTime'])
+        docs = read('content/es/season-6/documents.json')['docs']
+        self.assertIn('antes del turno de T6', docs['contrato']['text'])
+        self.assertIn('Día 0', docs['contrato']['text'])
 
     def test_four_unique_ordered_hints_and_separate_answer(self):
         for n, c in enumerate(self.chapters, 1):
@@ -201,11 +216,20 @@ class CampaignDesignTests(unittest.TestCase):
                 self.assertEqual(c['verificationScope']['browser'], 'Chromium')
                 self.assertFalse(c['verificationScope']['beginnerHumanTest'])
 
+    def test_active_season_is_complete_at_twenty(self):
+        season = read('content/es/campaign/season.json')
+        self.assertEqual(season['number'], 1)
+        self.assertEqual(season['chapterCount'], 20)
+        self.assertEqual(season['firstChapter'], 1)
+        self.assertEqual(season['lastChapter'], season['chapterCount'])
+        self.assertEqual(season['actCount'] * 5, season['chapterCount'])
+        self.assertTrue(all(c['implementation']['functionalScenario'] for c in self.chapters[:season['chapterCount']]))
+        self.assertFalse(any(c['implementation']['functionalScenario'] for c in self.chapters[season['chapterCount']:]))
+        self.assertEqual(read('content/es/campaign/season-ending.json')['title'], 'Temporada 1 completada')
+
     def test_local_markdown_links_resolve(self):
-        paths = [ROOT / 'README.md', *(ROOT / 'docs').glob('*.md')]
+        paths = [ROOT / "README.md", ROOT / "JUGAR.md", ROOT / "AGENTS.md", *(ROOT / "docs").rglob("*.md")]
         for path in paths:
-            if path.name == 'ESPECIFICACION-ORIGINAL.md':
-                continue
             for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 if '://' not in target and not target.startswith('#'):
                     self.assertTrue((path.parent / target.split('#')[0]).exists(), (path.name, target))

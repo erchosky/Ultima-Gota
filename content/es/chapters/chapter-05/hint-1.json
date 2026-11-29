@@ -2,5 +2,6 @@
   "id": "H05-1",
   "level": 1,
   "type": "concept",
-  "text": "Una evidencia útil permite repetir el resultado y distingue esperado de observado."
+  "text": "Antes de subir un cambio necesito ver el antes y el después reproducibles, no solo que me digas que «ya parece ir».",
+  "who": "Mara"
 }

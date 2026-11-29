@@ -1,0 +1,101 @@
+{
+  "product-scope": {
+    "title": "Repaso · ¿Hasta dónde llega la diferencia?",
+    "brief": "Antes de aceptar el arreglo, investiga otra ficha del catálogo. ¿La diferencia de precio afecta también a ese producto? Conserva una respuesta real y anota el precio que ves. Tú eliges qué ficha consultar. Compara por separado el precio de la pantalla con el de la respuesta JSON.",
+    "requestLabel": "Respuesta de la otra ficha",
+    "fields": [
+      [
+        "visibleCents",
+        "Precio visible de la otra ficha, en céntimos",
+        true
+      ],
+      [
+        "responseCents",
+        "Precio de la respuesta JSON, en céntimos",
+        true
+      ]
+    ],
+    "question": "¿Qué alcance permite sostener esa comparación?",
+    "choices": [
+      {
+        "id": "scope",
+        "text": "La comparación acota el problema observado; no permite afirmar que todas las fichas fallen."
+      },
+      {
+        "id": "all",
+        "text": "Como una ficha falló, todas las demás deben tener el mismo problema."
+      },
+      {
+        "id": "history",
+        "text": "La comparación identifica a quien cambió el precio durante el incidente."
+      }
+    ],
+    "correct": "scope"
+  },
+  "reverse-ownership": {
+    "title": "Repaso · Cambia el punto de vista",
+    "brief": "Repite la comparación con la otra cuenta autorizada: consulta primero su pedido propio y después el de la primera cuenta, manteniendo esa sesión. No copies el recorrido anterior: decide qué debe considerarse propio y ajeno ahora. Después cierra la sesión y repite la consulta ajena: comprueba qué cambia sin identificarte.",
+    "requestLabel": "Consulta del pedido ajeno desde la otra cuenta",
+    "fields": [],
+    "question": "¿Qué control debe conservarse al cambiar de cuenta?",
+    "choices": [
+      {
+        "id": "ownership",
+        "text": "La propiedad se comprueba para la cuenta que hace cada consulta, también al invertir las cuentas."
+      },
+      {
+        "id": "login",
+        "text": "Una vez que una cuenta ha entrado, cualquiera de los pedidos está autorizado."
+      },
+      {
+        "id": "fixed",
+        "text": "Solo hay que bloquear el identificador que falló en el encargo original."
+      }
+    ],
+    "correct": "ownership"
+  },
+  "preference-transfer": {
+    "title": "Repaso · Otro valor, la misma regla",
+    "brief": "En la propuesta corregida guarda una preferencia permitida distinta de la que ya comprobaste. Vuelve a leer el perfil con esa misma cuenta. Comprueba si la corrección conserva el uso legítimo también con el valor que has elegido. Contrasta también una referencia válida y otra inválida de la integración: el arreglo debe conservar la respuesta útil y el error, sin revelar detalles internos.",
+    "requestLabel": "Actualización con la nueva preferencia en la propuesta",
+    "fields": [],
+    "question": "¿Qué añade esa lectura posterior?",
+    "choices": [
+      {
+        "id": "persisted",
+        "text": "Comprueba que el nuevo valor permitido permanece guardado, sin deducirlo solo del envío."
+      },
+      {
+        "id": "label",
+        "text": "Basta con que la copia tenga una etiqueta de corregida."
+      },
+      {
+        "id": "permissions",
+        "text": "Guardar una preferencia permite concluir que la cuenta tiene permisos de soporte."
+      }
+    ],
+    "correct": "persisted"
+  },
+  "plain-review": {
+    "title": "Repaso · Una reseña que debe seguir funcionando",
+    "brief": "Guarda como autora una reseña normal, sin etiquetas ni muestra de ejecución. Haz que la otra cuenta la reciba. Antes de aceptar una corrección, también necesitamos comprobar que el uso cotidiano se conserva.",
+    "requestLabel": "Lectura de la reseña normal por la otra cuenta",
+    "fields": [],
+    "question": "¿Qué demuestra este control?",
+    "choices": [
+      {
+        "id": "legitimate",
+        "text": "La recepción de texto normal es un uso legítimo que debe conservarse; no es una prueba de ejecución."
+      },
+      {
+        "id": "any",
+        "text": "Que otra cuenta reciba texto demuestra ejecución de JavaScript."
+      },
+      {
+        "id": "incident",
+        "text": "Una reseña nueva demuestra qué ocurrió durante el incidente histórico."
+      }
+    ],
+    "correct": "legitimate"
+  }
+}

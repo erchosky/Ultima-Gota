@@ -4,8 +4,8 @@
   "act": 4,
   "title": "El camino del mensaje",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 18 después de las 10:00 (sin duración impuesta)",
-  "sender": "Lara",
+  "narrativeTime": "Revisión · día 6. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Sam",
   "prerequisites": [
     "UG-01",
     "UG-04",
@@ -35,8 +35,8 @@
     "id": "S18",
     "action": "seguir el recorrido de un dato controlable hasta el lugar donde se inserta en la página."
   },
-  "narrativeEntry": "La campaña de práctica muestra un mensaje que toma de su dirección. Quiero seguir el recorrido de una marca reconocible antes de intentar ninguna acción del navegador. Llamaremos entrada al lugar donde tú decides el dato y destino al lugar donde termina presentado. Una transformación es lo que ocurre entre ambos, por ejemplo decodificar una parte de la dirección. Abriremos un fragmento pequeño del código público preparado para esta lección. No necesitas leer toda la aplicación ni buscar el validador. Cambia una marca, identifica dónde aparece y relaciona esa observación con las líneas que reciben y colocan el mensaje en la página.",
-  "whyItMatters": "una página de la campaña muestra un mensaje tomado de su dirección.",
+  "narrativeEntry": "Sam (aguantando la risa): Te cuento una tontería. Vi que el aviso de portada iba escrito en el propio enlace, cambié el texto, se lo mandé a Vera y le salió «Vera, me debes un café» debajo de nuestro logo.\nVera (riéndose también): ¡Menudo susto al leerlo! Luego caí en que venía en tu enlace.\nLara (poniéndose seria poco a poco): De broma entre vosotros hace gracia. Pon una marca tuya en ese parámetro y sigue su recorrido: por dónde entra, qué le hacen por el camino y en qué elemento acaba.\nNico: Te dejo abierto el fragmento pequeño de código público para que veas dónde entra.",
+  "whyItMatters": "Sam ha descubierto, de broma, que la página de la campaña enseña cualquier texto que vaya escrito en el enlace. Quiere saber por dónde pasa ese texto.",
   "learningObjective": "cambiar un marcador reconocible, observar dónde aparece y usar una vista guiada del fragmento relevante del código cliente. Explica entrada, transformación y destino.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿Dónde esperas encontrar la marca que cambies en el parámetro mensaje?",
   "guidedSteps": [
-    "Sigue un dato identificable desde su entrada hasta su destino.",
     "Mira el parámetro mensaje y el fragmento público del mensaje de campaña.",
     "Cambia la marca y localiza el elemento cuyo contenido varía.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H18-1",
@@ -78,10 +77,14 @@
     "resource": "GET /campanas/mensaje?mensaje=MARCA-PERA",
     "observation": "identificar el origen y el destino reales del marcador. No se exige comprender todo el archivo ni escribir JavaScript."
   },
-  "debrief": "el destino elegido interpreta contenido. El siguiente caso comprobará una consecuencia concreta.",
+  "debrief": "Has seguido tu marca desde la dirección hasta la instrucción que la mete en la página. Ese recorrido explica dónde se interpreta lo que llega; todavía no demuestra que se ejecute JavaScript.",
   "understandingCheck": {
     "question": "¿Qué parte decide tratar la entrada como contenido de página?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-18",
@@ -113,5 +116,7 @@
     "report": "reports/browser-act-four-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Sigue una palabra tuya desde el parámetro del enlace de la campaña hasta el hueco exacto de la página donde aparece escrita.",
+  "closingMessage": "Sam (dejando de reír): O sea… el texto acaba metido en nuestra página como si fuera parte de ella.\nLara: Justo eso. Mañana vemos con cuidado hasta dónde puede llegar eso, sin salir de un recuadro seguro."
 }

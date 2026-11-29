@@ -1,0 +1,310 @@
+{
+  "act": {
+    "number": 1,
+    "title": "Lo que el portal habla por detrás",
+    "intro": "A Javi le llega en la PDA un pedido «listo» antes de que Sam haya impreso las etiquetas. Quiere saber quién avisa a quién. Mara autoriza las pruebas en esta copia local con datos ficticios."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "El mapa de Javi",
+      "sender": "Javi",
+      "brief": "Javi (enseñando su PDA frente al almacén): Me llega el aviso de «pedido listo» y Sam todavía está sacando las etiquetas. Javi al volante y el zumo sin vestir, menudo reparto.\nSam (desde detrás de las cajas): ¡Yo no le he dado a ningún botón!\nJavi (suspirando): Ayúdame a averiguar quién manda cada aviso antes de llamar al que no es.",
+      "mission": "Sigue el rastro de un pedido de Tere paso a paso (portal, etiquetas, copias y PDA de Javi) para ver quién manda cada aviso.",
+      "debrief": "La configuración y las respuestas del pedido señalan qué servicio prepara cada parte. La PDA recibe el aviso del portal, no una confirmación de Sam: por eso los dos estados podían separarse.",
+      "closing": "Javi (colgando la hoja nueva en el mapa de pared): O sea, que a mí me avisa el portal, no Sam.\nLara (anotando): Cada cable en su sitio. Ahora sí sabes a quién preguntar cuando algo falle.",
+      "concept": {
+        "title": "Varias piezas, un pedido",
+        "text": "Un portal pide trabajo a otros servicios. Seguir un pedido permite ver el recorrido.",
+        "analogy": "Una cocina tiene sala, pase y reparto: no hacen todos el mismo trabajo."
+      },
+      "everyday": "En una app de reparto, sigue quién prepara y quién confirma.",
+      "red": "Busca qué servicio interno recibe lo que envía la web.",
+      "blue": "Dibuja dependencias y separa las funciones antes de abrir accesos.",
+      "hints": [
+        {
+          "who": "Javi · lo que vio",
+          "text": "La PDA dijo listo cuando Sam aún no había impreso."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La confirmación sale del portal, no de la impresora. Dejé las direcciones en la configuración."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "En un restaurante, una comanda y un plato terminado son mensajes distintos."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Haz un pedido de prueba, lee la configuración y comprueba cada destino desde dentro y desde fuera."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "cat /etc/portal.conf",
+          "does": "direcciones de los servicios"
+        },
+        {
+          "cmd": "curl URL",
+          "does": "comprueba un servicio desde el puesto actual"
+        },
+        {
+          "cmd": "salir / entrar obrador",
+          "does": "compara desde fuera y desde el puesto autorizado"
+        }
+      ],
+      "steps": [
+        "Haz un pedido de prueba, lee la configuración y comprueba cada destino desde dentro y desde fuera.",
+        "Entra en «Tienda» y prueba con los precios del mostrador si el servidor acepta cifras que no tocan."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "La página del bar de la plaza",
+      "sender": "Tere",
+      "brief": "Tere (dejando el móvil encima del mostrador): El dueño del bar de la plaza me ha pasado una web comparadora de precios que dice que le hizo Arturo.\nMara (frunciendo el ceño): ¿Qué tiene dentro esa página?\nTere (señalando la pantalla): La abrí mientras tenía sesión en vuestro portal… y allí estaban mis pedidos. Los míos. Comprueba si esa web los lee sin permiso.",
+      "mission": "Comprueba si la web externa que le pasaron a Tere puede leer sus pedidos del portal mientras ella tiene la sesión abierta.",
+      "debrief": "La página de fuera pudo leer la respuesta porque el portal le permitía ese origen con la sesión de Tere. Al acotar el origen ya no lee sus pedidos; Tere sí los consulta dentro del portal.",
+      "closing": "Arturo (cruzándose de brazos): Yo solo he usado una URL que ya estaba abierta en vuestra tienda.\nLara (sin levantar la vista): Eso es exactamente lo que has hecho, Arturo. Usar sin permiso lo que estaba abierto para cualquiera.",
+      "concept": {
+        "title": "Quién puede leer otra web",
+        "text": "El navegador separa los orígenes. CORS permite compartir una respuesta con orígenes concretos; con credenciales no vale un comodín.",
+        "analogy": "Dar permiso para recoger tu correo no equivale a darlo a todo el barrio."
+      },
+      "everyday": "En una web con sesión, revisa a qué páginas permite leer datos privados.",
+      "red": "Una página ajena aprovecha una autorización de lectura demasiado amplia.",
+      "blue": "Lista explícita de orígenes; credenciales solo donde hacen falta.",
+      "hints": [
+        {
+          "who": "Tere · lo que vio",
+          "text": "En el comparador salían mis propias cajas."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El portal refleja el origen que recibe y además permite credenciales. Eso no es lo mismo que permitir un comodín."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "La dirección del vecino no debería decidir quién recoge tus cartas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Compara la respuesta de pedidos desde el portal y desde el comparador con la sesión enviada."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "Origen y sesión",
+          "does": "en la mesa de peticiones elige desde qué página sale y si lleva sesión"
+        }
+      ],
+      "steps": [
+        "Compara la respuesta de pedidos desde el portal y desde el comparador con la sesión enviada.",
+        "Abre «Tienda» y comprueba si puedes pedir una cantidad distinta a la que sugiere la pantalla."
+      ],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Esconder el enlace del comparador.",
+            "ok": false,
+            "why": "La autorización la decide la respuesta del portal, no que se vea un enlace."
+          },
+          {
+            "text": "Permitir solo los orígenes propios.",
+            "ok": true,
+            "why": "Lista explícita de orígenes; credenciales solo donde hacen falta."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Un pedido que Tere no hizo",
+      "sender": "Tere",
+      "brief": "Me han llegado quince cajas a una dirección que no es mi bar. Yo solo abrí un enlace de ofertas para hostelería; no cambié mi dirección. ¿Puedes comprobar qué hizo mi navegador antes de que le echemos la culpa a nadie?",
+      "mission": "Comprueba si un enlace de ofertas puede hacer que el navegador de Tere cambie su dirección de entrega sin que ella se entere.",
+      "debrief": "El navegador envió el cambio con la sesión de Tere desde otro origen. El control del envío impide repetirlo desde fuera y conserva el cambio de dirección que ella sí solicita.",
+      "closing": "Tere (suspirando): Entonces no fui yo quien pidió las quince cajas allí. Bueno, fui yo… pero sin querer, por abrir aquel enlace.\nNico (cerrando el cambio en el servidor): Ya exige comprobación de origen en cada cambio de pedido. Ese enlace ya no cuela.",
+      "concept": {
+        "title": "Leer y hacer son cosas distintas",
+        "text": "Una página ajena puede provocar un envío con tu sesión aunque no pueda leer la respuesta.",
+        "analogy": "Alguien puede ponerte un papel entre otros para que lo firmes sin fijarte."
+      },
+      "everyday": "Un cambio de dirección o de cuenta necesita comprobar quién inició la acción.",
+      "red": "Provoca una escritura con la sesión de alguien que visita otra página.",
+      "blue": "Comprueba origen y un token impredecible de un solo uso.",
+      "hints": [
+        {
+          "who": "Tere · lo que vio",
+          "text": "Solo abrí aquel enlace. La dirección después era otra."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El cambio de dirección no comprobaba un dato exclusivo del formulario del portal."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "No leer una carta no impide echar una carta en el buzón."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Envía un cambio desde el origen ajeno; después del arreglo, lee un formulario nuevo para el uso legítimo."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "GET /direccion",
+          "does": "consulta el estado y el formulario actual"
+        },
+        {
+          "cmd": "POST /direccion",
+          "does": "envía campos con la sintaxis nombre=valor&otro=valor"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Quitar la lectura entre sitios.",
+            "ok": false,
+            "why": "Impedir leer no impide enviar una petición con la sesión."
+          },
+          {
+            "text": "Comprobar origen y un valor de un solo uso por formulario.",
+            "ok": true,
+            "why": "Comprueba origen y un token impredecible de un solo uso."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "El comprobador de enlaces",
+      "sender": "Vera",
+      "brief": "Vera (un poco agobiada): Pedí una vista previa de las webs de los bares para reconocerlos rápido en la lista.\nSam (asomando por el pasillo): Yo solo pegué una dirección rara por probar y apareció una pantalla de etiquetas que no había visto nunca.\nNico (desconfiado): Mira desde dónde está abriendo las páginas el portal. Quiero cortar paseos por dentro y conservar la foto del bar.",
+      "mission": "Usa la vista previa de bares de Vera para comprobar si deja ver una pantalla interna de etiquetas y corta ese desvío sin romper las miniaturas.",
+      "debrief": "La vista previa pedía la dirección desde el servidor, que alcanzaba servicios internos. Limitar sus destinos corta ese camino sin quitar la vista previa del bar.",
+      "closing": "Vera (mirando al equipo): Yo solo quería que la lista de bares quedara bonita.\nNico (sonriendo por fin): Y queda bonita. Lo que no puede hacer es salir a pasear por la red de dentro.",
+      "concept": {
+        "title": "El recadero sale desde dentro",
+        "text": "Al previsualizar una dirección, el servidor hace la visita desde su propia red.",
+        "analogy": "Un recadero puede pasar por una puerta a la que tú no tienes acceso."
+      },
+      "everyday": "Una vista previa, importador o descargador necesita destinos limitados.",
+      "red": "Pide al servidor que visite una dirección interna.",
+      "blue": "Lista fija de destinos, sin resolver nombres arbitrarios ni seguir redirecciones.",
+      "hints": [
+        {
+          "who": "Vera · lo que vio",
+          "text": "Quería enseñar la web del bar. Con otra dirección salió la impresora."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La dirección se usaba desde el servidor, que sí ve los servicios internos."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El recadero tiene llaves diferentes a las tuyas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee la ruta de vista previa en la configuración y prueba primero la web del bar; luego el servicio interno."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "cat /etc/portal.conf",
+          "does": "ruta de la vista previa y direcciones de esta partida"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Rechazar solo la palabra localhost.",
+            "ok": false,
+            "why": "Las direcciones internas no necesitan llamarse localhost."
+          },
+          {
+            "text": "Permitir destinos concretos, sin redirecciones ni resolución arbitraria.",
+            "ok": true,
+            "why": "Lista fija de destinos, sin resolver nombres arbitrarios ni seguir redirecciones."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Tres caminos al mismo sitio",
+    "scene": [
+      "Mara: Tres cosas en una semana, y las tres entraban por la web.",
+      "Lara: Y las tres llegaban al mismo sitio: el ordenador del obrador.",
+      "Javi añade una flecha al mapa de la pared."
+    ],
+    "learned": [
+      "Seguir un pedido entre servicios.",
+      "Separar lectura, escritura y peticiones del servidor."
+    ],
+    "next": "Ahora toca saber qué programa imprime las etiquetas."
+  },
+  "season": {
+    "number": 4,
+    "title": "La puerta del obrador",
+    "intro": "Nico quiere saber si desde el portal se llega al ordenador que imprime, guarda copias y avisa a Javi. Mara autoriza revisarlo en copias de práctica.",
+    "how": "Trabaja con el portal y la terminal sobre el mismo escenario. El juego reconoce los efectos: no hay que pegar una clave. Cuando hay un fallo, aplica el arreglo y comprueba que el abuso falla y el trabajo sigue funcionando."
+  }
+}

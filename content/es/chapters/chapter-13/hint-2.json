@@ -2,5 +2,6 @@
   "id": "H13-2",
   "level": 2,
   "type": "zone",
-  "text": "Compara la actualización del perfil con la comprobación del recurso de soporte."
+  "text": "Prueba primero GET /api/support/summary con demo.pera (verás que no te deja) y después mira qué pasa si metes otro campo en PATCH /api/profile.",
+  "who": "Nico"
 }

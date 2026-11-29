@@ -1,0 +1,2 @@
+import {useState} from 'react';
+export function CopyButton({value,label='Copiar'}:{value:string;label?:string}){const [message,setMessage]=useState('');return <span className="copy-control"><button type="button" className="text-button" onClick={async()=>{try{await navigator.clipboard.writeText(value);setMessage('Copiado.');}catch{setMessage('No pude copiar. Selecciona el texto y usa Copiar.');}}}>{label}</button>{message&&<small role="status">{message}</small>}</span>;}

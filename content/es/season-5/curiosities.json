@@ -1,0 +1,32 @@
+[
+  {
+    "id": "libreta",
+    "title": "La libreta de espiral",
+    "clue": "Un intercambio junto al obrador.",
+    "story": "Carmen ha dibujado cuatro aparatos con la misma letra con la que lleva treinta años apuntando vencimientos."
+  },
+  {
+    "id": "recibo",
+    "title": "La primera factura",
+    "clue": "Un recibo de 2011 en la copia de la tienda.",
+    "story": "Carmen le hizo la primera factura a la madre de Mara. La cantidad estaba repasada a boli."
+  },
+  {
+    "id": "perdon",
+    "title": "Una segunda línea",
+    "clue": "El guion de la copia no acaba donde parece.",
+    "story": "Debajo de provisional, Dani escribió perdón. La nota no limita los permisos; la corrección sí."
+  },
+  {
+    "id": "cafe",
+    "title": "Un café entre entregas",
+    "clue": "La hoja de ruta de Javi tiene un gasto pequeño.",
+    "story": "09:40, café. Javi también guarda los días que no tienen nada de extraordinario."
+  },
+  {
+    "id": "nota",
+    "title": "Lo que quedó público",
+    "clue": "La nota original de la campaña antigua.",
+    "story": "Ivo dejó escrito que había que avisar a Nico. Eso prueba una nota, no quién descargó después el recurso."
+  }
+]

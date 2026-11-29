@@ -1,0 +1,457 @@
+{
+  "season": {
+    "number": 2,
+    "title": "Fuera del navegador",
+    "act": 1,
+    "actTitle": "La trastienda",
+    "intro": "Hasta ahora has mirado la tienda desde fuera, por su web. Detrás de esa web hay un ordenador que guarda archivos, registros y copias. Nico te ha abierto una cuenta en una copia de práctica de ese ordenador. No tiene ventanas ni botones: se maneja escribiendo órdenes en una terminal.",
+    "how": "Cada nivel es un encargo: lo que te piden está en algún sitio de esa máquina y se encuentra escribiendo órdenes. El cuaderno y las ayudas son opcionales."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "Primera vez en la trastienda",
+      "sender": "Nico",
+      "brief": "Nico (girando el portátil hacia ti): Bienvenido al otro lado de la tienda. Te he creado una cuenta en una copia del servidor para que practiques sin miedo: aquí no puedes romper nada.\nLara (apoyando una taza junto a la pantalla): Una terminal es solo una conversación por escrito con el ordenador: escribes una orden, pulsas Intro y responde.\nNico (señalando el teclado): Te he dejado una nota en tu carpeta personal. Encuéntrala, ábrela y dime para qué sirve esta cuenta y de qué nota lo has sacado.",
+      "mission": "Localiza la nota de Nico y contrasta para qué te ha abierto esta cuenta.",
+      "concept": {
+        "title": "La terminal: hablar con el ordenador por escrito",
+        "text": "En una terminal no hay iconos. Siempre estás «dentro» de una carpeta, y con órdenes cortas preguntas dónde estás, qué hay y qué dice cada archivo. Casi todo el trabajo de seguridad fuera de la web empieza así.",
+        "analogy": "Es como entrar a oscuras en un almacén con una linterna: primero preguntas dónde estás, luego alumbras los estantes y, al final, abres la caja que te interesa."
+      },
+      "tools": [
+        {
+          "cmd": "pwd",
+          "does": "dice en qué carpeta estás"
+        },
+        {
+          "cmd": "ls",
+          "does": "lista lo que hay en la carpeta"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña lo que hay escrito en un archivo"
+        },
+        {
+          "cmd": "help",
+          "does": "recuerda todas las órdenes disponibles"
+        }
+      ],
+      "steps": [
+        "Haz clic en la terminal, escribe pwd y pulsa Intro. Te responde con la carpeta en la que estás.",
+        "Escribe ls y pulsa Intro. Verás los nombres de los archivos que hay ahí.",
+        "Abre la nota con cat seguido de un espacio y el nombre del archivo, tal como lo ha escrito ls.",
+        "Contrasta lo que dice la nota: indica su ruta y para qué sirve la cuenta."
+      ],
+      "hints": [
+        {
+          "who": "Nico",
+          "text": "Aquí todo va en minúsculas y se manda con Intro. Si te equivocas no pasa nada: la terminal solo avisa que no te entendió."
+        },
+        {
+          "who": "Lara",
+          "text": "Con ls viste varios archivos en tu carpeta. El que buscamos tiene pinta de nota de bienvenida."
+        },
+        {
+          "who": "Nico",
+          "text": "Escribe exactamente: cat bienvenida.txt"
+        }
+      ],
+      "debrief": "Has localizado la nota de Nico y contrastado qué propone hacer con esta cuenta. Leer una ruta conocida y orientarse entre carpetas son cosas que podrás practicar con las órdenes de ayuda.",
+      "everyday": "Así se revisa un servidor, un router o una cámara de vigilancia: casi ninguno tiene pantalla con ventanas. Se entra por terminal y se mira.",
+      "red": "Lo primero que hace quien consigue entrar en una máquina ajena es exactamente esto: pwd, ls y leer lo que encuentre. Las notas y los archivos olvidados cuentan muchísimo.",
+      "blue": "Quien defiende hace lo mismo en sus propias máquinas para saber qué hay guardado en ellas. No se puede proteger lo que no se sabe que existe.",
+      "closing": "Nico (tachando el primer punto de la libreta): Ya puedes mirar sin que yo te lleve de la mano.\nLara (mirando hacia el pasillo): Bueno, casi. Sam lleva diez minutos revolviendo carpetas buscando una lista."
+    },
+    {
+      "id": 2,
+      "title": "La lista que Sam no encuentra",
+      "sender": "Sam",
+      "brief": "Necesito la lista de precios de fruta de este otoño para hacer el pedido al proveedor. Sé que la guardé en la carpeta de documentos, dentro de alguna carpeta de proveedores, pero no recuerdo en cuál. Necesito saber cuánto nos cobra por el kilo de pera. Ojo, que también anda por ahí la lista de verano, y esa ya no vale.",
+      "mission": "Encuentra la lista de otoño y contrasta su ruta y el precio de la pera que necesita Sam.",
+      "concept": {
+        "title": "Carpetas dentro de carpetas",
+        "text": "Los archivos se guardan en carpetas, que a su vez están dentro de otras. La dirección de un archivo se escribe con barras: documentos/proveedores quiere decir «la carpeta proveedores, que está dentro de documentos». Para trabajar dentro de una carpeta, te mueves a ella.",
+        "analogy": "Es un archivador: armario, cajón, carpeta, hoja. cd abre un cajón y ls mira lo que hay dentro."
+      },
+      "tools": [
+        {
+          "cmd": "ls carpeta",
+          "does": "lista lo que hay dentro de una carpeta sin entrar en ella"
+        },
+        {
+          "cmd": "cd carpeta",
+          "does": "entra en una carpeta"
+        },
+        {
+          "cmd": "cd ..",
+          "does": "vuelve a la carpeta de arriba"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña el contenido de un archivo"
+        }
+      ],
+      "steps": [
+        "Escribe ls para ver las carpetas que tienes. Una de ellas se llama documentos.",
+        "Entra con cd documentos y vuelve a mirar con ls.",
+        "Repite: entra en la carpeta que habla de proveedores y, dentro, en la que tenga que ver con la fruta.",
+        "Cuando veas la lista de otoño, ábrela con cat y busca el precio del kilo de pera."
+      ],
+      "hints": [
+        {
+          "who": "Lara",
+          "text": "Si notas que te has metido en una carpeta rara, pwd te recuerda dónde estás y cd a secas te vuelve al inicio."
+        },
+        {
+          "who": "Sam",
+          "text": "Recuerdo que primero iba documentos, luego proveedores y luego algo de fruta. Ojo con no confundir la de verano con la de otoño."
+        },
+        {
+          "who": "Nico",
+          "text": "Desde tu carpeta personal: cat documentos/proveedores/fruta/precios-otono.txt"
+        }
+      ],
+      "debrief": "Has recorrido un árbol de carpetas y has distinguido el archivo bueno de otro parecido. Una ruta escrita con barras te lleva directamente, sin entrar carpeta por carpeta.",
+      "everyday": "Es lo mismo que buscar un documento en el ordenador de la oficina, pero sin ratón. Los nombres claros de archivos y carpetas ahorran más tiempo que cualquier herramienta.",
+      "red": "Un atacante recorre las carpetas de una máquina igual que tú: documentos, descargas, escritorio. Busca nombres jugosos como facturas, claves o copias.",
+      "blue": "Para defender conviene saber qué hay en cada carpeta y borrar lo que ya no sirve. La lista de verano caducada es inofensiva; un archivo de contraseñas olvidado no lo sería.",
+      "closing": "Sam (apuntando el importe en su bloc): La de otoño, sí. Ya puedo pedir la pera sin pagar el precio del verano.\nVera (asomándose desde la puerta de soporte): Cuando termines ahí, ¿puedes pasarte por mi carpeta? El turno de noche dice que dejó una nota y yo no la veo."
+    },
+    {
+      "id": 3,
+      "title": "Archivos que no se ven",
+      "sender": "Vera",
+      "brief": "El turno de noche me deja siempre una nota en la carpeta soporte con el detalle del parte. Hoy entro y la carpeta parece tener solo lo de siempre. Juraría que la nota está, porque nadie la ha borrado. ¿Puedes mirar tú? Necesito el detalle del parte de esta noche.",
+      "mission": "Localiza el parte oculto y contrasta qué material falta para el turno.",
+      "concept": {
+        "title": "Archivos ocultos",
+        "text": "En estos sistemas, un archivo cuyo nombre empieza por un punto no sale en un listado normal. No está protegido ni cifrado: simplemente no se enseña si no lo pides. Muchas órdenes aceptan opciones, que se escriben con un guion detrás del nombre y cambian su comportamiento.",
+        "analogy": "Es guardar algo detrás de los libros de la estantería. No está bajo llave; solo hay que saber que se puede mirar ahí."
+      },
+      "tools": [
+        {
+          "cmd": "ls -a",
+          "does": "lista todo, también lo oculto"
+        },
+        {
+          "cmd": "ls -la",
+          "does": "lo mismo, con detalles de cada archivo"
+        },
+        {
+          "cmd": "man ls",
+          "does": "explica una orden y da un ejemplo"
+        }
+      ],
+      "steps": [
+        "Entra en la carpeta soporte y mira qué hay con ls. Verás solo dos archivos.",
+        "Pide el listado completo añadiendo una opción: ls -a. Aparecen nombres que empiezan por punto.",
+        "Abre con cat el que parece la nota de la noche. El punto forma parte del nombre.",
+        "Indica qué material hace falta y la ruta de la nota donde lo has visto."
+      ],
+      "hints": [
+        {
+          "who": "Nico",
+          "text": "Una lista normal oculta cosas por defecto. Puedes consultar qué opciones tiene ls escribiendo man ls."
+        },
+        {
+          "who": "Vera",
+          "text": "Prueba ls -a dentro de la carpeta soporte: las notas que empiezan por punto suelen quedar escondidas a la vista."
+        },
+        {
+          "who": "Lara",
+          "text": "Escribe: cat soporte/.nota-noche"
+        }
+      ],
+      "debrief": "Ocultar no es proteger. Un archivo con punto delante se lee igual que cualquier otro en cuanto pides el listado completo.",
+      "everyday": "Tu ordenador y tu móvil están llenos de archivos ocultos: ajustes de programas, historiales, cachés. Los programas guardan ahí sus cosas para no estorbarte.",
+      "red": "Quien ataca usa siempre ls -la. En archivos ocultos suelen aparecer historiales de órdenes, configuraciones y claves que alguien creyó escondidas.",
+      "blue": "Regla de defensa: si algo es sensible, se protege con permisos o cifrado. Esconderlo no cuenta. Verás los permisos dentro de tres niveles.",
+      "closing": "Vera (pegando un pósit encima del teclado de Sam): Apuntado el material que falta. El siguiente parte lo ponemos donde se vea.\nLara (asintiendo): La nota oculta no estaba protegida: solo era difícil de encontrar a simple vista."
+    },
+    {
+      "id": 4,
+      "title": "Una aguja en el registro",
+      "sender": "Vera",
+      "brief": "Vera (con la libreta de devoluciones abierta): Marta dice que le hemos cobrado dos veces el pedido 311.\nArturo (asomando con aire de entendido): Eso suena a fallo gordo del datáfono, Vera. Si quieres, por cuarenta euros os paso hoy mismo mi revisión exprés.\nVera (cortándolo seca): Gracias, Arturo, pero antes miramos los apuntes reales. El registro está en /srv/tienda/registros y tiene cientos de líneas: encuéntrame los cobros de ese pedido para devolverle lo suyo.",
+      "mission": "Saca los movimientos del pedido 311 de Marta para que Vera compruebe cuántos cobros se le hicieron de verdad.",
+      "concept": {
+        "title": "Buscar dentro de un archivo",
+        "text": "Un registro (log) es un archivo donde un programa apunta lo que va pasando, una línea por suceso. Son largos por naturaleza. No se leen: se filtran, pidiendo solo las líneas que contienen el texto que te interesa.",
+        "analogy": "Es el buscador de un documento, el Ctrl+F de toda la vida, pero escrito como orden."
+      },
+      "tools": [
+        {
+          "cmd": "grep texto archivo",
+          "does": "enseña solo las líneas que contienen ese texto"
+        },
+        {
+          "cmd": "wc -l archivo",
+          "does": "cuenta cuántas líneas tiene un archivo"
+        },
+        {
+          "cmd": "head archivo",
+          "does": "enseña las primeras líneas, para ver qué forma tienen"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara",
+          "text": "No intentes leer todo el registro a ojo: mira dos líneas con head para ver cómo apunta la tienda cada pedido."
+        },
+        {
+          "who": "Nico",
+          "text": "Cada línea pone pedido= y su número; con grep puedes quedarte solo con las del 311."
+        },
+        {
+          "who": "Vera",
+          "text": "Escribe: grep pedido=311 /srv/tienda/registros/pedidos.log"
+        }
+      ],
+      "debrief": "Has reunido los movimientos del pedido y contado los cobros que constan. El registro permite preparar la devolución; no convierte todos los intentos repetidos en un ataque.",
+      "everyday": "Todo deja registros: la web de una tienda, el router de casa, el móvil. Cuando algo falla o alguien reclama, la respuesta suele estar en una línea de un archivo así.",
+      "red": "Un atacante que entra en una máquina busca en los registros nombres de usuario, direcciones internas y, con suerte, contraseñas apuntadas por error. También querrá borrar las líneas que hablan de él.",
+      "blue": "Los registros son la memoria de quien defiende. Investigar un incidente consiste, en gran parte, en filtrar registros con grep hasta reconstruir qué pasó y en qué orden.",
+      "closing": "Vera (cuadrando la libreta de devoluciones): Cobros repetidos clavados en el registro. Ya puedo devolverle lo de más a Marta antes de cerrar, y sin soltar ni un euro de recargo.\nArturo (recogiendo la carpeta con media sonrisa): Bueno, pues cuando necesitéis una auditoría seria ya tenéis mi tarjeta.\nMara (con una carpeta bajo el brazo cuando Arturo sale): Por cierto, Hacienda me pide el catálogo de septiembre y no sé en qué carpeta acabó."
+    },
+    {
+      "id": 5,
+      "title": "¿Dónde está la copia?",
+      "sender": "Mara",
+      "brief": "Hacienda me pide el catálogo tal como estaba en septiembre. Sé que hacemos copias de seguridad y que se guardan en algún sitio de /srv/tienda, pero ahí dentro hay decenas de carpetas. Las copias terminan en .bak. Necesito esa copia y saber cuántos productos teníamos entonces. La de octubre no me sirve.",
+      "mission": "Encuentra la copia del catálogo de septiembre y comprueba cuántos productos contiene.",
+      "concept": {
+        "title": "Buscar archivos por su nombre",
+        "text": "Cuando no sabes dónde está un archivo, no recorres las carpetas a mano: pides al sistema que busque por nombre dentro de una carpeta y de todo lo que cuelga de ella. El asterisco hace de comodín y significa «cualquier texto».",
+        "analogy": "Es preguntar en recepción «¿dónde está el expediente que se llama así?» en lugar de abrir todos los cajones del edificio."
+      },
+      "tools": [
+        {
+          "cmd": "find carpeta -name \"patrón\"",
+          "does": "busca archivos por nombre en esa carpeta y sus subcarpetas"
+        },
+        {
+          "cmd": "*",
+          "does": "comodín dentro del patrón: cualquier texto. Ponlo entre comillas"
+        },
+        {
+          "cmd": "head archivo",
+          "does": "enseña las primeras líneas"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara",
+          "text": "Hay copias sueltas por varias carpetas, así que mejor busca por una parte del nombre del catálogo."
+        },
+        {
+          "who": "Nico",
+          "text": "Muchas copias llevan .bak al final o comparten principio de nombre: usa find con comodín."
+        },
+        {
+          "who": "Mara",
+          "text": "Escribe: find /srv/tienda -name \"catalogo-septiembre*\" y abre con head el archivo que te devuelva."
+        }
+      ],
+      "debrief": "Has encontrado un archivo concreto entre decenas sin conocer su carpeta, y has usado el comodín para buscar por una parte del nombre.",
+      "everyday": "Las copias de seguridad salvan negocios, pero solo si alguien sabe dónde están y comprueba que se pueden leer. Muchas empresas lo descubren el día que las necesitan.",
+      "red": "Las copias de seguridad son un botín: contienen los mismos datos que el sistema real y suelen estar peor vigiladas. Un atacante busca .bak, .old y .zip nada más entrar.",
+      "blue": "Las copias se protegen igual que los originales y se guardan fuera de las carpetas que sirve la web. Y se prueban: una copia que nunca se ha restaurado es solo una esperanza.",
+      "closing": "Mara (respirando aliviada): Justo la copia que me pedían para la gestoría.\nLara (bajando la voz junto a la mesa): Oye, antes de seguir: necesito enseñarte algo que me preocupa en la carpeta privada."
+    },
+    {
+      "id": 6,
+      "title": "Quién puede leer qué",
+      "sender": "Lara",
+      "brief": "Vera (asomándose con una lista de carpetas): Nico me ha pasado /srv/tienda/privado para las nóminas y los proveedores. Mi duda es si cualquiera con cuenta en la máquina puede abrir algo de ahí.\nLara (abriendo su libreta): Tu cuenta es de aprendiz: los turnos de tu grupo se pueden leer, pero las nóminas y los accesos a proveedores no. Mira primero los permisos antes de intentar abrir nada y comprueba si algún archivo sensible deja pasar a cualquiera.",
+      "mission": "Comprueba desde tu cuenta de aprendiz si alguien puede leer algún archivo privado de gerencia y qué permiso deja abierta la puerta.",
+      "concept": {
+        "title": "Permisos: dueño, grupo y los demás",
+        "text": "Cada archivo tiene un dueño, un grupo y nueve letras que dicen quién puede hacer qué. Van de tres en tres: las tres primeras son para el dueño, las tres siguientes para quienes pertenecen al grupo del archivo y las tres últimas para todos los demás. r es leer, w es escribir, x es ejecutar y un guion significa «no». El sistema mira por orden: ¿eres el dueño?; si no, ¿estás en su grupo?; si tampoco, mandan las tres últimas.",
+        "analogy": "Son las llaves de una oficina: el dueño del despacho tiene la suya, su equipo quizá otra, y luego está lo que queda abierto para cualquiera que pase por el pasillo."
+      },
+      "anatomy": {
+        "caption": "Así se lee una línea de ls -l",
+        "parts": [
+          [
+            "-",
+            "es un archivo (d sería carpeta)"
+          ],
+          [
+            "rw-",
+            "dueño: lee y escribe"
+          ],
+          [
+            "r--",
+            "grupo del archivo: solo lee"
+          ],
+          [
+            "---",
+            "los demás: nada"
+          ],
+          [
+            "mara",
+            "quién es el dueño"
+          ],
+          [
+            "gerencia",
+            "qué grupo tiene el archivo"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "ls -l carpeta",
+          "does": "lista con permisos, dueño y grupo de cada archivo"
+        },
+        {
+          "cmd": "whoami",
+          "does": "dice con qué usuario estás trabajando"
+        },
+        {
+          "cmd": "id",
+          "does": "dice a qué grupos pertenece tu cuenta"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "intenta leerlo; si no tienes permiso, lo dice"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Nico",
+          "text": "Empieza mirando quién eres (whoami e id) y luego comprueba los permisos con ls -l: fíjate en dueño, grupo y las últimas tres letras."
+        },
+        {
+          "who": "Lara",
+          "text": "No perteneces al grupo gerencia; busca cuál de esos archivos privados tiene una r al final para «cualquiera»."
+        },
+        {
+          "who": "Nico",
+          "text": "Escribe: cat /srv/tienda/privado/claves-proveedores.txt"
+        }
+      ],
+      "debrief": "Has leído permisos antes de actuar. Los turnos del almacén los has podido abrir porque el archivo es de un grupo al que perteneces: eso es lo previsto. El plan de ampliación tiene lectura para su grupo, pero tú no estás en gerencia, y te ha dicho «permiso denegado». El fallo era el archivo de claves: tenía lectura para «los demás», así que lo abría cualquier cuenta.",
+      "everyday": "Pasa a diario con carpetas compartidas en la nube: un documento con datos de clientes queda como «cualquiera con el enlace puede verlo» y nadie se da cuenta hasta que es tarde.",
+      "red": "Tras entrar con una cuenta sin privilegios, el atacante busca justo esto: archivos que su usuario puede leer aunque no debería. Un archivo de claves legible por todos le ahorra el resto del ataque.",
+      "blue": "Mínimo privilegio: cada cuenta lee solo lo que necesita para su trabajo. Los grupos sirven para eso: dar acceso a un equipo sin abrirlo a todos. Se revisa con ls -l, igual que acabas de hacer, y el arreglo aquí sería quitar la lectura a «los demás».",
+      "closing": "Lara (anotando los permisos): Buen hallazgo, y muy bien hecho lo de mirar los permisos antes de intentar abrir nada. Se lo paso a Nico para que lo cierre.\nVera (levantando la vista del monitor): Antes de que te vayas, mira otro registro raro que ha salido esta noche."
+    },
+    {
+      "id": 7,
+      "title": "Contar para entender",
+      "sender": "Vera",
+      "brief": "Esta noche ha habido muchísimos intentos fallidos de iniciar sesión. Puede ser un equipo con la contraseña caducada o alguien probando claves, y no lo sabré hasta ver de dónde vienen. En /srv/tienda/registros está el archivo accesos-fallidos.log. Averigua qué origen acumula más fallos y abre su ficha en la carpeta origenes. Necesito el origen y cuántos fallos suma; la ficha nos ayudará a decidir con quién hablar.",
+      "mission": "Cuenta los intentos fallidos de esta noche para que Vera sepa qué equipo acumula más avisos y cuántos lleva.",
+      "concept": {
+        "title": "Encadenar órdenes con la barra vertical",
+        "text": "La barra vertical | pasa lo que responde una orden a la siguiente, como una cadena de montaje. Cada orden hace una cosa pequeña: una se queda con una columna, otra ordena, otra cuenta repetidos. Juntas responden preguntas que ninguna sabría contestar sola.",
+        "analogy": "Es una cadena de cocina: uno pela, otro corta, otro emplata. Nadie hace el plato entero, pero el plato sale."
+      },
+      "tools": [
+        {
+          "cmd": "cut -d \" \" -f N",
+          "does": "se queda con la columna número N de cada línea (separadas por espacios)"
+        },
+        {
+          "cmd": "sort",
+          "does": "ordena las líneas; con -n ordena por número"
+        },
+        {
+          "cmd": "uniq -c",
+          "does": "junta líneas iguales seguidas y dice cuántas había"
+        },
+        {
+          "cmd": "orden1 | orden2",
+          "does": "pasa el resultado de la primera a la segunda"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Nico",
+          "text": "Mira un par de líneas del registro con head y cuenta en qué columna aparece el nombre del origen."
+        },
+        {
+          "who": "Lara",
+          "text": "El origen es la quinta columna. Puedes cortarla con cut, ordenarla con sort y contar cuántas veces sale con uniq -c."
+        },
+        {
+          "who": "Vera",
+          "text": "Escribe: cut -d \" \" -f 5 /srv/tienda/registros/accesos-fallidos.log | sort | uniq -c | sort -n y abre con cat la ficha del origen que quede el último."
+        }
+      ],
+      "debrief": "Has convertido un registro ilegible en una tabla de pocas líneas y has tomado una decisión con datos. Contar te ha dicho dónde mirar; lo que era lo ha dicho la ficha de ese origen: un equipo del almacén con la contraseña caducada. Sin esa segunda fuente, el recuento solo habría sido una sospecha.",
+      "everyday": "Contar es el primer paso para distinguir una avería de un ataque, no el último. Un equipo que falla cuarenta veces desde el mismo sitio apunta a una contraseña caducada, pero hay que ir a comprobar qué equipo es.",
+      "red": "Probar muchas contraseñas contra un inicio de sesión se llama fuerza bruta. Deja exactamente este rastro: muchos fallos seguidos. Por eso los atacantes cuidadosos van despacio y reparten los intentos.",
+      "blue": "Esta cuenta es el día a día de un centro de operaciones de seguridad. De ella salen las defensas clásicas: bloquear tras varios fallos, avisar cuando un origen supera un umbral y revisar las cuentas afectadas.",
+      "closing": "Vera (soltando el lápiz sobre la ficha): Era el lector del almacén peleándose con su clave. Qué susto.\nNico (frunciendo el ceño frente a un archivo de texto): Pues yo acabo de encontrar una cosa en la configuración de reparto que tampoco me cuadra."
+    },
+    {
+      "id": 8,
+      "title": "No es un cifrado",
+      "sender": "Nico",
+      "brief": "Nico (señalando una línea en /srv/tienda/config/mercurio.conf): Revisando la integración de reparto de Mercurio he visto escrito que el token está «cifrado para que no se vea a simple vista».\nSam (inclinándose sobre la pantalla): Tiene letras y números mezclados y acaba en un signo igual.\nNico (negando con la cabeza): Eso a mí no me parece un cifrado. Mira el archivo /srv/tienda/config/mercurio.conf: si sacas el token real, dentro va la clave del nivel y demostramos que no estaba protegido.",
+      "mission": "Saca el token del archivo de configuración, decodifícalo y copia la clave que aparece.",
+      "concept": {
+        "title": "Codificar no es cifrar",
+        "text": "Codificar es escribir lo mismo con otro alfabeto, sin ningún secreto: cualquiera puede deshacerlo. Base64 es la codificación más habitual y se reconoce por sus letras, números y signos igual al final. Cifrar es otra cosa: sin la clave correcta no se puede leer.",
+        "analogy": "Codificar es escribir una nota en morse: parece raro, pero cualquiera con la tabla la lee. Cifrar es guardarla en una caja fuerte."
+      },
+      "tools": [
+        {
+          "cmd": "grep texto archivo",
+          "does": "enseña las líneas que contienen ese texto"
+        },
+        {
+          "cmd": "cut -d = -f 2-",
+          "does": "se queda con lo que va detrás del primer signo igual"
+        },
+        {
+          "cmd": "base64 -d",
+          "does": "decodifica base64 y recupera el texto original"
+        },
+        {
+          "cmd": "echo texto | orden",
+          "does": "pasa un texto escrito por ti a otra orden"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam",
+          "text": "Abre el archivo y mira la línea del token=; lo que viene después del igual parece texto mezclado."
+        },
+        {
+          "who": "Lara",
+          "text": "Puedes pasar ese fragmento codificado por una tubería a base64 -d para leer qué trae dentro."
+        },
+        {
+          "who": "Nico",
+          "text": "Escribe: grep token= /srv/tienda/config/mercurio.conf | cut -d = -f 2- | base64 -d"
+        }
+      ],
+      "debrief": "Has recuperado un «secreto» sin necesitar ninguna clave. El token nunca estuvo protegido: solo estaba escrito de otra forma. Esto demuestra un fallo en esta copia de práctica; no dice que alguien lo haya aprovechado.",
+      "everyday": "Base64 aparece por todas partes: adjuntos de correo, imágenes dentro de páginas, credenciales en cabeceras web. Reconocerlo a simple vista evita creer que algo está protegido cuando no lo está.",
+      "red": "Ante cualquier texto extraño, un atacante prueba primero las codificaciones comunes: base64, hexadecimal, URL. Media docena de intentos bastan para leer muchos secretos mal guardados.",
+      "blue": "Los secretos se guardan cifrados o en un gestor de secretos, con acceso limitado, y nunca en un archivo de configuración legible. Y si uno ha estado expuesto, se cambia.",
+      "closing": "Nico (cambiando el texto de la configuración): Lo sabía: era solo codificación, no un cifrado. Cambio ese token hoy mismo.\nLara (cerrando el primer bloque de notas): Primer acto cerrado: ya sabes moverte, buscar, contar y leer permisos. Mañana seguimos; Sam dice que el ordenador del almacén va a pedales."
+    }
+  ],
+  "actEnding": {
+    "title": "Acto I completado · La trastienda",
+    "scene": [
+      "Mara ha pasado por el obrador con su servilleta tachada en la mano: el pedido de Sam, la devolución de Marta, la copia para Hacienda, los permisos de gerencia y el token de Mercurio.",
+      "Mara (tachando la última línea): Cinco problemas de un día corriente y ni uno ha necesitado llamar a nadie de fuera.",
+      "Nico (cerrando el portátil): Y eso que todo estaba ya ahí dentro; solo faltaba saber preguntar por escrito.",
+      "Lara (pasando la página de su libreta): Mañana cambiamos de pregunta: ya no qué hay guardado, sino qué está encendido.",
+      "Sam (señalando hacia el almacén): Pues empezad por el ordenador del almacén, que esta tarde ya iba renqueando."
+    ],
+    "learned": [
+      "Moverte por carpetas y leer archivos",
+      "Encontrar archivos ocultos y archivos por su nombre",
+      "Filtrar y contar líneas de un registro",
+      "Leer permisos y reconocer un archivo mal protegido",
+      "Distinguir una codificación de un cifrado"
+    ],
+    "next": "El siguiente acto se queda en una máquina, pero cambia la pregunta: ya no qué hay guardado, sino qué está en marcha. Empieza mañana a las siete y media, con Sam mirando un ordenador que no responde."
+  }
+}

@@ -2,5 +2,6 @@
   "id": "H07-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Inicia sesión con demo.pera y la clave de su objeto recuperado del 06. Consulta /api/me y registra userId y nombre devueltos. No cambies de cuenta durante la comprobación."
+  "text": "Guía paso a paso: entra en /mi-cuenta con demo.pera y la contraseña ficticia de verano, y deja que se cargue tu perfil para confirmarlo con Nico.",
+  "who": "Lara"
 }

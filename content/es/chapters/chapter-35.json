@@ -50,7 +50,7 @@
   "predictionQuestion": "¿Pueden dos solicitudes leer el mismo stock si se comprueba antes de actualizar?",
   "guidedSteps": [
     "El orden de lectura y escritura puede romper una condición.",
-    "Usa el lanzador acotado a dos reservas del producto4.",
+    "Usa el lanzador acotado a dos reservas del producto 4.",
     "Compara dos peticiones secuenciales con dos solapadas desde stock1.",
     "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
   ],

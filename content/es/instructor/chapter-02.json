@@ -2,11 +2,11 @@
   "chapterId": "UG-02",
   "solution": "Pulsa Ctrl+Mayús+E (Cmd+Opción+E en macOS), recarga /producto?id=2 y selecciona /api/products?id=2. Copia URL y método de Cabeceras.",
   "expectedTechnicalResult": "Consulta reciente de producto 2 y anotación de URL exacta, método GET e ID 2 contrastados con el evento del servidor.",
-  "understandingAnswer": "El navegador solicita datos, imágenes y otros recursos por separado.",
-  "feedbackOnIncorrect": "El navegador solicita datos, imágenes y otros recursos por separado. Vuelve a comparar las fuentes y repite la observación: Busca la fila cuya dirección incluye /api/products e id=2; no el archivo de imagen.",
+  "understandingAnswer": "El navegador solicita datos, estilos y código en peticiones separadas.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "No se diagnostica todavía la causa del precio. Se conserva la petición correcta para leerla.",
   "positiveTest": "El evento de datos corresponde al producto 2.",
-  "negativeTest": "La URL de una imagen no se acredita como consulta de producto.",
+  "negativeTest": "La dirección del catálogo o de un archivo de código no acredita la consulta individual del producto.",
   "commonMistakes": [
     "Anotar una petición de imagen o usar un registro de una ejecución anterior.",
     "Usar evidencia de otra ejecución o identidad."

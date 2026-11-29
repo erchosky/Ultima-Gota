@@ -1,3 +1,4 @@
+import {proposalFor} from "../support/corrections.ts";
 import { before,after,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -43,7 +44,7 @@ test('07 requiere sesión y perfil del servidor; revocación se comprueba en cop
   const logged=await store.request('/api/login',{username:demo.name,password:demo.password});assert.equal(logged.status,200);assert.ok(logged.headers.get('set-cookie')?.includes('HttpOnly'));
   const profile=(await store.request('/api/me')).data;assert.deepEqual(profile,{name:demo.name,userId:demo.id});assert.equal('password' in profile,false);
   assert.equal((await c.request('/api/chapters/7/evidence',evidence({name:profile.name,userId:profile.userId}))).status,200);
-  const [comparison,note]=await Promise.all([c.request('/api/chapters/7/correction',{}),c.request('/api/notes',{chapter:7,kind:'observed',expected:'Conservar también la nota durante la comparación.',observed:'Trabajo de revisión y nota concurrentes.'})]);
+  const [comparison,note]=await Promise.all([c.request('/api/chapters/7/correction',await proposalFor(c,7)),c.request('/api/notes',{chapter:7,kind:'observed',expected:'Conservar también la nota durante la comparación.',observed:'Trabajo de revisión y nota concurrentes.'})]);
   assert.equal(comparison.status,200);assert.equal(note.status,200);assert.equal((await c.request('/api/state')).data.campaign.notes.length,1);
   await finish(c,7,{name:profile.name,userId:profile.userId});
   assert.equal((await store.request('/api/me')).status,200);assert.ok((await c.request('/api/state')).data.campaign.patches.includes('demo-account-revoked'));
@@ -62,7 +63,7 @@ test('Cancelar una comparación no permite que sobrescriba una nota posterior',a
   await store.request('/api/login',{username:demo.name,password:demo.password});await store.request('/api/me');
   assert.equal((await c.request('/api/chapters/7/evidence',evidence({name:demo.name,userId:demo.id}))).status,200);
   const abort=new AbortController();
-  const request=fetch(lab.classroom+'/api/chapters/7/correction',{method:'POST',headers:{Cookie:c.cookie,Origin:lab.classroom,'Content-Type':'application/json','X-UG-CSRF':c.csrf},body:'{}',signal:abort.signal}).catch(error=>{assert.equal(error.name,'AbortError');});
+  const request=fetch(lab.classroom+'/api/chapters/7/correction',{method:'POST',headers:{Cookie:c.cookie,Origin:lab.classroom,'Content-Type':'application/json','X-UG-CSRF':c.csrf},body:JSON.stringify(await proposalFor(c,7)),signal:abort.signal}).catch(error=>{assert.equal(error.name,'AbortError');});
   await new Promise(r=>setTimeout(r,80));abort.abort();await request;
   const note=await c.request('/api/notes',{chapter:7,kind:'limitation',expected:'La nota debe conservarse después del trabajo cancelado.',observed:'La conexión del navegador se cerró durante una comparación.'});assert.equal(note.status,200);
   const state=(await c.request('/api/state')).data;assert.equal(state.campaign.entries[7].patch,true);assert.equal(state.campaign.notes.length,1);

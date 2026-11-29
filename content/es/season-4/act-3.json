@@ -1,0 +1,317 @@
+{
+  "act": {
+    "number": 3,
+    "title": "Lo que se guarda mal",
+    "intro": "Con las credenciales del nivel anterior se puede leer una copia antigua de la tabla de usuarios. Las contraseñas no están en claro: son cadenas raras de distinta longitud. Mara autoriza las pruebas en esta copia local con datos ficticios."
+  },
+  "levels": [
+    {
+      "id": 9,
+      "title": "La copia de las claves",
+      "sender": "Nico",
+      "brief": "Hay una copia antigua de las cuentas con contraseñas que parecen huellas distintas. Quiero saber cómo las guardábamos y qué cambia entre unas y otras. No hace falta averiguar ninguna todavía; primero comparemos lo que hay.",
+      "mission": "Examina la copia antigua de claves con Nico para distinguir qué formato usa cada cuenta y cuáles están peor guardadas.",
+      "debrief": "Has distinguido las huellas rápidas de las lentas con sal. La longitud orienta, pero el formato y el algoritmo son lo que permiten comparar su coste.",
+      "closing": "Nico (reconociendo el formato): Las huellas viejas son de cuando montó la web antigua Ivo. Las nuevas las cambié yo hace dos veranos.\nLara (pensativa): Pues comparemos con una lista corta del barrio cuántas de las viejas caen enseguida.",
+      "concept": {
+        "title": "La huella de una contraseña",
+        "text": "Un resumen sirve para comparar sin guardar el texto original. La sal distingue huellas y el coste dificulta probar candidatas.",
+        "analogy": "Cada cerradura necesita tiempo para probar una llave; una buena cerradura hace esa prueba lenta."
+      },
+      "everyday": "Revisar contraseñas guardadas incluye coste y sal, no solo longitud.",
+      "red": "Clasifica antes de elegir una herramienta.",
+      "blue": "Resúmenes lentos con sal única; no guardar contraseñas en claro.",
+      "hints": [
+        {
+          "who": "Nico · lo que vio",
+          "text": "Las cadenas de la copia no se parecen unas a otras."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Las cuentas antiguas y nuevas no usan el mismo formato."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Dos marcas pueden parecer fuertes y costar tiempos muy distintos de reproducir."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Obtén una copia con las credenciales de configuración, guárdala en tu espacio e identifica y clasifica las tres cuentas."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "base -u usuario -p clave > /tmp/copia.txt",
+          "does": "exporta una copia con credenciales encontradas"
+        },
+        {
+          "cmd": "hashes identificar archivo",
+          "does": "identifica forma y coste"
+        },
+        {
+          "cmd": "hashes clasificar cuenta rapido|lento",
+          "does": "registra una clasificación tras examinar la copia"
+        }
+      ],
+      "steps": [
+        "Obtén una copia con las credenciales de configuración, guárdala en tu espacio e identifica y clasifica las tres cuentas.",
+        "Abre «Obrador» y mira primero qué archivos y nombres permite guardar el panel."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "El diccionario del barrio",
+      "sender": "Lara",
+      "brief": "Vera pregunta si poner una mayúscula y un número basta para tener una contraseña buena. Vamos a probarlo con una lista corta del barrio y las huellas de la copia. Fíjate también en las que resisten: que una no salga no demuestra que sea imposible recuperarla.",
+      "mission": "Comprueba cuántas claves de esa copia salen rápido usando palabras del barrio y muéstrale a Vera por qué una mayúscula y un año no bastan.",
+      "debrief": "La lista permitió recuperar las contraseñas que contenía comparando sus huellas. La sal y un algoritmo lento aumentan el coste; una contraseña previsible sigue siendo previsible.",
+      "closing": "Vera (incredula): ¿«Naranja2024» estaba la primera en el diccionario del barrio?\nLara (seria): La primera. Poner una mayúscula y un número al año no hace fuerte una contraseña previsible.",
+      "concept": {
+        "title": "Probar una lista, comparar huellas",
+        "text": "Un diccionario prueba candidatas. Una contraseña no recuperada solo ha resistido ESA lista.",
+        "analogy": "Que tu llave no esté en un llavero no demuestra que no haya otra copia."
+      },
+      "everyday": "Una contraseña con año y mayúscula puede aparecer en listas pequeñas.",
+      "red": "Prueba candidatas y compara sin afirmar que has invertido la huella.",
+      "blue": "Clave única y larga junto con resumen lento con sal; renovar las expuestas.",
+      "hints": [
+        {
+          "who": "Lara · lo que vio",
+          "text": "Vera me preguntó si el nombre del zumo y el año bastaban."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Hay un diccionario de ejemplo en la carpeta del servicio; puedes crear otro con printf."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una cerradura lenta sigue cediendo si la primera llave es la buena."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Exporta la copia y prueba un diccionario leído o creado por ti. Mira qué cuenta cae rápido, cuál lento y cuál no cae."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "hashes ayuda",
+          "does": "operaciones de identificación y diccionario"
+        },
+        {
+          "cmd": "printf",
+          "does": "crea un archivo en tu carpeta o /tmp"
+        },
+        {
+          "cmd": "cat /home/etiquetas/LEEME.txt",
+          "does": "indica el diccionario de ejemplo"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Añadir un número al final de todas.",
+            "ok": false,
+            "why": "Las reglas comunes también se prueban con diccionarios."
+          },
+          {
+            "text": "Renovar las expuestas con claves únicas, retirar la copia y usar resúmenes lentos con sal.",
+            "ok": true,
+            "why": "Clave única y larga junto con resumen lento con sal; renovar las expuestas."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "title": "La llave bajo el felpudo",
+      "sender": "Nico",
+      "brief": "Nico (señalando una carpeta de copias): He encontrado una llave remota tirada aquí dentro y no sé de qué equipo es.\nArturo (echándole un vistazo rápido): ¡Ah, eso lo dejaba Dani para entrar rápido cuando daba de alta una máquina! Cosas de agilizar soporte.\nNico (serio): Agilizar o no, quiero saber exactamente a qué máquina y cuenta da paso antes de revocarla, para no cortar las copias de verdad.",
+      "mission": "Comprueba adónde y con qué cuenta deja entrar esa llave olvidada en las copias antes de que Nico la retire.",
+      "debrief": "El archivo de llave abrió la cuenta del servidor de fotos. Revocarlo y retirar su copia legible corta ese acceso sin convertir cualquier archivo encontrado en una prueba de intrusión pasada.",
+      "closing": "Nico (revocando la llave delante de todos): Llevaba ahí ocho meses desde la mudanza del servidor de fotos. Ya está fuera.\nSam (levantando la mano): Pues ya que repasáis llaves, mirad si mi contraseña antigua sigue abriendo alguna puerta del obrador.",
+      "concept": {
+        "title": "Un archivo puede ser una llave",
+        "text": "Una clave privada sirve para autenticarse. Copiarla sin protegerla puede copiar también el acceso.",
+        "analogy": "Guardar una copia de la llave dentro del coche facilita abrir el coche."
+      },
+      "everyday": "Las copias de archivos también pueden copiar accesos remotos.",
+      "red": "Lee permisos y destino antes de probar una llave.",
+      "blue": "Revoca la llave expuesta; protege la nueva y conserva el trabajo de copias.",
+      "hints": [
+        {
+          "who": "Nico · lo que vio",
+          "text": "La llave era de la mudanza, hace ocho meses."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El archivo de la copia permite leer a otros usuarios. El destino se ve en la configuración."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cambiar el llavero sin cambiar la cerradura no revoca una copia robada."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Busca los archivos de llave, lee permisos y prueba el usuario y destino que describe la configuración."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "find /srv/copias -name \"*.pem\"",
+          "does": "localiza posibles llaves"
+        },
+        {
+          "cmd": "ssh -i archivo usuario@host",
+          "does": "prueba la llave en el destino autorizado"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Ocultar el archivo con un punto.",
+            "ok": false,
+            "why": "Ocultar un nombre no retira una llave que ya pudo copiarse."
+          },
+          {
+            "text": "Revocar la llave expuesta y guardar la nueva protegida fuera de las copias.",
+            "ok": true,
+            "why": "Revoca la llave expuesta; protege la nueva y conserva el trabajo de copias."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "title": "La de siempre, ¿otra vez?",
+      "sender": "Sam",
+      "brief": "Yo ya uso una clave distinta para cada cosa. Eso del gestor me costó una tarde, pero ahora duermo mejor. ¿Puedes comprobar que mi clave vieja ya no abre nada y mirar si queda alguna cuenta técnica con la costumbre de antes?",
+      "mission": "Verifica si la contraseña antigua de Sam (o alguna otra recuperada) sigue abriendo otros servicios del obrador.",
+      "debrief": "La clave antigua de Sam fue rechazada. Otra credencial técnica sí abría más de un servicio; renovarla por servicio corta la reutilización y conserva las conexiones necesarias.",
+      "closing": "Sam (sonriendo satisfecho): ¡Ni una cuenta abre con la vieja! Ese gestor que me enseñó Lara funciona.\nLara (apuntando una tarea pendiente): Queda revisar qué puede hacer cada cuenta técnica aquí dentro sin supervisión.",
+      "concept": {
+        "title": "Un fallo también deja una prueba",
+        "text": "Cada intento registra servicio y resultado. Una contraseña antigua puede haber dejado de servir.",
+        "analogy": "Una llave que antes abría tres puertas puede no abrir ya ninguna."
+      },
+      "everyday": "Un informe útil incluye intentos fallidos y su alcance.",
+      "red": "Prueba reutilización solo en los servicios autorizados.",
+      "blue": "Contraseñas distintas por servicio; renovar la cuenta técnica reutilizada.",
+      "hints": [
+        {
+          "who": "Sam · lo que vio",
+          "text": "Quiero que esta vez apuntemos también lo que NO abre."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La copia antigua conserva una contraseña de Sam que ya no sirve; la cuenta técnica sigue igual."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una llave vieja en un cajón no describe las cerraduras actuales."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Prueba la antigua de Sam en SSH, portal y carpetas compartidas, y contrasta la cuenta técnica recuperada."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "ssh usuario@host clave",
+          "does": "prueba una contraseña en SSH simulado"
+        },
+        {
+          "cmd": "smbclient host -U usuario%clave",
+          "does": "prueba carpetas compartidas"
+        },
+        {
+          "cmd": "cat /home/etiquetas/LEEME.txt",
+          "does": "contexto de las credenciales antiguas"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Cambiar otra vez las claves de Sam.",
+            "ok": false,
+            "why": "Lo demostrado afecta a la cuenta técnica; la antigua de Sam ya no sirve."
+          },
+          {
+            "text": "Renovar la credencial técnica y usar una distinta por servicio.",
+            "ok": true,
+            "why": "Contraseñas distintas por servicio; renovar la cuenta técnica reutilizada."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Con fecha",
+    "scene": [
+      "Mara, con una servilleta: Entonces el problema ya no es Sam.",
+      "Sam: Apúntalo. Con fecha.",
+      "Lara guarda el resultado de los tres intentos fallidos junto al que sí funcionó."
+    ],
+    "learned": [
+      "Distinguir resúmenes rápidos y lentos con sal.",
+      "Probar llaves y reutilización sin atribuir cuentas a personas."
+    ],
+    "next": "Una cuenta también puede tener más permisos de los que necesita."
+  }
+}

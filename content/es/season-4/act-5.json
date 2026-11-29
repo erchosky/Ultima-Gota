@@ -1,0 +1,235 @@
+{
+  "act": {
+    "number": 5,
+    "title": "Cerrar bien",
+    "intro": "Mara ha decidido dejar a Dani aplicar lo que propuso. Quiere que el aprendiz lo compruebe después, sin fiarse de nadie. Mara autoriza las pruebas en esta copia local con datos ficticios."
+  },
+  "levels": [
+    {
+      "id": 18,
+      "title": "La propuesta de Dani",
+      "sender": "Mara",
+      "brief": "Mara (poniendo un folio firmado sobre la mesa): La propuesta de Dani está por escrito y le he dejado aplicarla en esta copia.\nDani (apoyado en el marco, relajado): Solo lo necesario para no quedarme tirado si falla el lector a deshoras.\nMara (mirándote): Ahora comprueba su trabajo igual que comprobarías el de Nico: lector y etiquetas funcionando, y el mantenimiento justo. Caer bien no es una comprobación.",
+      "mission": "Comprueba el montaje que propone Dani en el obrador: que el lector esté cerrado, la impresora al día y su cuenta de mantenimiento justa para trabajar.",
+      "debrief": "El lector ya no ofrece aquel diagnóstico y la impresora rechaza la clave de fábrica. La propuesta de Dani funciona; su cuenta pedía más alcance del necesario. La cuenta acotada conserva el mantenimiento.",
+      "closing": "Dani (riéndose sin perder la calma): Es más cómodo dejarlo abierto del todo, ¿no?\nMara (firme): Más cómodo para ti.\nNico (pegando la hoja junto al mapa): Al menos queda por escrito y no dependemos de que nadie se acuerde.",
+      "concept": {
+        "title": "Comprobar el trabajo de otro",
+        "text": "Una corrección necesita ataques bloqueados y trabajo legítimo funcionando. Los permisos se miden aparte.",
+        "analogy": "Recoger un coche del taller incluye comprobar el freno y que el coche avance."
+      },
+      "everyday": "Aceptar un mantenimiento incluye comprobar permisos y que el servicio trabaje.",
+      "red": "Comprueba los accesos antiguos y el alcance de la cuenta nueva.",
+      "blue": "Permiso mínimo para los dos reinicios, con pruebas negativas y positivas guardadas.",
+      "hints": [
+        {
+          "who": "Mara · lo que vio",
+          "text": "Dani dice que está hecho. Sam se fía y Nico quiere verlo."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Cerrar el diagnóstico y actualizar no justifica una cuenta con todos los permisos."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un parte del taller no sustituye comprobar el freno."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee el encargo de mantenimiento; prueba escaneo completo, contraseña de fábrica, plantilla, impresión y sudo -l."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "cat /home/mantenimiento/LEEME.txt",
+          "does": "qué se debe intentar y con qué destinos"
+        },
+        {
+          "cmd": "nmap -sV -p- host",
+          "does": "incluye puertos altos"
+        },
+        {
+          "cmd": "sudo -l",
+          "does": "mide el alcance de la cuenta"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Conservar todos los permisos para ahorrar llamadas.",
+            "ok": false,
+            "why": "El trabajo de dos servicios no requiere administrar toda la máquina."
+          },
+          {
+            "text": "Dar a mantenimiento solo el reinicio de etiquetas y copias.",
+            "ok": true,
+            "why": "Permiso mínimo para los dos reinicios, con pruebas negativas y positivas guardadas."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "title": "El recambio de Arturo",
+      "sender": "Mara",
+      "brief": "Arturo (sacando un folleto satinado sobre la caja de naranjas): El portal no arranca, Mara. Ese ordenador está frito. Por cuarenta euros al mes te pongo equipo nuevo hoy mismo.\nMara (apartando el folleto sin mirarlo): Antes de sacar la servilleta y firmar nada, averigua qué le pasa de verdad al nuestro.\nNico (enchufando la pantalla de diagnóstico): Si podemos seguir preparando pedidos con este equipo, prefiero saber qué falla.",
+      "mission": "Investiga por qué no arranca hoy el portal en nuestro ordenador antes de que Mara firme el presupuesto de recambio que trajo Arturo.",
+      "debrief": "El disco lleno impedía escribir al portal. El registro del lector ocupaba el espacio; al tratarlo, el portal volvió a aceptar un pedido. No había prueba de que hiciera falta cambiar de ordenador.",
+      "closing": "Arturo (recogiendo el folleto con sonrisa tiesa): Bueno… pero ese equipo acabará fallando igual.\nMara (guardando el presupuesto sin firmar): Como todo, Arturo. Cuando falle de verdad, te llamo.",
+      "concept": {
+        "title": "Diagnosticar antes de comprar",
+        "text": "Un registro sin espacio puede impedir que el portal arranque. El síntoma no identifica la pieza averiada.",
+        "analogy": "Una cocina parada puede necesitar vaciar un cubo, no comprar una cocina."
+      },
+      "everyday": "Cuando una app falla, mira registros y espacio antes de comprar hardware.",
+      "red": "Una indisponibilidad también puede nacer de un problema operativo.",
+      "blue": "Conservar y comprimir registros, limitar su crecimiento y repetir un pedido.",
+      "hints": [
+        {
+          "who": "Mara · lo que vio",
+          "text": "Arturo dice que hay que tirarlo; el lunes funcionaba todo salvo el portal."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El registro del lector creció por el cable intermitente hasta llenar el disco."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una mesa sin sitio no se arregla comprando otra caja registradora."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee el error, comprueba espacio y tamaño por archivo; comprime el registro causante, reinicia y guarda un pedido de prueba."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "df -h / du -h /var/log",
+          "does": "espacio y quién lo ocupa"
+        },
+        {
+          "cmd": "gzip archivo",
+          "does": "comprime el registro identificado sin borrar evidencia"
+        },
+        {
+          "cmd": "systemctl restart portal",
+          "does": "arranca el portal tras recuperar espacio"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": 20,
+      "title": "La otra puerta",
+      "sender": "Mara",
+      "brief": "Mara (señalando el mapa entero de la pared): Nos falta responder entera la pregunta de Nico: desde una cuenta de bar, ¿hasta dónde se llegaba antes de los arreglos?\nNico (abriendo la copia histórica): La tienda real conserva todas las mejoras; esta copia anterior reproduce cómo estaba todo el día uno.\nLara (mirando el último extremo): Encadena lo que ya sabes y dime dónde acaba hoy nuestro permiso.",
+      "mission": "En la copia histórica del día uno, sigue el rastro completo desde una cuenta de bar hasta el ordenador del obrador para ver con qué más está conectado.",
+      "debrief": "Has encadenado fallos de una copia anterior y leído como administrador la segunda interfaz. La tienda conserva sus correcciones. Encontrar esa red no autoriza a abrir los documentos del despacho.",
+      "closing": "Nico (siguiendo el cable azul con el dedo): Ese cable no es nuestro: es el que puso la gestoría para pasar la contabilidad.\nMara (atónita): ¿El ordenador de las etiquetas del obrador está conectado directamente al de las facturas de doña Carmen?\nSam (bajando el volumen de la radio de golpe): …",
+      "concept": {
+        "title": "Encadenar sin perder el alcance",
+        "text": "Cada acceso tiene un usuario y cada prueba un límite. La segunda red se documenta sin investigarla.",
+        "analogy": "Encontrar otra puerta no da permiso para cruzarla."
+      },
+      "everyday": "Un acceso nuevo obliga a documentar alcance, usuario y límite.",
+      "red": "Encadena resultados observados sin atribuirlos a una persona.",
+      "blue": "Cierra la cadena y verifica que la tienda sigue imprimiendo.",
+      "hints": [
+        {
+          "who": "Mara · lo que vio",
+          "text": "Quiero contestar entera la pregunta con la que empezó esta temporada."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Es una copia etiquetada anterior a los arreglos; la tienda principal los conserva."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Ver otro pasillo no autoriza a revisar todos los despachos."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "El alcance autorizado está en el portal. Trabaja sobre lo que puedas observar y documenta dónde te detienes."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "GET /alcance",
+          "does": "permiso y límite de la revisión"
+        },
+        {
+          "cmd": "help",
+          "does": "las herramientas de la temporada"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Ocultar el mapa de la segunda red.",
+            "ok": false,
+            "why": "No enseñar la red no evita la cadena de acceso que se acaba de demostrar."
+          },
+          {
+            "text": "Limitar destinos y plantillas, renovar la cuenta técnica y cerrar las cuatro vías de privilegios.",
+            "ok": true,
+            "why": "Cierra la cadena y verifica que la tienda sigue imprimiendo."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "La otra puerta",
+    "scene": [
+      "Nico: Eso es el cable que puso la gestoría. Para la contabilidad.",
+      "Mara: ¿El ordenador de las etiquetas está conectado al de las facturas?",
+      "Nadie responde todavía. La segunda red queda anotada, sin cruzarla."
+    ],
+    "learned": [
+      "Comprobar arreglos con abuso bloqueado y uso legítimo.",
+      "Diagnosticar una avería y documentar el límite de una cadena."
+    ],
+    "next": "La siguiente revisión necesita un alcance nuevo: el despacho de doña Carmen."
+  }
+}

@@ -1,3 +1,6 @@
+import {completeReview} from "../support/learning.ts";
+import {proposalFor} from "../support/corrections.ts";
+import { answerFor } from '../support/complete-act-one.ts';
 import { before,after,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -6,7 +9,7 @@ let lab:Awaited<ReturnType<typeof startLab>>;
 before(async()=>{lab=await startLab();});after(async()=>{await lab?.stop();});
 const payload=(fields:Record<string,unknown>)=>({expected:'Espero contrastar una respuesta real con su presentación.',observed:'He observado la respuesta concreta de esta ejecución.',fields});
 async function prepare(classroom:ReturnType<typeof makeClient>,n:number){const result=await classroom.request(`/api/chapters/${n}/start`,{prediction:'Creo que la respuesta y la pantalla pueden compararse.'});assert.equal(result.status,200);const store=makeClient(lab.store);const path=result.data.launchUrl.replace(lab.store,'');assert.equal((await store.request(path)).status,302);return store;}
-async function understand(client:ReturnType<typeof makeClient>,n:number){const answer=['a','b','c'][(n+1)%3];const r=await client.request(`/api/chapters/${n}/understanding`,{answer});assert.equal(r.status,200,JSON.stringify(r.data));}
+async function understand(client:ReturnType<typeof makeClient>,n:number){const answer=await answerFor(client,n);const r=await client.request(`/api/chapters/${n}/understanding`,{answer});assert.equal(r.status,200,JSON.stringify(r.data));}
 
 test('Alumno recibe solo contenido desbloqueado y ninguna solución privada',async()=>{
   const client=makeClient(lab.classroom);assert.equal((await client.init()).status,200);
@@ -51,7 +54,7 @@ test('Recorrido técnico01–05 verifica datos y corrección real en navegador',
     if(n===2)assert.equal((await client.request('/api/chapters/2/evidence',payload({...fields[n],resource:lab.store+'/assets/imagen.png'}))).status,400);
     if(n===3)assert.equal((await client.request('/api/chapters/3/evidence',payload({...fields[n],priceCents:240}))).status,400);
     assert.equal((await client.request(`/api/chapters/${n}/evidence`,payload(fields[n]))).status,200);
-    if(n===5){assert.equal((await client.request('/api/chapters/5/understanding',{answer:'a'})).status,409);const correction=await client.request('/api/chapters/5/correction',{});assert.equal(correction.status,200,JSON.stringify(correction.data));assert.equal(correction.data.report.engine,'Chromium aislado');const repeated=await client.request('/api/chapters/5/correction',{});assert.equal(repeated.status,200);assert.equal(repeated.data.report.at,correction.data.report.at);}
+    if(n===5){await completeReview(client,n);assert.equal((await client.request('/api/chapters/5/understanding',{answer:'a'})).status,409);const correction=await client.request('/api/chapters/5/correction',await proposalFor(client,5));assert.equal(correction.status,200,JSON.stringify(correction.data));assert.equal(correction.data.report.engine,'Chromium aislado');const repeated=await client.request('/api/chapters/5/correction',await proposalFor(client,5));assert.equal(repeated.status,200);assert.equal(repeated.data.report.at,correction.data.report.at);}
     await understand(client,n);
   }
   const state=(await client.request('/api/state')).data;assert.equal(state.active,6);assert.equal(Object.values(state.campaign.entries).filter((e:any)=>e.completed).length,5);
@@ -98,4 +101,28 @@ test('Bundles públicos excluyen contenido de profesor y capítulos futuros',asy
     // Comprobamos datos y texto de solución reales, no la presencia de una clave de esquema.
     for(const marker of ['DEMO-Pera-Verano!','hist-session-17','falsePositiveChecks','Abre /producto?id=1, selecciona la barra de direcciones, cambia únicamente 1 por 2'])assert.equal(source.includes(marker),false,marker);
   }
+});
+test('Inicio, observación viva y entrega autoDetected funcionan sin predicción ni expectativa previa',async()=>{
+  const client=makeClient(lab.classroom);assert.equal((await client.init()).status,200);
+  const obs0=await client.request('/api/chapters/1/observation');
+  assert.equal(obs0.status,200);assert.equal(obs0.data.hasRun,false);assert.equal(obs0.data.autoDetect,true);
+  const started=await client.request('/api/chapters/1/start',{});
+  assert.equal(started.status,200);
+  const store=makeClient(lab.store);
+  const redirect=await store.request(started.data.launchUrl.replace(lab.store,''));
+  assert.equal(redirect.status,302);
+  await store.request('/api/products?id=3');
+  const obsWrong=await client.request('/api/chapters/1/observation');
+  assert.equal(obsWrong.data.ready,false);assert.match(obsWrong.data.reaction,/id=3/);
+  await store.request('/api/products?id=999');
+  const obsMissing=await client.request('/api/chapters/1/observation');
+  assert.equal(obsMissing.data.ready,false);assert.match(obsMissing.data.reaction,/404/);
+  assert.equal((await client.request('/api/chapters/1/evidence',{autoDetected:true})).status,400);
+  await store.request('/api/products?id=1');await store.request('/api/products?id=2');
+  const obsReady=await client.request('/api/chapters/1/observation');
+  assert.equal(obsReady.data.ready,true);
+  const evidence=await client.request('/api/chapters/1/evidence',{autoDetected:true,expected:'',observed:''});
+  assert.equal(evidence.status,200);
+  await understand(client,1);
+  assert.equal((await client.request('/api/chapters/2')).status,200);
 });

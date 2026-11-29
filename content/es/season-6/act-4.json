@@ -1,0 +1,289 @@
+{
+  "act": {
+    "number": 4,
+    "title": "Tomar medidas",
+    "intro": "La tienda sigue abierta. Cada medida deja una consecuencia en la pantalla y otra en el trabajo de alguien."
+  },
+  "levels": [
+    {
+      "id": 15,
+      "title": "Una medida acotada",
+      "sender": "Mara",
+      "brief": "Mara: «Ya sabemos qué origen va probando claves. Nico dice que bloqueemos el rango entero. Antes de darlo por hecho, mira a quién más dejaría fuera. Tere tiene que seguir pidiendo».",
+      "mission": "Frena el origen que va probando contraseñas poco a poco sin dejar fuera al barrio ni cortar los pedidos de Tere.",
+      "concept": {
+        "title": "Contener con precisión",
+        "text": "Un rango incluye muchas direcciones. Si la medida alcanza a clientes, has añadido una avería a la que querías resolver. Se puede deshacer y comprobar otra vez.",
+        "analogy": "Cerrar una calle entera para que no entre un coche también deja fuera al reparto."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Horas y grupos",
+          "does": "Iguala relojes o agrupa fallos para comparar patrones; el original se conserva."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "Tere sigue usando la misma conexión. No la dejes fuera por compartir una parte de la dirección."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El bloqueo afecta al acceso al portal. Tere usa una conexión cercana a la del origen investigado: mira si sigue pudiendo pedir cuando cambias el alcance de la medida."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cerrar una calle para parar una bicicleta también deja al reparto fuera. Prueba el bloqueo concreto y el pedido de Tere."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Identifica el origen por el patrón, no por su posición en la lista. Deshaz medidas sobrantes antes de repetir las dos baterías."
+        }
+      ],
+      "debrief": "Has contenido una dirección sin dejar fuera a las conexiones legítimas de la tienda.",
+      "everyday": "Antes de bloquear una red, identifica servicios y personas que comparten esa salida.",
+      "red": "Un bloqueo por dirección es una contención local; no demuestra quién actuó ni corrige la contraseña débil.",
+      "blue": "Empieza por el alcance mínimo y vuelve a probar tanto el intento indebido como el trabajo normal.",
+      "closing": "Nico (revisando la lista): Iba a dejar fuera de servicio al bar de Tere con el bloqueo entero.\nMara (negando seria): Ibas a dejarme a mí sin Tere."
+    },
+    {
+      "id": 16,
+      "title": "Sesiones y permisos",
+      "sender": "Vera",
+      "brief": "Vera (con el móvil pegado a la oreja): Una de las claves flojas del bar de al lado sí la acertaron. Su dueño me acaba de llamar asustado.\nArturo (pasando recado por la puerta): Dile que me llame a mí, Vera; en diez minutos le migro toda la tienda a otro proveedor.\nVera (tapando el micrófono y mirándote): Antes de que pesque en río revuelto, ya tengo permiso del dueño: mira qué tocó esa sesión, ciérrala y renueva su entrada sin dejar tirado al barrio.",
+      "mission": "Revisa la sesión abierta del bar con permiso de su dueño para saber qué vio y devuélvele la cuenta limpia sin echar a nadie más.",
+      "concept": {
+        "title": "Revocar sesiones y credenciales",
+        "text": "Cambiar una clave frena entradas nuevas, pero una sesión abierta puede conservar su autorización. Borrar la cuenta impide trabajar al dueño legítimo.",
+        "analogy": "Cambiar la cerradura no saca a quien ya está dentro; tampoco hace falta derribar la casa."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Vera · lo que vivió",
+          "text": "La llamada es difícil aunque solo haya mirado el catálogo. Le contaremos eso, sin inventar que descargó las facturas."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El escenario separa contraseña y sesión. El cierre de sesiones de otra cuenta o de todas tiene consecuencias distintas."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cambiar la cerradura no retira las pulseras ya repartidas. Revoca la sesión afectada y comprueba el acceso nuevo del dueño."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee qué cuenta acertó y qué hizo. Comprueba por separado la sesión que seguía abierta y una entrada con la clave antigua."
+        }
+      ],
+      "debrief": "Has cortado la sesión y la credencial comprometidas, manteniendo el bar y los carritos ajenos.",
+      "everyday": "Al recuperar una cuenta, revisa actividad, revoca sesiones y renueva credenciales con el titular.",
+      "red": "Una contraseña nueva no invalida necesariamente una sesión ya emitida.",
+      "blue": "Revoca lo comprometido y comunica con precisión el alcance observado, sin afirmar que se revisó lo que no se miró.",
+      "closing": "Vera (colgando tranquila): Ya entra con clave nueva y le he explicado exactamente qué se vio y qué no. Se queda con nosotros.\nMara (acercándole una taza): Tómate esto antes de que se enfríe, que Arturo ya venía con la carpeta lista."
+    },
+    {
+      "id": 17,
+      "title": "La puerta entre las dos calles",
+      "sender": "Doña Carmen",
+      "brief": "Doña Carmen: «El cable sigue siendo necesario. Las facturas tienen que llegar al disco esta noche. Lo que no quiero es que por él se pueda pasar al resto del despacho. Dígame qué deja abierto y para qué».",
+      "mission": "Deja pasar por el cable solo las copias de facturas hacia el despacho de doña Carmen y cierra el resto de puertas entre las dos redes.",
+      "concept": {
+        "title": "Una regla entre redes",
+        "text": "Una regla combina origen, destino y puerto. La excepción necesaria se acompaña de una denegación para lo demás. Un puerto parecido no sirve para la misma tarea.",
+        "analogy": "Un portero con una lista de quién pasa, a qué puerta y con qué encargo."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "No hace falta entrar a mis carpetas para dejar una copia en el disco. Las dos cosas no son el mismo permiso."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La regla de paso se consulta junto a «cerrar todo lo demás». Sin el cierre, una excepción no restringe las demás rutas."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El portero necesita una lista concreta: de dónde, hacia dónde y por qué puerta. Después verifica la copia que sí tiene que pasar."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee el destino del registro de copias. Después prueba la puerta de administración y los servicios del despacho, además de la copia nocturna."
+        }
+      ],
+      "debrief": "El salto indebido queda cortado y la copia conserva su destino y su puerto de trabajo.",
+      "everyday": "Documenta flujos necesarios entre redes antes de escribir las excepciones del cortafuegos.",
+      "red": "Un equipo con acceso a dos redes puede servir de paso si no se filtran los destinos y servicios.",
+      "blue": "Permite el flujo mínimo y comprueba explícitamente qué sigue denegado.",
+      "closing": "Doña Carmen (inclinada sobre la hoja): ¿Todo ese muro se resume en abrir una sola línea?\nNico (cerrando el resto): Y bloquear lo demás por defecto. Era la parte que nos faltaba."
+    },
+    {
+      "id": 18,
+      "title": "Recuperar sin perder el trabajo",
+      "sender": "Sam",
+      "brief": "Sam (hecho un flan junto a la caja): Vale, fui yo. Importé la columna vacía y medio catálogo ha salido a cero euros.\nMara (sacando la tarifa impresa): Los pedidos de esta mañana antes del error están bien. Recupera lo de ayer sin borrar las ventas limpias de hoy.",
+      "mission": "Recupera los precios buenos desde una copia verificada después del despiste de Sam sin borrar los pedidos reales que ya han entrado hoy.",
+      "concept": {
+        "title": "Recuperación parcial",
+        "text": "Restaurar una base entera puede devolver datos correctos y borrar trabajo nuevo. Hay que verificar la copia, elegir qué recuperar y contrastar los datos y su uso.",
+        "analogy": "Cambiar una hoja mal escrita del cuaderno no obliga a tirar las páginas de hoy."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Sam · lo que vivió",
+          "text": "Los pedidos de esta mañana ya tienen dueño e importe. No los sustituyas por el catálogo de ayer."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La restauración cambia precios, pedidos o ambos según el alcance. Una copia alterada devuelve también su precio alterado."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Si se estropea una balda no vacías la tienda. Recupera los precios y mira qué pedidos entraron después de la copia."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "No te conformes con que desaparezcan los ceros: compara con la tarifa y revisa que las órdenes de hoy sigan disponibles para preparar."
+        }
+      ],
+      "debrief": "Has recuperado los precios comprobados sin perder pedidos actuales. La causa registrada fue una columna vacía, sin prueba de ataque.",
+      "everyday": "Antes de restaurar, decide qué datos están dañados y cuáles deben conservar cambios recientes.",
+      "red": "Una avería de datos puede parecer un ataque; el registro de la actualización permite contrastar su causa.",
+      "blue": "Valida la copia y el alcance, luego comprueba valores y continuidad del trabajo.",
+      "closing": "Sam (aliviado): Vale, la lié yo…\nMara (mirando las cuentas cuadradas): Sí, y también lo has recuperado tú sin perder ni un ticket de la mañana."
+    },
+    {
+      "id": 19,
+      "title": "Una regla que sirva",
+      "sender": "Nico",
+      "brief": "Nico: «No podemos mirar el visor todo el día. He pensado en contar fallos por cuenta, pero eso molesta a Bruno y se pierde al que va despacio. Vamos a probar versiones con el tráfico de tres días. Irene me ha dicho que deje escrito también lo que no verá».",
+      "mission": "Afina una alerta con Nico para cazar el goteo lento de claves sin disparar avisos cada vez que Bruno se equivoca, y apunta qué se le escapa.",
+      "concept": {
+        "title": "Detectar implica elegir errores",
+        "text": "El campo de agrupación, lo que se cuenta, el umbral y la ventana cambian a quién se avisa. Una falsa alarma molesta; un caso que se escapa necesita quedar reconocido.",
+        "analogy": "Un timbre demasiado sensible suena por cada vecino; uno que solo oye golpes fuertes pierde los suaves."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Horas y grupos",
+          "does": "Iguala relojes o agrupa fallos para comparar patrones; el original se conserva."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Nico · lo que vivió",
+          "text": "Los camareros del bar comparten tableta. Si fallan tres cuentas no se han convertido en tres atacantes."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La regla se evalúa sobre las horas y campos de los fallos de la partida; no decide por el nombre de la opción elegida."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una alarma útil permite trabajar y deja escrito lo que no ve. Prueba la regla con los días anteriores antes de confiar el turno a ella."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Contrasta el origen lento, Bruno y la tableta compartida. Mira qué pasa si los intentos se reparten entre direcciones distintas."
+        }
+      ],
+      "debrief": "La regla detecta el patrón lento sin avisar por los dos casos legítimos probados, y deja documentado el patrón que aún no ve.",
+      "everyday": "Ajusta alertas con ejemplos conocidos y conserva sus límites para la próxima revisión.",
+      "red": "Distribuir intentos entre orígenes puede esquivar una regla agrupada por dirección.",
+      "blue": "Mide falsas alarmas y omisiones; no presentes una regla útil como protección completa.",
+      "closing": "Nico (dejando escrita la nota bajo la regla): «No detectará a quien cambie de origen en cada intento. Pendiente.»\nIrene (colgándose la bolsa): Dejar escrito lo que no cubre una regla sirve tanto como la propia regla."
+    }
+  ],
+  "actEnding": {
+    "title": "El turno sigue",
+    "scene": [
+      "Irene deja una hoja en la pared: «Primero mira. Luego mira otra vez. Luego tocas. Y después, comprueba que sigues vendiendo».",
+      "Lara: Yo no lo habría dicho mejor.",
+      "Irene: Tú les enseñaste a entrar. Sin eso, lo mío no lo entienden."
+    ],
+    "learned": [
+      "Contener y revocar sin echar a los clientes.",
+      "Filtrar redes y recuperar solo los datos dañados.",
+      "Ajustar una regla y reconocer lo que no ve."
+    ],
+    "next": "Irene se va. Quedan dos peticiones de acceso y una guardia que el equipo tendrá que llevar solo."
+  }
+}

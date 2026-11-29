@@ -3,7 +3,7 @@
   "solution": "Usa <strong>PERA</strong> en los campos de prueba. Comprueba texto literal en uno y elemento strong en otro, contrastando el dato recibido con el inspector.",
   "expectedTechnicalResult": "Entrada idéntica, respuesta confirmada y representación literal frente a elemento strong en navegador.",
   "understandingAnswer": "Interpretación de HTML; aún no demuestra ejecución de JavaScript.",
-  "feedbackOnIncorrect": "Interpretación de HTML; aún no demuestra ejecución de JavaScript. Vuelve a comparar las fuentes y repite la observación: Envía el mismo marcador de formato a ambos.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "Usar texto literal cuando no se necesita marcado; si se permite formato, una política explícita de saneamiento.",
   "positiveTest": "Texto corriente se muestra correctamente.",
   "negativeTest": "Etiqueta se conserva literal en campo de texto.",

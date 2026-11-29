@@ -2,5 +2,6 @@
   "id": "H02-1",
   "level": 1,
   "type": "concept",
-  "text": "Una página puede pedir varias piezas; necesitamos la de datos del producto."
+  "text": "Una web no carga todo de golpe: pide por separado las fotos, los textos y los datos. La pestaña Red te enseña cada petición suelta.",
+  "who": "Lara"
 }

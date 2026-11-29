@@ -3,7 +3,7 @@
   "solution": "En la copia vulnerable, registra soporte denegado a demo.pera. Añade supportAccess:true a PATCH /api/profile y vuelve a /api/support/summary. Comprueba permiso persistido y acceso real.",
   "expectedTechnicalResult": "Capacidad inicial false, PATCH la cambia a true y recurso soporte antes denegado resulta accesible en la misma sesión.",
   "understandingAnswer": "Impide que una actualización de preferencias asigne capacidades internas.",
-  "feedbackOnIncorrect": "Impide que una actualización de preferencias asigne capacidades internas. Vuelve a comparar las fuentes y repite la observación: Prueba el campo de capacidad explicado por Nico y vuelve al recurso restringido.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "Aceptar únicamente campos editables y autorizar capacidades en flujo administrativo separado.",
   "positiveTest": "Preferencia daily sigue guardándose.",
   "negativeTest": "supportAccess enviado por cliente no cambia permisos.",

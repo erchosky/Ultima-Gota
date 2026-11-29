@@ -2,5 +2,6 @@
   "id": "H15-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "En corregida verifica Alba203 permitido y Alba204 sin datos; después daily permitido y supportAccess rechazado sin cambio. Contrasta con la copia vulnerable del caso."
+  "text": "Guía paso a paso: ejecuta las parejas en práctica y en corregida desde /mesa (Alba 203 permitido / 204 denegado; demo.pera daily guardado / supportAccess bloqueado) y confirma con Mara.",
+  "who": "Lara"
 }

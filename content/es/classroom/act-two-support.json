@@ -1,16 +1,51 @@
 {
   "wrong": [
-    ["Demuestra que la cuenta necesariamente sigue activa.", "Permite atribuir el incidente a quien escribió el archivo."],
-    ["Una bienvenida visible basta aunque el servidor no reconozca una cuenta.", "Encontrar la contraseña ya demostraba que concedía acceso."],
-    ["La cookie de sesión es siempre la contraseña escrita en otro formato.", "HttpOnly permite leer su valor con document.cookie."],
-    ["Sí. Ver el nombre en una pantalla antigua prueba acceso actual.", "Debe declararse vulnerable aunque el acceso posterior esté denegado."],
-    ["Basta con iniciar sesión para leer cualquier pedido.", "Cambiar el número del pedido cambia también su propietario."]
+    [
+      "El archivo demuestra que la cuenta seguía activa en el momento del incidente.",
+      "Retirar el archivo basta para invalidar cualquier acceso con esa contraseña."
+    ],
+    [
+      "Conservar la bienvenida en pantalla basta para probar que la sesión sigue activa.",
+      "Una consulta con la cuenta de pruebas demuestra también acceso a los pedidos de otras cuentas."
+    ],
+    [
+      "La cookie que identifica la copia de práctica demuestra por sí sola que hay una cuenta autenticada.",
+      "La cookie de sesión permite que la página reutilice la contraseña en cada consulta."
+    ],
+    [
+      "Conservar el perfil en una pestaña antigua demuestra que el cierre falló.",
+      "Que la siguiente consulta falle demuestra que también se revocaron todas las sesiones de otros dispositivos."
+    ],
+    [
+      "Basta con comprobar que el pedido existe y la cuenta ha iniciado sesión.",
+      "La comprobación puede hacerse solo en el enlace de la lista de pedidos."
+    ]
   ],
   "support": [
-    ["Abre la página Verano sin colas enlazada desde la ficha de pera. En Red busca el archivo JavaScript que esa página carga: es un recurso enviado a tu navegador.", "Selecciona /assets/verano-demo.js y abre Respuesta, o abre su dirección en otra pestaña. Busca demo con Ctrl+F (Cmd+F en macOS). Registra solo el recurso y las credenciales ficticias de esa cuenta; todavía no pruebes su acceso.", "Después de reunir la evidencia podrás comprobar una versión del recurso sin credenciales en una copia separada. Las observaciones actuales no identifican a una persona ni demuestran uso durante el incidente."],
-    ["Vera autoriza únicamente la cuenta demo.pera en esta práctica. Puedes recuperar su credencial desde el cuaderno o mediante Mostrar credenciales ficticias: no necesitas recordarla.", "Abre Mi cuenta en la tienda, introduce los datos del laboratorio y consulta el perfil. Compara userId y name en la respuesta de /api/me; una bienvenida editada no es una prueba.", "La comparación corregida revoca demo.pera en otra copia y prueba una cuenta de control de Vera. Tu práctica conserva una etiqueta explícita anterior a la revocación."],
-    ["La cookie ug_lab identifica la copia de práctica; no inicia sesión en una cuenta. La cookie de acceso que investigamos es ug_store. El escenario comienza sin ella.", "Antes de entrar, consulta Mi cuenta y observa acceso denegado. Inicia sesión con demo.pera y vuelve a consultar. En Firefox abre Almacenamiento → Cookies; en Chromium, Aplicación → Almacenamiento → Cookies. Selecciona el host de la tienda.", "Localiza ug_store, su atributo HttpOnly y su envío a /api/me en Red. No copies su valor. HttpOnly impide leerla con JavaScript de la página: se observa en las herramientas adecuadas. Evaluamos tu observación, no detectamos qué pestaña de herramientas abriste."],
-    ["Consulta el perfil autenticado y conserva la identidad. Después pulsa Cerrar sesión y vuelve a pedir el perfil desde el botón de la interfaz: una pantalla antigua puede conservar texto.", "Compara acceso permitido antes y denegado después en peticiones distintas de Red. No necesitas editar ni reenviar peticiones todavía.", "Este cierre funciona: el servidor revoca la sesión y el navegador elimina su cookie de acceso. Encontrar el comportamiento correcto también es un resultado útil."],
-    ["Vera entrega dos cuentas de laboratorio autorizadas. El pedido203 es de Alba; el204 de Bruno. Abre primero Mi cuenta, entra como Alba y consulta su perfil.", "En Mis pedidos abre203. En la barra de direcciones cambia solo id=203 por id=204, conservando la sesión de Alba. Comprueba quién consulta y quién figura como propietario en la respuesta.", "Cierra la sesión, entra como Bruno y contrasta su pedido204. Conserva ambas identidades sin guardar cookies. La propuesta corregida se compara en otra copia: consolidaremos los controles en el expediente15."]
+    [
+      "Abre la página Verano sin colas enlazada desde la ficha de pera. En Red busca el archivo JavaScript que esa página carga: es un recurso enviado a tu navegador.",
+      "Selecciona /assets/verano-demo.js y abre Respuesta, o abre su dirección en otra pestaña. Busca demo con Ctrl+F (Cmd+F en macOS). Registra solo el recurso y las credenciales ficticias de esa cuenta; todavía no pruebes su acceso.",
+      "Después de reunir la evidencia podrás comprobar una versión del recurso sin credenciales en una copia separada. Las observaciones actuales no identifican a una persona ni demuestran uso durante el incidente."
+    ],
+    [
+      "Vera autoriza únicamente la cuenta demo.pera en esta práctica. Puedes recuperar su credencial desde el cuaderno o mediante Recuperar credenciales ficticias: no necesitas recordarla.",
+      "Abre Mi cuenta en la tienda, introduce los datos del laboratorio y consulta el perfil. Compara userId y name en la respuesta de /api/me; una bienvenida editada no es una prueba.",
+      "La comparación corregida revoca demo.pera en otra copia y prueba una cuenta de control de Vera. Tu práctica conserva una etiqueta explícita anterior a la revocación."
+    ],
+    [
+      "Compara las cookies del host de la tienda antes y después de entrar. Una puede identificar la copia de práctica y otra reconocer una cuenta: no son la misma función.",
+      "En Firefox busca Almacenamiento → Cookies; en Chrome o Chromium, Aplicación → Almacenamiento → Cookies. Compara el nombre y los atributos con las cabeceras de una consulta de perfil. No copies los valores.",
+      "HttpOnly significa que el código de la página no puede leer esa cookie. Comprueba si la cookie que has identificado lleva ese atributo; no lo supongas por su nombre."
+    ],
+    [
+      "Consulta el perfil autenticado y conserva la identidad. Después pulsa Cerrar sesión y vuelve a pedir el perfil desde el botón de la interfaz: una pantalla antigua puede conservar texto.",
+      "Compara acceso permitido antes y denegado después en peticiones distintas de Red. No necesitas editar ni reenviar peticiones todavía.",
+      "Compara una respuesta nueva tras el cierre con la anterior. El texto de una pantalla antigua no basta para saber si todavía hay acceso."
+    ],
+    [
+      "Vera entrega dos cuentas de laboratorio autorizadas. El pedido 203 es de Alba; el 204 de Bruno. Abre primero Mi cuenta, entra como Alba y consulta su perfil.",
+      "En Mis pedidos abre 203. En la barra de direcciones cambia solo id=203 por id=204, conservando la sesión de Alba. Comprueba quién consulta y quién figura como propietario en la respuesta.",
+      "Cierra la sesión, entra como Bruno y contrasta su pedido 204. Conserva ambas identidades sin guardar cookies. La propuesta corregida se compara en otra copia: consolidaremos los controles en el expediente 15."
+    ]
   ]
 }

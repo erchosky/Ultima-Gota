@@ -2,7 +2,8 @@ import { Router,type Request,type Response } from 'express';
 import { randomUUID } from 'node:crypto';
 import { cookie,requireValue,text } from '../../shared/http.ts';
 import { boundedContent,FORMAT_SAMPLE,demoPayload } from '../../shared/act-four.ts';
-import { jsonFile,storeOrigin } from '../../shared/runtime.ts';
+import { storeOrigin } from '../../shared/runtime.ts';
+import { contentFile as jsonFile } from '../../shared/content-cache.ts';
 import { db,recordEvent,type Run } from './db.ts';
 import { activeRun } from './act-two.ts';
 import { identity } from './accounts.ts';
@@ -20,11 +21,11 @@ actFour.post('/api/practice/orders',(req,res)=>{
  const run=needed(req,[16]),user=userFor(req,run);origin(req);const body=req.body,q=body?.quantity;
  const valid=body&&Object.keys(body).every(k=>['productId','quantity'].includes(k))&&body.productId===2&&typeof q==='number'&&Number.isFinite(q)&&Math.abs(q)<=1000&&(!run.quantity_checked||Number.isInteger(q)&&q>=1&&q<=20);
  event(req,res,run,{kind:'practice-order-write',method:'POST',resource:'/api/practice/orders',identity:user.name,status:valid?201:400,...(typeof q==='number'&&Number.isFinite(q)?{quantity:q}:{})});
- requireValue(valid,'La cantidad debe ser un número entero entre1 y20; conserva productId:2 y no añadas otros campos.');
+ requireValue(valid,'La cantidad debe ser un número entero entre 1 y 20; conserva productId:2 y no añadas otros campos.');
  db.prepare('INSERT INTO practice_orders VALUES(?,?,?) ON CONFLICT(run) DO UPDATE SET quantity=excluded.quantity,owner=excluded.owner').run(run.id,user.userId,q);res.status(201).json({id:901,productId:2,quantity:q,demoOnly:true,charged:false});
 });
 actFour.get('/api/practice/orders',(req,res)=>{
- const run=needed(req,[16]),user=userFor(req,run);requireValue(req.query.id==='901','Usa el identificador de práctica901.',404);const row=db.prepare('SELECT owner,quantity FROM practice_orders WHERE run=?').get(run.id) as {owner:string;quantity:number}|undefined;requireValue(row&&row.owner===user.userId,'No hay un pedido propio de práctica.',404);
+ const run=needed(req,[16]),user=userFor(req,run);requireValue(req.query.id==='901','Usa el identificador de práctica 901.',404);const row=db.prepare('SELECT owner,quantity FROM practice_orders WHERE run=?').get(run.id) as {owner:string;quantity:number}|undefined;requireValue(row&&row.owner===user.userId,'No hay un pedido propio de práctica.',404);
  event(req,res,run,{kind:'practice-order-read',method:'GET',resource:'/api/practice/orders?id=901',identity:user.name,status:200,quantity:row.quantity});res.json({id:901,productId:2,quantity:row.quantity,charged:false});
 });
 actFour.patch('/api/practice/descriptions',(req,res)=>{

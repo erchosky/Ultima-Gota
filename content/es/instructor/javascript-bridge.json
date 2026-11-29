@@ -1,0 +1,10 @@
+{
+ "title":"Puente · Leer cinco líneas antes de investigar",
+ "brief":"Este ejemplo independiente toma un saludo de la dirección y lo coloca en un elemento. Lee cada línea y relaciona entrada, destino y forma de insertar el dato. Después investigarás otro fragmento por tu cuenta.",
+ "code":"const parametros = new URLSearchParams(location.search);\nconst saludo = parametros.get('saludo');\nconst destino = document.getElementById('salida');\nconst texto = saludo || 'Hola';\ndestino.textContent = texto;",
+ "questions":[
+ {"id":"entry","prompt":"¿Qué nombre busca dentro de los parámetros?","correct":"saludo","choices":[{"id":"saludo","text":"saludo"},{"id":"salida","text":"salida"},{"id":"texto","text":"texto"}]},
+ {"id":"destination","prompt":"¿Qué elemento recibe el dato?","correct":"salida","choices":[{"id":"saludo","text":"El elemento con identificador saludo."},{"id":"salida","text":"El elemento con identificador salida."},{"id":"parametros","text":"El objeto parametros."}]},
+ {"id":"meaning","prompt":"Si llega una etiqueta en el saludo, ¿qué pide hacer la última línea?","correct":"literal","choices":[{"id":"literal","text":"Colocar sus caracteres como texto."},{"id":"interpret","text":"Interpretar la etiqueta como estructura HTML."},{"id":"save","text":"Guardar el saludo en la base de datos."}]}
+ ]
+}

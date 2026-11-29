@@ -3,7 +3,7 @@
   "solution": "Usa mensaje=MARCA-PERA, encuentra #mensaje y relaciona URLSearchParams con la asignación a innerHTML en el fragmento didáctico. Registra entrada, transformación y destino.",
   "expectedTechnicalResult": "Consulta con marcador único del run; mapa correcto parámetro mensaje→decodificación→#mensaje/innerHTML reproducido en navegador.",
   "understandingAnswer": "El destino que inserta el valor mediante innerHTML.",
-  "feedbackOnIncorrect": "El destino que inserta el valor mediante innerHTML. Vuelve a comparar las fuentes y repite la observación: Cambia la marca y localiza el elemento cuyo contenido varía.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "Cambiar a textContent para este mensaje que solo necesita texto.",
   "positiveTest": "Mensaje normal conserva su contenido legible.",
   "negativeTest": "Marcado se muestra como texto y no crea elementos.",

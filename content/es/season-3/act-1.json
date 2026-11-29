@@ -1,0 +1,496 @@
+{
+  "season": {
+    "number": 3,
+    "title": "La campaña de cajas",
+    "intro": "Diez días después, Tere, la dueña del bar El Rincón, quiere quince cajas a la semana y pedirlas sin llamar por teléfono. Nico ha montado en once noches un portal de pedidos para bares. Se estrena esta semana, y Mara quiere que alguien lo mire antes con los ojos de quien no lo ha hecho.",
+    "how": "Usa el portal, interpreta la respuesta y prueba una corrección. El nivel se cierra cuando el resultado indebido queda bloqueado y el uso normal funciona."
+  },
+  "act": {
+    "number": 1,
+    "title": "El buscador de Tere",
+    "intro": "El portal tiene un buscador de zumos. Tere lo ha usado dos veces y ya ha conseguido que dé un error. Ese error es la puerta de este acto: una caja de texto cuyo contenido llega a la base de datos sin que nadie lo revise."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "La comilla de Tere",
+      "sender": "Tere",
+      "start": "/buscar",
+      "brief": "Tere (apoyada en la barra con su móvil): Busqué «pera» en el portal nuevo y salió perfecto. Luego puse «Néctar d'estiu» y se rompió la página entera.\nNico (llegando con las herramientas de inspección): No deberías romper nada por escribir un nombre del catálogo.\nTere (encogiéndose de hombros): Pues lo hago. Compárame esas dos búsquedas antes de que estrenen el portal los demás bares del barrio.",
+      "mission": "Compara una búsqueda normal con la del apóstrofo y comprueba después su corrección.",
+      "concept": {
+        "title": "La base de datos y las consultas",
+        "text": "El portal guarda zumos, bares y pedidos en una base de datos. Para buscar, el programa escribe una frase en un idioma llamado SQL, por ejemplo «dame los zumos cuyo nombre contenga pera», y la base de datos contesta. En SQL los textos van entre comillas simples. Si el programa pega dentro de esa frase lo que tú escribes, una comilla tuya cierra el texto antes de tiempo y la frase deja de tener sentido.",
+        "analogy": "Es dictar un telegrama a un empleado que copia todo lo que oye. Si en mitad del mensaje dices «punto final», él escribe punto final, y lo que venga después ya no es mensaje."
+      },
+      "anatomy": {
+        "caption": "Así se rompe la consulta",
+        "parts": [
+          [
+            "… LIKE '%",
+            "lo que escribió el programador"
+          ],
+          [
+            "d",
+            "tu texto"
+          ],
+          [
+            "'",
+            "tu comilla: cierra el texto antes de tiempo"
+          ],
+          [
+            "estiu%'",
+            "sobra: la base de datos ya no lo entiende"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Buscar zumos",
+          "does": "el formulario del portal; prueba primero con una palabra corriente"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que hizo",
+          "text": "Yo escribí d'estiu, con la comilla esa que está al lado del cero en el móvil. Con «pera», «naranja» y «limón» me salen los zumos sin problema. Solo falla ese."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Monté el buscador pegando lo que escribe la gente dentro de la consulta, entre dos comillas. Con palabras normales va perfecto. No pensé en nombres que llevan una comilla dentro. Y dejé que la página de error enseñara la consulta entera, para depurar más rápido."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una gestoría rellenan un impreso con lo que el cliente dicta. Si el cliente dicta «…y firmado: el director», y el empleado lo copia en la casilla de observaciones tal cual, el papel dice algo que nadie quiso decir. Cualquier sitio que copia tu texto dentro de una instrucción tiene este problema."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Compara dos búsquedas: una palabra corriente y la misma palabra con una comilla simple en medio. En la segunda, lee la página entera: enseña qué contestó la base de datos y la consulta que se intentó. Mira dónde ha caído tu comilla dentro de esa consulta."
+        }
+      ],
+      "debrief": "Has visto la consulta por dentro. Lo que se escribe en el buscador se pega tal cual en una frase SQL, y una comilla la rompe. Un error con una comilla es un indicio; aquí lo has confirmado porque la propia página enseñaba la consulta. Tere no hizo nada mal: escribió un nombre real. El fallo es que el programa confunde lo que es dato con lo que es instrucción.",
+      "everyday": "Pasa en buscadores, formularios de alta y cajas de comentarios de webs pequeñas: un apellido como O'Brien o una calle como «Carrer d'Aragó» hacen saltar un error. Es la señal más corriente de que detrás hay una consulta mal construida.",
+      "red": "Lo primero que escribe un atacante en cualquier caja de texto es una comilla simple. Si la página cambia, da error o se queda rara, sospecha que su texto llega a la consulta y sigue probando hasta confirmarlo. Y un error que enseña la consulta entera le ahorra adivinarla.",
+      "blue": "Dos defensas distintas: que el texto del usuario nunca forme parte de la consulta (se verá en este acto) y que los errores no enseñen detalles internos al visitante. Los detalles van a un registro que solo lee el equipo.",
+      "closing": "Tere (soltando una carcajada): O sea, que mi apóstrofo ha tumbado vuestra base de datos. Me siento poderosa.\nNico (muy serio): No es para reírse, Tere. Si una comilla la rompe, una comilla bien puesta la dirige.",
+      "fix": {
+        "question": "¿Qué arregla de verdad este fallo?",
+        "options": [
+          {
+            "text": "Rechazar toda búsqueda que lleve comillas o guiones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Construir la consulta con huecos y pasar el texto del usuario aparte, como dato.",
+            "ok": true,
+            "why": "Eso es una consulta preparada: la frase SQL queda fija y el texto del usuario viaja por separado, así que una comilla es solo una comilla. Es el arreglo que verás aplicado al final del acto."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Lo que el buscador no enseña",
+      "sender": "Nico",
+      "start": "/buscar",
+      "brief": "La comilla rompió la consulta, pero me preocupa algo más: el buscador no debería enseñar lo que Mara retiró del catálogo. Comprueba si se puede cambiar la pregunta que llega a la base de datos. Después quiero que Tere siga encontrando sus zumos, con apóstrofo y todo.",
+      "mission": "Comprueba si un cliente puede hacer que el buscador saque un zumo retirado de Mara y cierra esa puerta sin romper las búsquedas.",
+      "concept": {
+        "title": "Inyección SQL",
+        "text": "Si tu texto se pega dentro de la consulta, puedes escribir más SQL detrás de tu comilla y la base de datos lo ejecutará como si lo hubiera escrito el programador. Dos piezas bastan para empezar: OR, que significa «o bien», y dos guiones seguidos, que en SQL significan «lo que sigue es un comentario, no lo leas».",
+        "analogy": "Es añadir una frase al final de una orden escrita por otro: «Entregar el paquete solo a los de la lista… o bien a cualquiera». Quien obedece el papel no distingue la letra del jefe de la tuya."
+      },
+      "anatomy": {
+        "caption": "Así queda la consulta con tu texto",
+        "parts": [
+          [
+            "… LIKE '%",
+            "del programador"
+          ],
+          [
+            "'",
+            "tu comilla cierra el texto"
+          ],
+          [
+            " OR 1=1 ",
+            "tu condición: siempre es verdad"
+          ],
+          [
+            "-- ",
+            "comentario: lo que sigue no se lee"
+          ],
+          [
+            "%'",
+            "resto del programador, ignorado"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Buscar zumos",
+          "does": "aquí escribes; la consulta que se construye la viste en el nivel anterior"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que vio",
+          "text": "Yo solo veo siete zumos. Sam me dijo una vez que tenían «uno de prueba que salió malo» y que lo quitaron de la carta. En el portal no me sale por ningún lado."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La consulta dice: visibles y cuyo nombre se parezca a lo que escribes. Después de tu texto, yo cierro con un signo de porcentaje y una comilla. Si metes una comilla, eso mío del final queda suelto y da error, salvo que consigas que la base de datos no lo lea."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "El portero de una discoteca tiene la orden «pasan los de la lista». Si alguien consigue que la orden diga «pasan los de la lista o los que lleven zapatos», pasa todo el mundo. Una condición seguida de «o bien algo que siempre es verdad» deja de ser una condición."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Tu texto tiene que hacer tres cosas, en este orden: cerrar el texto con una comilla; añadir «o bien» seguido de algo que siempre sea cierto, como que uno es igual a uno; y terminar con los dos guiones para que la base de datos ignore lo que el programa pega detrás. Deja un espacio después de los guiones."
+        }
+      ],
+      "debrief": "Has cambiado la pregunta que el portal le hacía a su base de datos. Pedía «los visibles que se llamen así» y ha acabado pidiendo «todo». El producto retirado y su nota interna han salido en una página pública.",
+      "everyday": "Así se han filtrado catálogos completos, listas de clientes y pedidos de tiendas online reales: desde un buscador o un filtro de la propia web, sin entrar en ningún servidor.",
+      "red": "La inyección SQL lleva más de veinte años entre los fallos más explotados. Se prueba en cualquier parámetro que parezca acabar en una consulta: buscadores, filtros, identificadores en la dirección, cabeceras.",
+      "blue": "Consultas preparadas en todo el código, sin excepciones. Además, la cuenta con la que la web habla con la base de datos debe poder leer solo lo que la web necesita enseñar.",
+      "closing": "Nico (tapándose la cara un segundo): Ahí está el lote retirado, con la nota privada de Mara y todo. Qué vergüenza.\nMara (sin levantar la voz): Vergüenza ninguna: para eso lo probamos antes de abrir. ¿Y la pantalla de entrar con contraseña usa el mismo sistema?\nNico (mirando la pantalla en silencio): …",
+      "fix": {
+        "question": "Mara pregunta qué hay que cambiar. ¿Qué le dices?",
+        "options": [
+          {
+            "text": "Rechazar toda búsqueda que lleve comillas o guiones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          },
+          {
+            "text": "Que la consulta se prepare con un hueco para el texto, y que la cuenta de la web no pueda leer tablas que no necesita.",
+            "ok": true,
+            "why": "La consulta preparada elimina la inyección; el permiso mínimo limita el daño si algún día aparece otra. Son las dos capas correctas."
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Entrar sin llave",
+      "sender": "Mara",
+      "start": "/entrar",
+      "brief": "Mara (cruzando los brazos frente al portal de pruebas): Nico me ha confesado que la entrada de usuarios funciona igual que el buscador.\nNico (carraspeando): En gerencia guardamos márgenes y las cuentas de los bares.\nMara (autorizando el ensayo): Prueba en esta copia si se puede entrar sin mi contraseña… y asegúrate luego de que Tere sigue entrando con la suya.",
+      "mission": "Demuestra el acceso a gerencia sin su contraseña y protege la entrada conservando la cuenta de Tere.",
+      "concept": {
+        "title": "Saltarse un inicio de sesión",
+        "text": "Una pantalla de entrada suele preguntar a la base de datos: «¿hay algún usuario con este nombre y esta contraseña?». Si la respuesta trae una fila, entras como esa persona. Si tu texto se pega en esa pregunta, puedes cortar la frase antes de que llegue a hablar de la contraseña.",
+        "analogy": "Es un control con dos preguntas: «¿nombre?» y «¿santo y seña?». Si al decir tu nombre consigues que el guardia tache la segunda pregunta de su hoja, solo ha comprobado el nombre."
+      },
+      "anatomy": {
+        "caption": "Así queda la consulta de entrada",
+        "parts": [
+          [
+            "usuario='",
+            "del programador"
+          ],
+          [
+            "mara",
+            "la cuenta que eliges"
+          ],
+          [
+            "'",
+            "tu comilla cierra el nombre"
+          ],
+          [
+            "-- ",
+            "comentario"
+          ],
+          [
+            "' AND clave='…'",
+            "la comprobación de la clave, ya ignorada"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Entrar",
+          "does": "el formulario de usuario y contraseña del portal"
+        },
+        {
+          "cmd": "Mi panel",
+          "does": "enseña con qué cuenta has entrado y qué puede ver"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que sabe",
+          "text": "Mi usuario es mara, en minúsculas, y sale escrito en la portada del portal como responsable. Tere también tiene cuenta, y Javi, y Vera. Yo soy la única de gerencia."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La consulta de entrada busca una fila donde el usuario sea el que escribes y la clave sea la que escribes, por ese orden. Devuelve la primera fila que encuentra. Si usas el truco del «siempre verdad» del nivel anterior, la primera fila de la tabla no es la de Mara."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una portería con dos cerraduras, quien quita los tornillos de la segunda solo necesita la llave de la primera. Y la primera aquí no es un secreto: es un nombre de usuario que está publicado. Cuando la mitad de un control se puede anular, queda la otra mitad."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Trabaja solo en la casilla de usuario. Escribe el nombre de la cuenta que quieres, cierra el texto con una comilla y pon los dos guiones con un espacio detrás: todo lo que el programa añade después, incluida la comprobación de la clave, queda como comentario. En la contraseña pon cualquier cosa. Luego abre Mi panel."
+        }
+      ],
+      "debrief": "Has entrado como Mara sin su contraseña. La consulta comprobaba usuario y clave, y tú has convertido la parte de la clave en un comentario. No has adivinado ni robado nada: le has pedido a la base de datos que no mirase.",
+      "everyday": "Es el ejemplo de manual de por qué una web pequeña «hecha por un conocido» puede ser peligrosa: paneles de administración de asociaciones, academias o tiendas han caído exactamente así.",
+      "red": "Tras confirmar una inyección, el atacante va al inicio de sesión: entrar como administrador le da todo lo demás sin esfuerzo. Elige la cuenta, no se conforma con la primera que devuelve la tabla.",
+      "blue": "Consultas preparadas también aquí, contraseñas guardadas como resumen y no en claro, y avisos cuando una cuenta de gerencia entra desde un sitio o a una hora que no son los suyos.",
+      "closing": "Mara (asintiendo despacio): Ya. O sea, que mi contraseña daba igual. Nico, no te digo nada porque te lo estás diciendo tú solo.\nLara (mirando el esquema de la base): Queda la pregunta fea: ¿qué más hay ahí dentro que se pueda leer desde el buscador?",
+      "fix": {
+        "question": "¿Cuál es el arreglo correcto de esta pantalla de entrada?",
+        "options": [
+          {
+            "text": "Rechazar toda búsqueda que lleve comillas o guiones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Preparar la consulta y comparar la contraseña con un resumen guardado, no pegando textos.",
+            "ok": true,
+            "why": "Con la consulta preparada, lo que escribas en «usuario» es solo un nombre que no existe. Y guardar resúmenes evita que una fuga de la tabla regale las contraseñas."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "Lo que hay en las otras tablas",
+      "sender": "Lara",
+      "start": "/buscar",
+      "brief": "El buscador ya ha dejado ver más de lo previsto. Quiero averiguar hasta dónde llega esa misma conexión: en la base hay otros archivadores. Lee el esquema que devuelvan tus consultas y comprueba si puedes consultar los apuntes privados. Este encargo pide paciencia; tienes la explicación de las columnas y las ayudas disponibles.",
+      "mission": "Descubre hasta dónde llega el buscador fuera del catálogo (qué apuntes privados deja leer) y deja la consulta limpia.",
+      "concept": {
+        "title": "Unir resultados de otra tabla",
+        "text": "SQL tiene una palabra, UNION, que pega el resultado de una segunda consulta debajo del de la primera. Solo pone una condición: las dos deben devolver el mismo número de columnas. Y toda base de datos guarda un índice de sus propias tablas; en SQLite se llama sqlite_master y tiene, entre otras, las columnas name (el nombre) y sql (cómo se creó cada tabla).",
+        "analogy": "Es grapar una hoja de otro archivador detrás del informe que te dejan consultar. Solo cuela si la hoja tiene el mismo número de columnas que el informe. Y el índice del archivador también está en el archivador."
+      },
+      "anatomy": {
+        "caption": "Así se une una segunda consulta",
+        "parts": [
+          [
+            "' ",
+            "cierra el texto del buscador"
+          ],
+          [
+            "UNION SELECT",
+            "pega debajo el resultado de otra consulta"
+          ],
+          [
+            "a, b, c",
+            "tres columnas, las mismas que el buscador"
+          ],
+          [
+            "FROM tabla",
+            "de dónde salen"
+          ],
+          [
+            "-- ",
+            "comentario final"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Buscar zumos",
+          "does": "tu única entrada; la tabla de resultados es tu única salida"
+        },
+        {
+          "cmd": "La página de error",
+          "does": "cuando te equivocas, la base de datos te dice por qué"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que ve",
+          "text": "A mí la tabla del buscador me sale siempre con tres cosas: el zumo, el precio y una nota. Nunca cuatro, nunca dos."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "No separé nada: productos, usuarios, cupones y los apuntes de Mara viven en la misma base de datos y la web entra con una cuenta que lo puede leer todo. Era más cómodo. El nombre de la tabla de apuntes lo eligió Mara; yo no lo recuerdo."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una biblioteca, el catálogo de fichas también es un mueble de la biblioteca. Quien quiere saber qué salas hay no fuerza puertas: abre el catálogo. Cualquier sistema que guarda cosas guarda también la lista de lo que guarda, y esa lista se consulta igual que lo demás."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Ve en tres pasos, leyendo los errores. Uno: tras tu comilla, une una consulta que devuelva tres valores sueltos, y termina con los guiones; si el número no cuadra, el error lo dice. Dos: en vez de valores sueltos, pide name, sql y un número cualquiera a sqlite_master: verás las tablas. Tres: pide la columna de texto de la tabla de apuntes, rellenando las otras dos columnas con un número."
+        }
+      ],
+      "debrief": "Has leído una tabla que el portal nunca enseña, usando como ventana un buscador de zumos. Primero contaste columnas, luego leíste el índice de tablas y al final el contenido. Ese orden es el que sigue cualquier extracción de datos por inyección.",
+      "everyday": "Cuando en las noticias sale «se filtran los datos de los clientes de tal empresa», muchas veces empezó así: un formulario secundario, una consulta unida a otra y, tabla a tabla, la base de datos entera.",
+      "red": "Con UNION, un atacante vuelca usuarios, contraseñas y pagos. Hay herramientas que automatizan estos tres pasos, pero quien no los entiende a mano no sabe qué hacer cuando la herramienta falla.",
+      "blue": "Además de consultas preparadas: una cuenta de base de datos por función, con permiso solo sobre sus tablas. El buscador no necesita poder leer usuarios ni apuntes de gerencia.",
+      "closing": "Lara (señalando el resultado): Ese era el apunte. Mara, tus márgenes se podían leer desde la caja de «buscar zumos».\nMara (sin pestañear): Nico, ¿cuánto tardas en arreglarlo?\nNico (contando rápido): El buscador, una hora. Separar permisos de la base, un fin de semana.\nMara (señalando el reloj): Pues empieza por la hora.",
+      "fix": {
+        "question": "Si solo pudieras hacer una cosa hoy, ¿cuál protege más?",
+        "options": [
+          {
+            "text": "Rechazar toda búsqueda que lleve comillas o guiones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Preparar la consulta del buscador.",
+            "ok": true,
+            "why": "Sin inyección no hay UNION ni lectura del índice. Es lo urgente. Separar permisos es la segunda capa, para el día en que aparezca otro fallo."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "La hora de Nico",
+      "sender": "Nico",
+      "start": "/buscar",
+      "brief": "Nico (soltando el teclado): Ya he cambiado el buscador para que lo que escribe la gente vaya aparte en la consulta.\nArturo (metiendo cabeza desde la puerta): Mucho parche casero veo yo aquí. Seguro que tocas una tilde o un apóstrofo y vuelve a petar la pantalla.\nNico (señalando el buscador de prueba): Compruébalo delante de todos: lánzale los trucos de antes y busca después el Néctar d'estiu de Tere para ver la verificación en su ficha.",
+      "mission": "Pon a prueba el nuevo buscador de Nico con los trucos de antes y asegúrate de que Tere sigue encontrando su «Néctar d'estiu».",
+      "concept": {
+        "title": "Consultas preparadas",
+        "text": "El arreglo consiste en separar para siempre la instrucción del dato. El programa envía primero la frase SQL con un hueco, y la base de datos la entiende y la deja fija. Después envía el texto del usuario para rellenar el hueco. Ese texto ya no puede cambiar la frase: una comilla es solo un carácter más del nombre que se busca.",
+        "analogy": "Es un impreso con casillas: escribas lo que escribas en la casilla «nombre», es un nombre. Aunque pongas «…y además entréguenme la caja», el impreso no pasa a decir eso."
+      },
+      "anatomy": {
+        "caption": "Así viaja ahora la búsqueda",
+        "parts": [
+          [
+            "… LIKE '%' || ? || '%'",
+            "la consulta, fija, con un hueco"
+          ],
+          [
+            "?",
+            "el hueco"
+          ],
+          [
+            "d'estiu",
+            "tu texto, enviado aparte como dato"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Buscar zumos",
+          "does": "el mismo formulario, con el arreglo de Nico por dentro"
+        },
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que quiere",
+          "text": "A mí con que pueda buscar el d'estiu sin que me salga la pantalla fea me vale. Lo demás es cosa vuestra."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Ahora la consulta es fija y lleva un signo de interrogación donde va el texto. El texto llega después, como dato. Si alguien escribe una comilla y un OR, el portal busca un zumo que se llame literalmente así, y no lo hay."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Un cerrajero no da por buena una cerradura porque la llave gire: intenta abrirla sin llave. Y luego comprueba que la llave buena sigue entrando. Arreglo que no se ha atacado no es arreglo; arreglo que rompe el uso normal, tampoco."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Haz tres búsquedas. La del «siempre verdad» de antes: deberían salir cero resultados, sin error. La de unir tablas: lo mismo. Y por último el nombre con apóstrofo que escribía Tere: ahora debe salir el zumo, y en su nota, la verificación."
+        }
+      ],
+      "debrief": "Has hecho lo que se llama una prueba de regresión: comprobar que el ataque ya no funciona y que el uso legítimo sí. El mismo texto que antes cambiaba la consulta ahora es un nombre de zumo que no existe. Has comprobado en la misma copia que el abuso falla y la búsqueda con apóstrofo funciona.",
+      "everyday": "Cada vez que una aplicación de tu móvil se actualiza «por seguridad», alguien ha hecho, o debería haber hecho, estas dos comprobaciones: el fallo ya no está y lo demás sigue funcionando.",
+      "red": "Un atacante vuelve a probar los fallos antiguos después de cada cambio en una web. Los arreglos a medias y los parches que se deshacen sin querer son una mina.",
+      "blue": "Un arreglo se da por cerrado cuando hay una prueba que ataca y otra que usa. Y esas pruebas se guardan y se repiten cada vez que se toca el código.",
+      "closing": "Tere (aplaudiendo en la barra): ¡Néctar d'estiu en pantalla a la primera! Apúntame quince cajas para el finde.\nArturo (arqueando una ceja al marcharse): Suerte habéis tenido con el apóstrofo.\nVera (ilusionada con el móvil): ¡Te aplico el cupón de bienvenida, Tere! Además lo acabo de pasar por el grupo del cole.\nMara (frenándose en seco): ¿Que lo has pasado por qué grupo?",
+      "fix": {
+        "question": "¿Cuándo se puede dar por cerrado un fallo de seguridad?",
+        "options": [
+          {
+            "text": "Rechazar toda búsqueda que lleve comillas o guiones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Cuando el ataque ya no funciona y el uso normal sigue funcionando, y ambas cosas se han comprobado.",
+            "ok": true,
+            "why": "Las dos mitades importan. Un arreglo que bloquea el ataque pero impide a Tere buscar su zumo habría sido otro fallo."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Acto I completado · El buscador de Tere",
+    "scene": [
+      "Nico ha borrado de la pizarra «buscador: OK» y ha escrito debajo «buscador: OK (ahora sí)».",
+      "Lara: Una caja de texto. De ahí salieron un lote retirado, la cuenta de Mara y sus apuntes.",
+      "Mara: ¿Y cuántas cajas de texto tiene el portal?",
+      "Nico: …Bastantes.",
+      "Vera: Perdonad, ¿el cupón PRIMERBRINDIS se podía usar más de una vez? Es que me están escribiendo unas madres del cole."
+    ],
+    "learned": [
+      "Reconocer que un texto del usuario llega a una consulta",
+      "Cambiar una condición con inyección SQL",
+      "Saltarse un inicio de sesión eligiendo la cuenta",
+      "Leer otras tablas con UNION y el índice de la base de datos",
+      "Comprobar un arreglo atacándolo y usándolo"
+    ],
+    "next": "El buscador ya aguanta. El siguiente acto no tiene nada que ver con comillas: el portal hace bien las consultas y mal las cuentas. Empieza con un cupón que ha llegado a un grupo de WhatsApp."
+  }
+}

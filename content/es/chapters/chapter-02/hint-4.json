@@ -2,5 +2,6 @@
   "id": "H02-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Pulsa Ctrl+Mayús+E (Cmd+Opción+E en macOS), recarga /producto?id=2 y selecciona /api/products?id=2. Copia URL y método de Cabeceras."
+  "text": "Guía paso a paso: abre Red (Ctrl+Mayús+E o F12 → Red), recarga /producto?id=2, pincha en /api/products?id=2 y copia su método (GET) y su URL de Cabeceras.",
+  "who": "Lara"
 }

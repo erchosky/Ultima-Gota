@@ -1,0 +1,101 @@
+[
+  {
+    "id": "web",
+    "title": "Registro original de la web",
+    "machine": "web",
+    "path": "/archivo/web-dia0.log",
+    "source": "web:servidor",
+    "text": "Día 0. Reloj UTC (Z); la tienda usa UTC+01:00. Antes del incidente, el recurso público de una campaña antigua contenía credenciales ficticias. 07:50Z visitante-17, sesión h17, descarga el recurso. 07:52Z h17 entra como demo.pera. 07:54Z h17 cambia su perfil y obtiene soporte. 07:55:30Z sesión a203 de Alba comprueba por su cuenta el pedido 204. El registro no identifica a la persona detrás de h17.",
+    "minLevel": 12
+  },
+  {
+    "id": "soporte",
+    "title": "Registro original de soporte",
+    "machine": "obrador",
+    "path": "/archivo/soporte-dia0.log",
+    "source": "obrador:soporte",
+    "text": "Día 0. Reloj local UTC+01:00. 08:55 sesión h17 consulta el pedido 204, de Bruno. 09:05 h17 accede a muestra-soporte.csv: tres filas. En estos registros no hay una extracción mayor ni cambios en el pedido 203 de Alba. Mensaje conservado por Vera a las 08:57: Alba dice que ha visto el pedido de Bruno. Ivo, por teléfono: «La campaña iba a ser pública; creía que ya no llevaba la cuenta de pruebas». La nota de publicación se puede contrastar; que él creyera revocada la cuenta no se puede verificar.",
+    "minLevel": 12
+  },
+  {
+    "id": "logistica",
+    "title": "Copia histórica de la integración",
+    "machine": "copias",
+    "path": "/archivo/integracion-dia0.log",
+    "source": "copias:integracion",
+    "text": "Copia de aquella noche, no de las pruebas actuales. Reloj UTC (Z), local UTC+01:00. 08:08Z pedido 205 preparado, operación legítima prep205. 08:10Z msg88 marca enviado: autenticidad no verificada, sin identificador h17. 08:14Z integración legítima Mercurio aplica op-mercurio-7; 08:15Z reintenta esa misma operación y la versión antigua duplica el descuento. No hay un vínculo probado entre msg88 y la sesión h17.",
+    "minLevel": 12
+  },
+  {
+    "id": "ruta",
+    "title": "Hoja de ruta firmada por Javi",
+    "machine": "javi",
+    "path": "/archivo/ruta-dia0.txt",
+    "source": "javi:firmada",
+    "text": "Día 0. Hora local UTC+01:00. 09:40 café. 10:15 recogida física del pedido 205, firma de Javi y Sam. «Ese martes no vine a primera hora: tenía la ITV», recuerda Javi. Sam confirma el turno de carga. Es una hoja de ruta, no un registro de sesión web.",
+    "minLevel": 12
+  },
+  {
+    "id": "campana",
+    "title": "Nota y fechas de la campaña antigua",
+    "machine": "web",
+    "path": "/archivo/campana.txt",
+    "source": "web:archivo",
+    "text": "El recurso se publicó antes de que Ivo dejara la tienda. Nota de Ivo: «avisar a Nico de que esto se queda público». No registra quién descargó después las credenciales. Las fechas prueban publicación; no intención ni identidad de visitante-17.",
+    "minLevel": 15
+  },
+  {
+    "id": "revision",
+    "title": "Comprobaciones conservadas de Nico",
+    "machine": "obrador",
+    "path": "/archivo/revision.txt",
+    "source": "obrador:revision",
+    "text": "Había fallos de permisos y una cuenta expuesta; Nico lo reconoció. Sus correcciones conservadas rechazan la lectura del pedido de Bruno con la sesión de Alba y permiten a cada cliente consultar su pedido. Decir que todo estaba sin proteger no describe las partes que sí tenían control. Esta revisión actual no identifica al autor histórico.",
+    "minLevel": 15
+  },
+  {
+    "id": "contrato",
+    "title": "Contrato y relación de accesos",
+    "machine": "fotos",
+    "path": "/buzon/contrato.txt",
+    "source": "fotos:buzon",
+    "text": "Contrato de mantenimiento de la impresora de etiquetas y el lector por dos años, firmado catorce meses antes del comienzo de la historia. No concede cuentas en la web, la base de datos ni el portal. Los registros examinados del Día 0 no muestran cuentas de Arturo en esos tres sistemas. No es un inventario universal de accesos a equipos. El préstamo posterior de una impresora de sustitución tiene su propia hoja de entrega; el albarán del ContaPasos es otro documento. Mara mantiene el servicio de los dos equipos hasta la fecha de fin, con peticiones por escrito y sin ampliar permisos; no está contratando un acceso general.",
+    "minLevel": 15
+  },
+  {
+    "id": "albaran",
+    "title": "Albarán del lector",
+    "machine": "fotos",
+    "path": "/buzon/albaran.txt",
+    "source": "fotos:buzon",
+    "text": "Instalación del lector encargada por ServiBarrio Digital. Sello y firma de Arturo. Técnico: Dani. Contradice que Dani lo instalara por su cuenta. No prueba participación de Arturo en el Día 0.",
+    "minLevel": 15
+  },
+  {
+    "id": "correo",
+    "title": "Correo conservado de ServiBarrio",
+    "machine": "fotos",
+    "path": "/buzon/correo.txt",
+    "source": "fotos:buzon",
+    "text": "Único correo de ServiBarrio conservado en el intervalo: oferta comercial de un «pack de seguridad», sin descripción de fallos, avisos técnicos ni recomendaciones. No respalda la afirmación «yo avisé de todo esto».",
+    "minLevel": 15
+  },
+  {
+    "id": "pagos",
+    "title": "Extracto de comisiones atrasadas",
+    "machine": "fotos",
+    "path": "/buzon/comisiones.txt",
+    "source": "fotos:buzon",
+    "text": "Extracto ficticio · calendario de días desde el inicio de la historia.\nDía 18, 19:10 · SB-018 · ServiBarrio Digital → Dani · 48,00 € · concepto: comisiones atrasadas.\nDía 31, 11:10 · SB-031 · ServiBarrio Digital → Dani · 62,00 € · concepto: comisiones atrasadas.\nDía 48, 09:05 · SB-048 · ServiBarrio Digital → Dani · 35,00 € · concepto: comisiones atrasadas.\nNo se adjuntan mensajes a los movimientos. Beneficiario y concepto constan en el recibo; no consta un trabajo concreto.",
+    "minLevel": 15
+  },
+  {
+    "id": "agenda",
+    "title": "Agenda de la tienda · anotaciones fechadas",
+    "machine": "obrador",
+    "path": "/archivo/agenda.txt",
+    "source": "obrador:agenda",
+    "minLevel": 15,
+    "text": "Calendario ficticio, días desde el inicio.\nDía 18, 18:00 · Nico: Arturo pregunta delante de Mara si la campaña sale el jueves; era la fecha que habíamos hablado por la mañana.\nDía 25, 12:00 · Vera: Pili devuelve el paraguas de Javi.\nDía 31, 10:00 · Mara: Arturo ya sabe cuándo cambiamos la impresora; aún no se lo había comunicado.\nDía 48, 08:45 · Sam: Arturo llama a la persiana y pregunta por el cierre de revisión; no le habíamos invitado.\nSon anotaciones de lo que cada persona oyó. No contienen conversaciones de Dani."
+  }
+]

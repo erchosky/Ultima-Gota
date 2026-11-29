@@ -4,7 +4,7 @@
   "act": 2,
   "title": "Ese pedido no es mío",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 10 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 4. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Alba",
   "prerequisites": [
     "UG-01",
@@ -56,7 +56,7 @@
     "id": "S10",
     "action": "comprobar autorización por objeto entre dos cuentas."
   },
-  "narrativeEntry": "Soy Alba. Al consultar mi pedido apareció información que no reconocía y envié una captura a Mara. Vera ha preparado dos cuentas ficticias para repetir la comprobación con permiso. Mi pedido es el 203; el 204 pertenece a Bruno. Primero comprueba quién reconoce el servidor y consulta el pedido propio. Después cambia únicamente el identificador del pedido manteniendo mi sesión. Contrasta por separado el acceso del propietario. No necesitas adivinar números ni buscar más clientes. Quiero saber si la tienda comprueba quién puede ver cada pedido, con una prueba mínima que no convierta mi queja en una explicación inventada de todo el incidente.",
+  "narrativeEntry": "Alba (en el mostrador, con el móvil en la mano): Mara, sabes que compro aquí cada semana y no vengo a montar un escándalo. Pero ayer abrí mi pedido y vi los datos de un tal Bruno.\nArturo (colándose por un lado): Alba, eso habrá sido un cruce de caché del navegador, pasa en las mejores empresas…\nMara (cortándole seca): Arturo, ahora calla y escucha. Alba, si pasó de verdad, te lo digo con pruebas y lo arreglamos hoy mismo.\nLara: Hemos preparado dos cuentas autorizadas en la copia: el pedido 203 es el tuyo y el 204 es el de Bruno. Entra como Alba, abre el 203, cambia al 204 con tu misma sesión y luego contrasta qué ve su dueño.",
   "whyItMatters": "Alba afirma haber visto el pedido de Bruno. Vera proporciona dos cuentas y dos pedidos ficticios con propietarios conocidos.",
   "learningObjective": "consultar el pedido propio de Alba y cambiar únicamente el identificador por el de Bruno, manteniendo la sesión de Alba. Después contrastar con la sesión del propietario.",
   "scenarioVersion": 1,
@@ -70,10 +70,9 @@
   ],
   "predictionQuestion": "¿Estar autenticada como Alba debería permitir leer el pedido 204 de Bruno?",
   "guidedSteps": [
-    "Conocer el número de un objeto no concede permiso sobre él.",
     "Compara la identidad de Mi cuenta con el propietario de los pedidos 203 y 204.",
     "Mantén sesión de Alba y cambia el identificador de 203 a 204 en la consulta.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H10-1",
@@ -100,10 +99,14 @@
     "resource": "GET /api/orders?id=204",
     "observation": "la cuenta equivocada recibe datos del pedido ajeno y el cuaderno demuestra propietario, sesión y recurso. No basta con adivinar un número."
   },
-  "debrief": "presenta IDOR tras explicar el fallo en lenguaje sencillo. Los pedidos incluyen una referencia al conector Mercurio.",
+  "debrief": "Alba pudo recibir el pedido de Bruno conservando su propia sesión. El servidor reconoció a la cuenta, pero no comprobó que el pedido le perteneciera: es un fallo de autorización por objeto, conocido como IDOR. La propuesta bloquea esa consulta y conserva el acceso de cada propietario.",
   "understandingCheck": {
     "question": "¿Qué comprobación falta aunque la cuenta haya iniciado sesión?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-10",
@@ -135,5 +138,7 @@
     "report": "reports/browser-act-two-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Entra con la cuenta de Alba para mirar su pedido y comprueba si cambiando el número en la petición puedes ver el pedido privado de Bruno.",
+  "closingMessage": "Alba: Lo has abierto en treinta segundos con mi cuenta… Gracias por probarlo delante de mí en vez de marearme.\nMara (mirando a Nico): Le contamos a Alba lo comprobado y la propuesta que lo impide sin bloquear su compra. Todavía falta revisar registros para saber qué pasó aquel día.\nNico (serio): Y falta agilizar cómo repetimos estas consultas. Me pongo a ello en cuanto aislemos cómo reproducirlo rápido."
 }

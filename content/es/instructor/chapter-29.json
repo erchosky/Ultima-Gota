@@ -6,7 +6,7 @@
   "feedbackOnIncorrect": "Para medir caducidad sin que el rechazo se explique por uso previo. Vuelve a comparar las fuentes y repite la observación: Prueba justo antes, en el límite y después.",
   "patch": "Verificar now < expiresAt en servidor con reloj del escenario.",
   "positiveTest": "Token a599 segundos permite recuperación.",
-  "negativeTest": "Token a600 y601 no la permite.",
+  "negativeTest": "Token a600 y 601 no la permite.",
   "commonMistakes": [
     "Usar el token ya consumido del caso28 o cambiar reloj del sistema.",
     "Usar evidencia de otra ejecución o identidad."

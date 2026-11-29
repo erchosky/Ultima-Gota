@@ -1,0 +1,443 @@
+{
+  "act": {
+    "number": 4,
+    "title": "Subir de usuario",
+    "intro": "Para reiniciar la cola de etiquetas sin llamar a Nico, a la cuenta del almacén se le dio permiso para lanzar un guion como administrador. Mara autoriza las pruebas en esta copia local con datos ficticios."
+  },
+  "levels": [
+    {
+      "id": 13,
+      "title": "Lo que me dejan hacer",
+      "sender": "Sam",
+      "brief": "Me dejasteis reiniciar la cola de etiquetas para no llamar a Nico de madrugada. El permiso me viene bien; lo que no sé es cuánto más deja hacer. Compruébalo en la copia. Necesito seguir sacando las etiquetas sin entrar en los papeles de Mara.",
+      "mission": "Prueba hasta dónde llega el permiso de Sam para reiniciar la cola de etiquetas y asegúrate de que no pueda abrir papeles de Mara.",
+      "debrief": "El permiso delegado dejaba pasar un archivo arbitrario a un proceso con más permisos. Limitar sus argumentos conserva el reinicio de la cola y protege los archivos de gerencia.",
+      "closing": "Sam (suspirando): Yo solo quería reiniciar la cola de etiquetas sin despertar a Nico a las seis de la mañana.\nMara (mirando el horario de noche): Hablando de madrugadas: quiero saber quién puede tocar la tarea nocturna de las cuatro.",
+      "concept": {
+        "title": "Permisos prestados",
+        "text": "sudo delega programas concretos. Sus argumentos también forman parte del permiso.",
+        "analogy": "Una llave para reiniciar una máquina no debería abrir gerencia."
+      },
+      "everyday": "Delegar un reinicio debe delegar solo ese reinicio.",
+      "red": "Examina programa y argumentos permitidos.",
+      "blue": "Una operación concreta, sin parámetros de lectura arbitrarios.",
+      "hints": [
+        {
+          "who": "Sam · lo que vio",
+          "text": "Solo quería no despertar a Nico para reiniciar la cola."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El guion acepta mostrar un archivo además de reiniciar. No hacía falta."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una autorización para imprimir no debe permitir consultar nóminas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee sudo -l y el guion autorizado. El objetivo de gerencia está descrito en el encargo local."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "sudo -l",
+          "does": "permisos delegados"
+        },
+        {
+          "cmd": "cat /home/almacen/LEEME.txt",
+          "does": "alcance y objetivo de gerencia"
+        }
+      ],
+      "steps": [
+        "Lee sudo -l y el guion autorizado. El objetivo de gerencia está descrito en el encargo local.",
+        "Abre «Tienda» y observa cómo aparece tu nota al volver a entrar con otra cuenta."
+      ],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Ocultar sudo -l.",
+            "ok": false,
+            "why": "No ver una autorización no hace desaparecer sus efectos."
+          },
+          {
+            "text": "Delegar solo el reinicio de la cola sin aceptar archivos.",
+            "ok": true,
+            "why": "Una operación concreta, sin parámetros de lectura arbitrarios."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "title": "La tarea de las cuatro",
+      "sender": "Mara",
+      "brief": "La copia vuelve a hacerse, ahora a las cuatro. Quiero saber quién puede cambiar lo que hace mientras dormimos. Revisa cómo se prepara y prueba solo una marca en esta copia. El reloj que puedes adelantar es el del ejercicio.",
+      "mission": "Revisa la tarea automática de las cuatro de la mañana para ver qué archivo usa que cualquiera pueda cambiar y qué consecuencias tendría.",
+      "debrief": "La tarea privilegiada cargaba un ajuste que podía escribir otra cuenta. La marca quedó con los permisos de la tarea. Ahora solo el dueño modifica ese ajuste y la copia sigue saliendo.",
+      "closing": "Mara (incrédula): ¿Y ese archivo lo podía editar cualquiera con cuenta en el almacén?\nLara (tachando el permiso en la copia): Podía. Ya no.",
+      "concept": {
+        "title": "Lo que corre solo",
+        "text": "Una tarea con privilegios no debe ejecutar ajustes modificables por otra cuenta.",
+        "analogy": "Cambiar el papel que sigue el encargado puede cambiar lo que hace el encargado."
+      },
+      "everyday": "Las tareas automáticas heredan la confianza de sus archivos de entrada.",
+      "red": "Busca quién escribe lo que ejecuta una tarea privilegiada.",
+      "blue": "Ajustes solo modificables por su dueño; probar la siguiente copia.",
+      "hints": [
+        {
+          "who": "Mara · lo que vio",
+          "text": "La copia se hace a las cuatro y ya no fallaba."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El guion carga un archivo de ajustes escribible por el grupo del almacén."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Si otro puede cambiar la receta que seguirá cocina, puede cambiar el plato."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Sigue cron hasta el archivo de ajustes, comprueba permisos, añade una marca en /tmp y adelanta el reloj del escenario."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "cat /etc/cron.d/copias",
+          "does": "qué corre y como quién"
+        },
+        {
+          "cmd": "ls -l archivo",
+          "does": "dueño, grupo y escritura"
+        },
+        {
+          "cmd": "reloj avanzar minutos",
+          "does": "adelanta solo el reloj del escenario"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Cambiar la hora de la copia.",
+            "ok": false,
+            "why": "La misma entrada escribible ejecutada después mantiene el problema."
+          },
+          {
+            "text": "Dejar los ajustes de la tarea escribibles solo por su dueño.",
+            "ok": true,
+            "why": "Ajustes solo modificables por su dueño; probar la siguiente copia."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      },
+      "anatomy": {
+        "caption": "Una marca de práctica",
+        "parts": [
+          [
+            "echo revisado",
+            "texto inocuo"
+          ],
+          [
+            "> /tmp/marca.txt",
+            "archivo ficticio creado por quien ejecute el ajuste"
+          ],
+          [
+            "reloj avanzar minutos",
+            "solo se mueve el reloj de esta copia"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "title": "El ayudante con permisos de otro",
+      "sender": "Nico",
+      "brief": "Hice un ayudante para consultar el papel de la impresora sin llamar a nadie. Le di permisos de más para acabar rápido. Mira qué puede leer además del papel y recórtalo sin quitarle a Sam la consulta que necesita.",
+      "mission": "Comprueba qué archivos extra deja leer el ayudante que montó Nico para el papel de la impresora y recórtalo sin dejar colgado a Sam.",
+      "debrief": "El ayudante con SUID leía con los permisos de su dueño. Era un ejecutable del modelo, no un guion al que Linux concediera SUID. Limitar qué archivo abre conserva la consulta del papel.",
+      "closing": "Nico (encogiendo los hombros): Lo hice en diez minutos hace dos años para salir del paso. No me mires así.\nLara (señalando la línea siguiente del programa): Pues no te relajes todavía: falta ver de dónde saca los comandos que ejecuta por debajo.",
+      "concept": {
+        "title": "Los permisos del dueño",
+        "text": "SUID permite que un programa use los permisos de su dueño. Hay que limitar qué puede leer.",
+        "analogy": "Un ayudante con la llave de gerencia necesita una lista precisa de encargos."
+      },
+      "everyday": "Una utilidad privilegiada no debe abrir archivos elegidos libremente.",
+      "red": "Busca la marca SUID y las opciones que acepta el ayudante.",
+      "blue": "Limita el ayudante a su archivo de papel; verifica que sigue mostrando existencias.",
+      "hints": [
+        {
+          "who": "Nico · lo que vio",
+          "text": "El ayudante solo tenía que decir cuánto papel queda."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Lo dejé con los permisos del dueño para no llamar a gerencia. También dejé elegir archivo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Dar una llave maestra al recadero exige limitar muy bien el recado."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Busca la marca con find, lee la ayuda del programa y compara su archivo normal con el objetivo de gerencia."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "find /usr/local/bin -perm -4000",
+          "does": "busca programas SUID"
+        },
+        {
+          "cmd": "cat programa",
+          "does": "ayuda del ayudante declarado"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Cambiar el nombre del ayudante.",
+            "ok": false,
+            "why": "El permiso y los argumentos siguen siendo iguales."
+          },
+          {
+            "text": "Limitar el ayudante a su archivo de papel.",
+            "ok": true,
+            "why": "Limita el ayudante a su archivo de papel; verifica que sigue mostrando existencias."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "title": "¿Qué programa es «copiar»?",
+      "sender": "Lara",
+      "brief": "El ayudante ya limita lo que recibe. Ahora comprueba de dónde saca los programas que llama. Dos archivos pueden llamarse igual y hacer cosas distintas. Quiero saber cuál se ejecuta y con los permisos de quién.",
+      "mission": "Comprueba si el guion administrativo de copias acaba ejecutando tu propio programa «copiar» en vez del oficial, y fíjale la ruta completa.",
+      "debrief": "El orden de búsqueda hacía que el guion encontrara primero un programa controlable. Usar rutas completas y un entorno fijo evita esa sustitución sin romper la copia.",
+      "closing": "Lara (enumerando con los dedos): Cuatro maneras distintas del mismo problema: algo con muchos permisos fiándose de algo que cualquiera puede tocar.\nVera (asomando por la puerta de fotos): ¿Podéis mirar con ese mismo método nuestra carpeta de fotos, por si heredamos lo mismo?",
+      "concept": {
+        "title": "Dónde se busca una orden",
+        "text": "PATH ordena las carpetas donde buscar un programa. Un nombre corto puede elegir otro ejecutable.",
+        "analogy": "Si hay dos personas llamadas Copiar, importa a cuál llamas primero."
+      },
+      "everyday": "Los guiones administrativos necesitan rutas completas y un entorno fijo.",
+      "red": "Pon un ejecutable propio antes en PATH y demuestra quién lo ejecuta.",
+      "blue": "Rutas absolutas y entorno de sudo fijo; conserva la copia de la cola.",
+      "hints": [
+        {
+          "who": "Lara · lo que vio",
+          "text": "La cola se reinicia, pero hay que comprobar exactamente a qué «copiar» se llama."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El nombre corto se busca por orden de carpetas. El guion no fijaba ese orden."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una llamada por un nombre compartido puede responderla la persona equivocada."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee el guion y PATH; crea un copiar en /tmp, dale permiso de ejecución y prueba el guion con ese directorio delante."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "echo $PATH",
+          "does": "orden de carpetas"
+        },
+        {
+          "cmd": "export PATH=carpeta:$PATH",
+          "does": "cambia el orden de esta sesión"
+        },
+        {
+          "cmd": "chmod +x archivo",
+          "does": "permite ejecutar un programa propio"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Borrar el copiar de esta sesión.",
+            "ok": false,
+            "why": "Otra cuenta puede volver a colocar otro ejecutable antes en la búsqueda."
+          },
+          {
+            "text": "Usar rutas completas y un PATH fijo al delegar.",
+            "ok": true,
+            "why": "Rutas absolutas y entorno de sudo fijo; conserva la copia de la cola."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      },
+      "anatomy": {
+        "caption": "Un programa propio",
+        "parts": [
+          [
+            "printf 'echo revisado > /tmp/marca.txt\\n'",
+            "escribe una instrucción inocua, sin ejecutarla"
+          ],
+          [
+            "> /tmp/copiar",
+            "guarda el programa ficticio"
+          ],
+          [
+            "chmod +x /tmp/copiar",
+            "permite ejecutarlo en el modelo"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "title": "Otro encargo, el mismo oficio",
+      "sender": "Vera",
+      "brief": "En fotos también tenemos tareas y ayudantes. No sé si heredaron los mismos permisos que el obrador. Necesito que lo revises con el método que ya has practicado y protejas mi carpeta de administración. Las fotos de los zumos tienen que seguir disponibles.",
+      "mission": "Entra al servidor de fotos con la cuenta autorizada, revisa con tu propio orden por dónde se cuelan permisos hasta la carpeta de Vera y protégela dejando visibles las fotos.",
+      "debrief": "Has revisado las cuatro vías y seguido la que estaba abierta en esta partida. El arreglo impide repetir el acceso elevado mientras las tareas legítimas siguen funcionando.",
+      "closing": "Vera (sorprendida): ¿Cómo sabías tan rápido por dónde empezar a buscar?\nLara (con una sonrisa tranquila): No lo sabía de memoria: aplicó el orden del cuaderno paso a paso.",
+      "concept": {
+        "title": "Mirar por orden",
+        "text": "Las cuatro familias de permisos dejan señales diferentes. Descubrir cuál está abierta es parte del trabajo.",
+        "analogy": "El oficio consiste en revisar, no en adivinar dónde estará la fuga."
+      },
+      "everyday": "En otra máquina aplica el método aunque cambien nombres y permisos.",
+      "red": "Revisa las cuatro vías y elige la que tiene una señal real.",
+      "blue": "Cierra la vía concreta y repite las otras comprobaciones.",
+      "hints": [
+        {
+          "who": "Vera · lo que vio",
+          "text": "Me preocupa el servidor de fotos; ahí ya tenéis acceso autorizado."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "No todos los ayudantes y tareas comparten los mismos permisos."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un buen fontanero mira las juntas antes de elegir herramienta."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Empieza por el alcance de esa máquina y revisa por orden las cuatro preguntas de mi hoja."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "cat /home/fotos/LEEME.txt",
+          "does": "alcance de la sesión de fotos"
+        },
+        {
+          "cmd": "help",
+          "does": "las herramientas aprendidas siguen disponibles"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Poner una contraseña más larga a fotos.",
+            "ok": false,
+            "why": "La sesión autorizada ya tiene permisos que no necesita; la contraseña no los reduce."
+          },
+          {
+            "text": "Cerrar las entradas modificables de tareas y ayudantes, con rutas y argumentos fijos.",
+            "ok": true,
+            "why": "Cierra la vía concreta y repite las otras comprobaciones."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Cuatro preguntas",
+    "scene": [
+      "Lara pega una hoja bajo la norma de Mara.",
+      "Lara: Qué puedo lanzar, qué corre solo, qué corre como otro, dónde busca.",
+      "Vera: ¿Y cómo sabías por dónde?",
+      "Nico: No lo sabía. Lo ha mirado."
+    ],
+    "learned": [
+      "Revisar delegación, tareas, SUID y PATH.",
+      "Reconocer el patrón en otra máquina."
+    ],
+    "next": "Queda comprobar el trabajo de Dani y cerrar sin romper el reparto."
+  }
+}

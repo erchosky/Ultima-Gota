@@ -1,0 +1,298 @@
+{
+  "act": {
+    "number": 2,
+    "title": "El servicio de etiquetas",
+    "intro": "El servicio de etiquetas lo instaló Dani hace un año y nadie lo ha actualizado. Nico no sabe ni qué versión es. Mara autoriza las pruebas en esta copia local con datos ficticios."
+  },
+  "levels": [
+    {
+      "id": 5,
+      "title": "El servicio se presenta",
+      "sender": "Nico",
+      "brief": "Nico (mirando la caja del obrador): Ese servicio de etiquetas lo montó Dani hace tiempo y nadie recuerda ni qué versión lleva.\nArturo (dando una palmada en la estantería): Eso lo dejamos en ServiBarrio a prueba de bombas; ni hace falta mirar la versión ni tocar nada.\nLara (abriendo el cuaderno): Por si acaso, compruébalo tú sin romper nada: mira qué programa es exactamente, qué versión corre y qué ofrece.",
+      "mission": "Identifica qué programa, versión exacta y opciones tiene el servicio de etiquetas que dejó Dani para saber si está al día.",
+      "debrief": "Has contrastado nombre, versión y funciones del servicio. Es un inventario con el que buscar un aviso aplicable; por sí solo no demuestra una vulnerabilidad ni un uso pasado.",
+      "closing": "Nico (anotando la versión en pantalla): Uno punto dos… y el fabricante va ya por la tres. Qué «a prueba de bombas» ni qué nada.\nLara (señalando el archivador): Ahora abre el cuaderno local de fallos conocidos antes de tocar una coma.",
+      "concept": {
+        "title": "Preguntar antes de probar",
+        "text": "Nombre, versión, cabeceras y ayuda delimitan qué servicio hay. La versión sola no demuestra un fallo.",
+        "analogy": "Primero lees la placa del aparato y después buscas su manual."
+      },
+      "everyday": "Antes de actualizar un equipo hay que saber qué programa tiene.",
+      "red": "Relaciona funciones y versiones con hipótesis comprobables.",
+      "blue": "Inventario y revisión periódica; la versión no basta para atribuir explotación.",
+      "hints": [
+        {
+          "who": "Nico · lo que vio",
+          "text": "Dani lo instaló hace un año y no apunté la versión."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Hay cabecera, ayuda y archivo de versión; no tienen por qué contar todo lo mismo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El número de modelo de una nevera no prueba que esté averiada."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Usa el escaneo de versión, las cabeceras y las rutas de ayuda y versión del servicio."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "nmap -sV host",
+          "does": "enumeración de versiones"
+        },
+        {
+          "cmd": "curl -I URL",
+          "does": "cabeceras del servicio"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": 6,
+      "title": "El cuaderno de fallos conocidos",
+      "sender": "Lara",
+      "brief": "Tengo aquí el catálogo local de avisos de nuestros programas. Antes de probar nada, busca qué aviso corresponde al servicio que acabas de identificar. Hay nombres muy parecidos. Una versión anunciada es una pista: quiero que compruebes si encaja.",
+      "mission": "Busca en el cuaderno local qué fallo conocido afecta justo a esa versión de etiquetas y qué permitiría hacer si entra alguien.",
+      "debrief": "El aviso coincide con el programa y la versión examinados. Los parecidos no bastaban: la función afectada también tenía que existir en ese servicio.",
+      "closing": "Lara (cerrando el catálogo): Buscar avisos conocidos cada mes es la mitad de defender bien.\nSam (desde el obrador): Oye… venid un segundo, que la etiqueta de mermelada me acaba de contestar algo rarísimo.",
+      "concept": {
+        "title": "El tablón de avisos",
+        "text": "Un aviso solo aplica si coinciden producto, versión y función habilitada.",
+        "analogy": "Dos cajas parecidas no tienen por qué compartir una retirada de producto."
+      },
+      "everyday": "Un aviso de actualización se contrasta con el producto instalado.",
+      "red": "Filtra por producto y rango antes de intentar reproducir.",
+      "blue": "Mantén un catálogo y revisa si la función afectada está en uso.",
+      "hints": [
+        {
+          "who": "Lara · lo que vio",
+          "text": "Una lista tan larga invita a elegir el primer título parecido."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El catálogo tiene versiones próximas y productos distintos con números iguales."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El lote de una retirada importa tanto como la marca."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee o filtra el catálogo local; registra con aviso el identificador que corresponda a esa versión."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "grep palabra archivo",
+          "does": "filtra el catálogo"
+        },
+        {
+          "cmd": "aviso identificador",
+          "does": "contrasta un aviso con la versión"
+        }
+      ],
+      "steps": [
+        "Lee o filtra el catálogo local; registra con aviso el identificador que corresponda a esa versión.",
+        "Abre «Panel interno» y fíjate qué cuenta muestra antes y después de revisar las peticiones."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "La plantilla que obedece",
+      "sender": "Sam",
+      "brief": "Sam (sosteniendo una etiqueta recién impresa): Estaba preparando una fecha de caducidad y me salió impreso el nombre del ordenador. Eso no lo escribí yo.\nNico (acercándose al mostrador): La etiqueta de mermelada sabe más que tú hoy.\nSam (señalando el obrador): Comprueba qué está haciendo el servicio de plantillas y asegúrate de que sigue imprimiendo lo normal al cerrarlo.",
+      "mission": "Prueba con una plantilla de etiqueta si el servicio acaba ejecutando órdenes del sistema como vio Sam, y ciérralo dejando las etiquetas normales funcionando.",
+      "debrief": "La plantilla trataba una expresión como una instrucción del servicio. La corrección impide esa interpretación y conserva la etiqueta habitual. La prueba se ejecutó en el modelo local.",
+      "closing": "Sam (boquiabierto): Acabo de entrar en el equipo de etiquetas usando una etiqueta de mermelada.\nLara (señalando la siguiente mesa): Y ahora viene la pregunta de siempre antes de moverte: ¿quién eres exactamente dentro de esa máquina?",
+      "concept": {
+        "title": "Datos que se vuelven órdenes",
+        "text": "Una plantilla debe sustituir variables, no interpretar instrucciones de quien escribe.",
+        "analogy": "La etiqueta dice qué lleva el tarro; no debería dar órdenes al taller."
+      },
+      "everyday": "Una plantilla de correo o etiqueta debe tratar lo que escribes como dato.",
+      "red": "Confirma ejecución con una lectura inocua, sin dañar nada.",
+      "blue": "Actualiza el evaluador y conserva variables permitidas como la fecha.",
+      "hints": [
+        {
+          "who": "Sam · lo que vio",
+          "text": "La etiqueta salió con el nombre del ordenador."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La versión antigua evalúa expresiones además de sustituir la fecha."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un formulario para pedir material no debe convertirse en instrucciones para el jefe."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee el aviso aplicable; localiza un archivo que pertenezca al servicio y haz que su contenido salga en la etiqueta."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "GET /alcance",
+          "does": "alcance y dirección interna; usa la ayuda del servicio"
+        },
+        {
+          "cmd": "cat /usr/share/avisos/catalogo.txt",
+          "does": "sintaxis y condiciones del aviso de práctica"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Borrar la palabra hostname.",
+            "ok": false,
+            "why": "Hay muchas órdenes y formas de expresarlas; no se corrige el evaluador."
+          },
+          {
+            "text": "Actualizar a variables permitidas, sin evaluar órdenes.",
+            "ok": true,
+            "why": "Actualiza el evaluador y conserva variables permitidas como la fecha."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      },
+      "anatomy": {
+        "caption": "Dos clases de plantilla",
+        "parts": [
+          [
+            "{{fecha}}",
+            "variable permitida; debe seguir funcionando"
+          ],
+          [
+            "{{exec:hostname}}",
+            "expresión de prueba descrita por el aviso local; el servicio antiguo evalúa una orden"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "¿Quién soy aquí?",
+      "sender": "Lara",
+      "brief": "Ya hay una sesión del servicio en la copia. Antes de seguir, quiero saber quién eres allí y qué puede leer esa cuenta. Estar dentro no significa tener permiso para todo. Mira su entorno y comprueba dónde guarda lo que necesita para trabajar.",
+      "mission": "Comprueba dentro del equipo de etiquetas con qué usuario trabaja el servicio, qué archivos puede abrir y dónde guarda su configuración.",
+      "debrief": "La cuenta de etiquetas podía leer su configuración y un secreto reutilizable. Retirarlo reduce lo que se puede llevar alguien que llegue a esa cuenta; el servicio sigue conectado.",
+      "closing": "Lara (apuntando en la libreta): Eres el usuario «etiquetas». De momento, eso es todo lo que puedes tocar.\nNico (trayendo otro archivo de la copia): A ver qué dejó guardado ahí el turno anterior antes de que sigamos.",
+      "concept": {
+        "title": "Orientarse al entrar",
+        "text": "El usuario del servicio tiene permisos propios. Acceder como él no da los permisos de gerencia.",
+        "analogy": "Entrar al almacén no abre también la caja fuerte."
+      },
+      "everyday": "Una cuenta técnica también necesita permisos mínimos y secretos protegidos.",
+      "red": "Enumera usuario y configuración antes de moverte.",
+      "blue": "Saca las credenciales exportables de la configuración y conserva la conexión interna.",
+      "hints": [
+        {
+          "who": "Lara · lo que vio",
+          "text": "Ya estás dentro, pero todavía no sabemos como quién."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El servicio vive en una carpeta propia y usa una cuenta para la base."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Tener una puerta abierta no explica qué habitaciones permite esa llave."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Comprueba usuario, grupos y máquina; lista la carpeta del servicio y lee su configuración."
+        }
+      ],
+      "start": "/",
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "manual de la terminal de esta temporada; todo actúa sobre datos ficticios"
+        },
+        {
+          "cmd": "GET /",
+          "does": "rutas y formularios del portal; la respuesta se ve en Página y Red"
+        },
+        {
+          "cmd": "whoami / id / hostname",
+          "does": "cuenta, grupos y máquina"
+        },
+        {
+          "cmd": "ls -la /srv/etiquetas",
+          "does": "archivos y permisos del servicio"
+        }
+      ],
+      "steps": [],
+      "fix": {
+        "question": "¿Qué cambio corrige la causa y conserva el trabajo? Aplícalo y vuelve a probar.",
+        "options": [
+          {
+            "text": "Cambiar el nombre del archivo.",
+            "ok": false,
+            "why": "La cuenta del servicio puede seguir encontrando su configuración."
+          },
+          {
+            "text": "Retirar el secreto exportable y conservar la autenticación interna del servicio.",
+            "ok": true,
+            "why": "Saca las credenciales exportables de la configuración y conserva la conexión interna."
+          },
+          {
+            "text": "Desconectar el servicio y dejar de usarlo.",
+            "ok": false,
+            "why": "Detener el trabajo no conserva el uso legítimo que necesita la tienda."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Un viernes que funciona",
+    "scene": [
+      "La tienda vende. Sam imprime catorce etiquetas con la impresora prestada por Arturo.",
+      "Sam: Esta tira mejor que la vieja.",
+      "Nico asiente sin apartar los ojos de la configuración."
+    ],
+    "learned": [
+      "Contrastar un aviso con una versión y una función.",
+      "Demostrar ejecución y orientarse como cuenta de servicio."
+    ],
+    "next": "La configuración abre la pregunta siguiente: qué se guardó en las copias."
+  }
+}

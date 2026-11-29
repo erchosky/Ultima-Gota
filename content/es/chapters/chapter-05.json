@@ -4,7 +4,7 @@
   "act": 1,
   "title": "La primera prueba útil",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 05 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 2. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Mara",
   "prerequisites": [
     "UG-01",
@@ -42,7 +42,7 @@
     "id": "S05",
     "action": "registrar una evidencia reproducible separando esperado y observado."
   },
-  "narrativeEntry": "Necesito un resumen que Nico pueda reproducir sin tener que preguntarte qué pantalla estabas mirando. Indica el producto, cómo llegaste a él y de dónde procede cada cifra. La hoja de Sam, la respuesta de datos y la ficha no son la misma fuente. Incluye también lo que ocurrió al editar el nombre localmente y recargar. Con esa prueba podremos cambiar la presentación y comprobar que otra ficha continúa funcionando. No necesito que busquemos un culpable: por ahora tenemos una discrepancia y un modo de reproducirla. Cuando cerremos esta revisión autorizo investigar la página antigua de verano que encontramos enlazada.",
+  "narrativeEntry": "Nico (señalando la copia arreglada): Ya está la pera a 2,10 €. ¿Lo subo ya?\nArturo (asomado al mostrador): Madre mía, tanta libreta y tanta comprobación para cambiar treinta céntimos…\nMara (sin ni levantar la ceja): Hace un rato vimos que lo de la pantalla podía ser pintura en el cristal. No apruebo nada sin una prueba que cualquiera pueda repetir y viendo que la naranja no se rompe.\nLara (pasándote la hoja): Junta la diferencia entre la hoja de Sam, la respuesta y la pantalla y comprueba otra ficha que ya iba bien.",
   "whyItMatters": "Mara necesita un resumen para corregir el precio y evitar que cada persona describa un problema diferente.",
   "learningObjective": "completar una ficha con producto, pasos, valor esperado, valor recibido y prueba de que una edición local no altera los datos.",
   "scenarioVersion": 1,
@@ -55,10 +55,9 @@
   ],
   "predictionQuestion": "Si corregimos solo la presentación, ¿debería cambiar el precio guardado del producto?",
   "guidedSteps": [
-    "Una evidencia útil permite repetir el resultado y distingue esperado de observado.",
     "Completa la ficha del cuaderno usando la hoja, la respuesta y la pantalla del producto 2.",
     "Anota los pasos y los tres precios antes de probar la versión corregida.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H05-1",
@@ -85,10 +84,14 @@
     "resource": "GET /api/products?id=2",
     "observation": "otra ejecución controlada reproduce el resultado con esos datos. El alumno elige una conclusión respaldada por la evidencia."
   },
-  "debrief": "todavía no se ha demostrado un ataque. Mara autoriza revisar la campaña antigua que quedó enlazada.",
+  "debrief": "Has documentado una diferencia que cualquiera puede repetir y comprobado una corrección que conserva el precio de otro producto.",
   "understandingCheck": {
     "question": "¿Qué podemos concluir sobre un ataque con estas pruebas?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Reproducir el fallo actual no demuestra que se utilizara durante el incidente.",
+      "También debes probar un producto que ya funcionaba para comprobar que el arreglo no lo estropea."
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-05",
@@ -120,5 +123,7 @@
     "report": "reports/browser-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "closingMessage": "Mara (colgando tu hoja en el tablón): Prueba clara, arreglo comprobado y la naranja sigue perfecta.\nSam (sonriendo con una caja en brazos): Ya puedo mandar fichas sin miedo a meter la pata.\nArturo (saliendo mientras deja otra tarjeta): Vosotros veréis… cuando os venga una queja gorda de un cliente, ya volveréis a llamarme.",
+  "studentObjective": "Reúne una prueba del fallo que cualquiera del equipo pueda repetir y demuestra después que arreglar la pera no estropea la naranja."
 }

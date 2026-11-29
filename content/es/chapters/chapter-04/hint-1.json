@@ -2,5 +2,6 @@
   "id": "H04-1",
   "level": 1,
   "type": "concept",
-  "text": "El inspector modifica la representación local; una petición nueva permite contrastarla."
+  "text": "Cambiar un texto con el Inspector solo pinta encima en tu pantalla, como escribir con rotulador en el cristal: en cuanto recargas, manda el servidor.",
+  "who": "Lara"
 }

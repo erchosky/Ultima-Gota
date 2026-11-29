@@ -2,5 +2,6 @@
   "id": "H12-3",
   "level": 3,
   "type": "action",
-  "text": "Cambia solo notificationPreference conservando el JSON válido."
+  "text": "Cambia solo el valor de notificationPreference (por ejemplo a daily o weekly) sin tocar el resto del JSON, envíalo y consulta luego GET /api/me.",
+  "who": "Nico"
 }

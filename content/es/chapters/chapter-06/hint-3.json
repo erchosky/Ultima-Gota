@@ -2,5 +2,6 @@
   "id": "H06-3",
   "level": 3,
   "type": "action",
-  "text": "En el recurso público, usa buscar y escribe demo; conserva dirección y fragmento mínimo."
+  "text": "Abre el recurso JavaScript de esa campaña vieja y busca la palabra demo para encontrar la cuenta que dejaron ahí dentro.",
+  "who": "Nico"
 }

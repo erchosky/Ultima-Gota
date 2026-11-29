@@ -2,5 +2,6 @@
   "id": "H12-2",
   "level": 2,
   "type": "zone",
-  "text": "Selecciona PATCH del perfil y abre Editar y reenviar."
+  "text": "En «Mesa de peticiones», entra como demo.pera y selecciona la plantilla PATCH /api/profile con Editar y reenviar.",
+  "who": "Vera"
 }

@@ -12,16 +12,17 @@ stream = io.StringIO()
 result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
 counts = [len(json.loads(p.read_text())['narrativeEntry'].split())
           for p in sorted((ROOT / 'content/es/chapters').glob('chapter-*.json'))]
+season = json.loads((ROOT / 'content/es/campaign/season.json').read_text())
 report = {
     'reportVersion': 1,
-    'editorialDate': '2026-10-26',
-    'stage': 'design-integrity-and-first-four-acts-status',
+    'editorialDate': '2026-10-27',
+    'stage': 'season-one-and-original-design-archive',
     'command': 'python3 scripts/check_design.py',
     'testsRun': result.testsRun,
     'failures': len(result.failures),
     'errors': len(result.errors),
     'passed': result.wasSuccessful(),
-    'contentInventory': {'chapters': len(counts), 'acts': 10, 'hints': 200,
+    'contentInventory': {'sourceChapters': len(counts), 'activeSeasonChapters': season['chapterCount'], 'archivedChapters': len(counts)-season['chapterCount'], 'activeActs': season['actCount'], 'activeHints': season['chapterCount']*4,
                          'narrativeWordRange': [min(counts), max(counts)]},
     'scope': ['Estructura documental y referencias', 'Coherencia declarada de fixtures',
               'Sonda SQLite en memoria para la pareja SQL propuesta'],

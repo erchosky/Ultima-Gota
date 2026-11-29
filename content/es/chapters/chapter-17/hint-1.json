@@ -2,5 +2,6 @@
   "id": "H17-1",
   "level": 1,
   "type": "concept",
-  "text": "Formato interpretado y ejecución son efectos distintos."
+  "text": "Que la web muestre una palabra en negrita no demuestra todavía que pueda ejecutar código; primero distingue texto literal de etiqueta HTML.",
+  "who": "Vera"
 }

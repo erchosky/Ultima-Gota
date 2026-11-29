@@ -2,5 +2,6 @@
   "id": "H03-1",
   "level": 1,
   "type": "concept",
-  "text": "Distingue el dato recibido de la forma de presentarlo; los céntimos necesitan conversión."
+  "text": "Una cosa es el dato crudo que manda mi servidor y otra distinta cómo lo pinta luego la pantalla. Ojo también con los céntimos frente a los euros.",
+  "who": "Nico"
 }

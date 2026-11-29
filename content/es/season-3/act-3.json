@@ -1,0 +1,278 @@
+{
+  "act": {
+    "number": 3,
+    "title": "Las llaves de las cuentas",
+    "intro": "Tere olvida su contraseña a menudo, así que conoce bien el sistema para recuperarla. Demasiado bien: ha notado cosas. Este acto va de cómo una web decide quién eres cuando no puedes enseñarle la contraseña."
+  },
+  "levels": [
+    {
+      "id": 11,
+      "title": "Un número detrás de otro",
+      "sender": "Tere",
+      "start": "/recuperar",
+      "brief": "He olvidado la contraseña tres veces este mes. Los enlaces del correo llevaban números seguidos; contando la caja se nota enseguida. Puedes usar mi cuenta tere para pedir uno y mirar su correo de práctica. Mara autoriza comprobar su recuperación sin leerle el buzón. Después quiero seguir recuperando la mía sin que baste con contar.",
+      "mission": "Comprueba cómo se construyen los enlaces para recuperar contraseña de Tere y arréglalo para que nadie pueda adivinarlos.",
+      "concept": {
+        "title": "Enlaces de recuperación adivinables",
+        "text": "Cuando olvidas la contraseña, la web te envía un enlace con un valor secreto, el token. Quien tiene ese valor puede cambiar la contraseña, así que hace exactamente el papel de una contraseña temporal. Si el token sigue un patrón (un contador, la fecha, tu nombre codificado), cualquiera puede calcular el de otra persona sin leer su correo.",
+        "analogy": "Es el número de la consigna de una estación. Si los resguardos van seguidos y tú tienes el 4817, sabes cuál le han dado al viajero que iba detrás."
+      },
+      "anatomy": {
+        "caption": "Así es un enlace de recuperación",
+        "parts": [
+          [
+            "/recuperar/nueva",
+            "la página para elegir contraseña"
+          ],
+          [
+            "?token=",
+            "el valor que demuestra que el enlace es tuyo"
+          ],
+          [
+            "4817",
+            "aquí: un contador. Debería ser azar"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Recuperar contraseña",
+          "does": "pide un enlace para la cuenta que escribas"
+        },
+        {
+          "cmd": "Correo de práctica",
+          "does": "el buzón de Tere: solo llega su correo"
+        },
+        {
+          "cmd": "Barra de direcciones",
+          "does": "escribe una dirección del portal y pulsa Intro"
+        },
+        {
+          "cmd": "Entrar y Mi panel",
+          "does": "para comprobar con qué cuenta acabas dentro"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que notó",
+          "text": "Los enlaces que me llegan terminan en «token igual a» y un número de cuatro cifras. El de ayer y el de hoy eran seguidos. El correo de Mara no lo veo, claro; solo veo el mío."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Necesitaba un valor distinto para cada petición de recuperación y usé un contador: cada enlace nuevo, uno más. Es único, que era lo que yo buscaba. No pensé en que además tenía que ser imposible de adivinar."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una tintorería te dan un resguardo numerado, y con el resguardo te entregan la prenda sin preguntar. Si los números van seguidos, quien tenga el suyo puede escribir el del vecino en un papel. Un comprobante que da acceso tiene que ser imposible de imaginar."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Pide un enlace para tere y míralo en el correo de práctica: apunta el número. Pide ahora uno para mara; a ti no te llega, pero el portal lo ha creado. Escribe en la barra de direcciones la misma dirección del enlace de Tere con el número que le toca al siguiente. Elige una contraseña y entra con ella."
+        }
+      ],
+      "debrief": "Has cambiado la contraseña de Mara sin leer su correo: te bastó con pedir un enlace para ti, ver el patrón y calcular el siguiente. El enlace era único, pero no era secreto.",
+      "everyday": "Enlaces de recuperación, de invitación, de «ver mi factura» o de «darme de baja» con números correlativos han dejado al descubierto cuentas y datos de clientes en empresas de todos los tamaños.",
+      "red": "Quien ataca pide varios tokens seguidos para su propia cuenta y los compara. Si ve un contador, una fecha o algo que se parece a base64 de su usuario, ya sabe fabricar el de cualquiera.",
+      "blue": "Los tokens se generan con azar de calidad criptográfica, largos, y no se derivan de nada conocido. Y cada intento con un token inválido se cuenta y se limita.",
+      "closing": "Tere (orgullosa): Mi sobrina tenía razón. La invito a un zumo hoy mismo.\nMara (asintiendo): Y yo a otro. Nico, ¿eso lo puedes cambiar ya?\nNico (terminando el cambio): Ya está: dieciséis caracteres al azar.\nTere (buscando en su móvil): Espera, que tengo en el correo un enlace de hace tres semanas. ¿Ese lo tiro o todavía abre?",
+      "fix": {
+        "question": "¿Cómo debe ser un token de recuperación?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la recuperación de contraseñas.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Largo y generado al azar, sin relación con el usuario, la hora ni el token anterior.",
+            "ok": true,
+            "why": "Así tener un token no dice nada del siguiente. Es la misma exigencia que para una contraseña, porque hace su mismo papel."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "title": "El enlace de hace tres semanas",
+      "sender": "Tere",
+      "start": "/correo",
+      "brief": "Nico dice que ya no se adivinan los números. Yo guardé el enlace de hace veintiún días, el que ya usé para cambiar la contraseña. ¿Todavía sirve? Está en mi correo de práctica. Prueba ese y comprueba después que el arreglo conserva uno nuevo para mí.",
+      "mission": "Prueba el enlace antiguo usado y comprueba un enlace nuevo tras corregirlo.",
+      "concept": {
+        "title": "Caducidad y un solo uso",
+        "text": "Un enlace de recuperación es una llave temporal. Debe servir una sola vez y durante poco tiempo, minutos, porque se queda guardado en sitios que nadie vigila: el correo, el historial del navegador, una tableta compartida. Un enlace que no caduca convierte cualquier correo antiguo en una forma de entrar.",
+        "analogy": "Es la tarjeta de una habitación de hotel. Si no la anulan cuando te vas, el siguiente huésped duerme con tu tarjeta todavía abriendo su puerta."
+      },
+      "tools": [
+        {
+          "cmd": "Correo de práctica",
+          "does": "el buzón compartido del bar, con mensajes antiguos"
+        },
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Entrar y Mi panel",
+          "does": "para ver qué ha registrado el portal"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que hay en la tableta",
+          "text": "En el correo del bar no se borra nada. Está el mensaje de hace tres semanas con su enlace, y debajo pone que ya se abrió una vez. Lo abrí yo aquel día."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Arreglé que el valor fuera al azar. Lo que no hice fue ponerle fecha de caducidad ni marcarlo como gastado: el portal solo mira si ese valor existe en su lista. Y de la lista no borro nunca."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "El pase de visita que te dan en una oficina lleva la fecha de hoy, y al salir lo devuelves. Si los pases no llevaran fecha ni se recogieran, el de una visita de marzo abriría el torno en diciembre. Lo que se da «para un momento» debe morir con el momento."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Abre el correo de práctica y busca el mensaje antiguo. Pulsa su enlace: si el portal te deja elegir contraseña, ya tienes la respuesta. Cámbiala, entra con la nueva y lee lo que dice el panel."
+        }
+      ],
+      "debrief": "Un enlace de hace tres semanas, ya usado, seguía cambiando la contraseña. El valor era imposible de adivinar, pero no hacía falta adivinarlo: estaba guardado en un correo que abre más gente.",
+      "everyday": "Correos compartidos, ordenadores de una biblioteca, el móvil antiguo que se regala a un familiar, un portátil vendido de segunda mano: los enlaces viejos viajan con ellos. También los de «confirma tu cuenta» o «accede sin contraseña».",
+      "red": "Quien consigue entrar en un buzón de correo busca primero mensajes de «restablece tu contraseña» de todos los servicios. Los que no caducan le dan cada una de esas cuentas.",
+      "blue": "Token de un solo uso, con caducidad corta, y que se anula al usarlo y al pedir otro. Y un aviso al dueño cada vez que su contraseña cambia, como el que has visto en el panel.",
+      "closing": "Tere (borrando mensajes viejos): Pues sí que servía después de haberlo usado. Menos mal que pregunté. Voy a cambiar también la clave del correo del bar, que la sabe hasta el panadero.\nLara (muy firme): Eso es lo más sensato que se ha dicho hoy. Y dejemos claro una cosa: que Quique se fuera enfadado, o que le vieran tomando un café con Arturo, no prueba nada de Quique. Lo único probado es que el enlace no caducaba.\nNico (fijando el nuevo límite): Quedan en quince minutos y un solo uso. Y me queda otra cosa que no me gusta de cómo recuerda el portal quién ha entrado.",
+      "fix": {
+        "question": "¿Qué reglas debe cumplir el enlace?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para los enlaces de recuperación.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Servir una sola vez y caducar en pocos minutos.",
+            "ok": true,
+            "why": "Reduce al mínimo el tiempo en que ese valor es útil para alguien que no sea su dueño. Y al usarlo, deja de existir."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "title": "La cookie que dice quién eres",
+      "sender": "Nico",
+      "start": "/entrar",
+      "brief": "Para ir rápido dejé una cookie con el nombre de la cuenta codificado. Ya no me parece tan buena idea. Entra con tere y rincon-2026, mira qué guarda y comprueba si puede hacerte pasar por Mara. Después cambia el modelo de sesión y vuelve a probar las dos cuentas.",
+      "mission": "Comprueba si cambiar la cookie cambia de cuenta; protege la sesión y conserva la de Tere.",
+      "concept": {
+        "title": "Sesiones que el cliente puede fabricar",
+        "text": "Tras entrar, la web necesita recordar quién eres en cada petición. Lo hace con una cookie. Lo correcto es que la cookie lleve un valor al azar sin significado, y que el servidor tenga apuntado a qué cuenta corresponde. Si la cookie lleva el propio dato, tu nombre o tu rol, y el servidor se lo cree, la identidad la escribe el cliente.",
+        "analogy": "Es la pulsera de un festival. Si la pulsera solo dice «VIP» escrito a boli, cualquiera con un boli es VIP. La buena lleva un número que la organización tiene en su lista."
+      },
+      "anatomy": {
+        "caption": "Así es la cookie de sesión",
+        "parts": [
+          [
+            "cuenta=",
+            "nombre de la cookie"
+          ],
+          [
+            "dGVyZQ==",
+            "base64: se decodifica sin clave"
+          ],
+          [
+            "→ tere",
+            "lo que el portal lee y se cree"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Cookies",
+          "does": "las cookies que guarda tu navegador de práctica; se pueden editar"
+        },
+        {
+          "cmd": "Conversor base64",
+          "does": "en la pestaña Cookies: codifica y decodifica texto"
+        },
+        {
+          "cmd": "Entrar y Mi panel",
+          "does": "para entrar como Tere y ver quién cree el portal que eres"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que ve",
+          "text": "Yo entro con mi usuario y mi contraseña y me sale mi panel, con mi bar y mis pedidos. De cookies no sé nada, salvo que todas las webs me piden que las acepte."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La cookie se llama cuenta y lleva el nombre de usuario pasado a base64. No guardo nada en el servidor: leo la cookie, la decodifico y busco ese usuario. Me pareció limpio. Ya sé que base64 no es un cifrado; lo aprendiste con mi token de Mercurio."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un guardarropa serio, el resguardo lleva un número y el abrigo cuelga de ese número. En uno chapucero, el resguardo dice «abrigo gris largo», y quien escriba eso en un papel se lleva el abrigo. La pregunta universal: ¿lo que me identifica lo comprueba alguien o lo escribo yo?"
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Entra como Tere y abre la pestaña Cookies. Decodifica el valor de la cookie con el conversor: reconocerás lo que dice. Codifica con el mismo conversor el nombre de la otra cuenta, pon ese resultado como valor de la cookie y vuelve a pedir Mi panel."
+        }
+      ],
+      "debrief": "Te has convertido en Mara cambiando una cookie. El portal no recordaba quién había entrado: se fiaba de lo que el navegador le decía en cada petición, y eso lo escribes tú.",
+      "everyday": "Cookies con «admin=false», «rol=cliente» o el identificador del usuario a la vista han dado acceso de administrador en webs reales. Es de los primeros sitios donde mira cualquier revisión.",
+      "red": "Tras entrar con una cuenta propia, el atacante examina cada cookie: la decodifica, busca su nombre, su número o su rol, y prueba a cambiarlos. Si la sesión es un dato legible, la sesión se puede fabricar.",
+      "blue": "El identificador de sesión es azar sin significado y el servidor guarda a quién pertenece. Si hay que enviar datos al cliente, van firmados, y la firma se comprueba siempre.",
+      "closing": "Nico (soltando el teclado): Sesión movida al servidor: la cookie ya no decide quién eres, y tengo las dos pruebas guardadas.\nArturo (tocando la campana del mostrador): ¿Entonces la campaña de cajas sale el jueves seguro o seguimos jugando a los informáticos?\nMara (sin mirarle siquiera): Sale cuando funcione, Arturo.\nLara (cogiendo una carpeta): Quedan las descargas y los archivos. Revisémoslos igual.",
+      "fix": {
+        "question": "¿Cómo debe recordar el portal quién ha entrado?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la consulta de los paneles.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Con una cookie que lleve un valor al azar y una lista en el servidor que diga de quién es.",
+            "ok": true,
+            "why": "El valor no significa nada fuera del servidor: cambiarlo solo consigue una sesión que no existe."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Acto III completado · Las llaves de las cuentas",
+    "scene": [
+      "Tere ha venido a recoger las cajas en persona y se ha quedado a un zumo.",
+      "Tere: Entonces lo del número seguido lo vi yo, y lo del enlace viejo también.",
+      "Lara: Las dos cosas. Sin saber nada de informática.",
+      "Tere: Mujer, llevo veinte años contando la caja. Cuando algo sigue un orden, se nota.",
+      "Mara: Nico, apúntalo: la próxima vez que estrenemos algo, primero se lo enseñamos a Tere."
+    ],
+    "learned": [
+      "Detectar tokens que siguen un patrón",
+      "Comprobar caducidad y un solo uso",
+      "Leer y modificar cookies de sesión",
+      "Distinguir un identificador al azar de un dato que el cliente puede escribir"
+    ],
+    "next": "Quedan los archivos: los albaranes que el portal deja descargar y el logo que cada bar puede subir. El último nivel de la temporada no tendrá guion."
+  }
+}

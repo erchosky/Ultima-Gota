@@ -1,0 +1,38 @@
+[
+  {
+    "id": "alba",
+    "title": "Las dos botellas de Alba",
+    "clue": "En el primer turno hay alguien que vuelve a comprar.",
+    "story": "Alba pide sus dos botellas de naranja. Una queja atendida también se ve en quien vuelve."
+  },
+  {
+    "id": "funciona",
+    "title": "La primera vez",
+    "clue": "El visor conserva algo más antiguo que esta semana.",
+    "story": "Hace cuatro años Nico encendió el servidor: «funciona??». No nació preparado para todo lo que vino después."
+  },
+  {
+    "id": "libreta",
+    "title": "La regla en la libreta",
+    "clue": "Después de cerrar la puerta entre redes, Carmen deja una copia propia.",
+    "story": "Carmen copia a mano la regla y subraya el puerto de las facturas. Su libreta tiene otra clase de cuentas."
+  },
+  {
+    "id": "emergencia",
+    "title": "Emergencia para cuarenta",
+    "clue": "Entre las cabeceras hay una oferta con muchos destinatarios.",
+    "story": "Arturo envió su solución de emergencia a cuarenta comercios en copia visible. La prisa comercial no era solo para Mara."
+  },
+  {
+    "id": "cable",
+    "title": "El silencio del almacén",
+    "clue": "En el ensayo ya no está el error de siempre. Alguien lo ha apuntado.",
+    "story": "Sam cambió el cable. «arreglado. era el cable.» La solución más pequeña ha quitado el ruido más grande."
+  },
+  {
+    "id": "cancion",
+    "title": "La tarifa en su cajón",
+    "clue": "Sam acompaña una actualización con una estrofa.",
+    "story": "«Tres de pera, dos de limón, y la tarifa en su cajón». Ahora Sam también sabe recuperar sin borrar el trabajo de otros."
+  }
+]

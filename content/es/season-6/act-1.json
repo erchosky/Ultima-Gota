@@ -1,0 +1,278 @@
+{
+  "act": {
+    "number": 1,
+    "title": "Aprender a mirar el turno",
+    "intro": "Lunes. La tienda abre. Lara presenta a Irene: «Yo sé cómo se entra. Ella sabe cómo se nota». El visor empieza por un día normal."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "El primer turno",
+      "sender": "Irene",
+      "brief": "Irene (apoyando su portátil sobre una caja de naranjas): Buenos días. Lara me ha pedido que os acompañe en estos turnos de guardia.\nMara (sirviendo un vaso): Antes de buscar sustos por todas partes, conviene tener claro cómo se ve un día normal.\nIrene (abriendo el visor): Tere acaba de pedir para el jueves. Encuentra ese pedido normal y dime qué cuenta cada campo.",
+      "mission": "Aprende cómo pinta el visor de guardia un turno tranquilo localizando el pedido de Tere para el jueves.",
+      "concept": {
+        "title": "Leer un registro",
+        "text": "Cada servicio apunta lo que hace. Cuenta es el nombre usado; origen es el aparato o dirección desde el que llega; fuente es quien lo registra. Ninguno de esos campos identifica por sí solo a una persona.",
+        "analogy": "Como el libro de caja: cada cobro ocupa una línea, y las columnas dicen cosas distintas."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [
+        "Elige la cuenta tere y aplica el filtro. Abre el pedido creado; sus campos sirven para completar el encargo."
+      ],
+      "hints": [
+        {
+          "who": "Irene · lo que vivió",
+          "text": "Yo reconozco el pedido de Tere por las cajas de los jueves. No busques una alarma: hoy empezamos con algo que funciona."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Cada servicio apunta cuenta, hora, acción y resultado, además del origen. Abrir una línea enseña lo que escribió el servicio, sin cambiarlo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "En mi libreta dibujo un tique: hora, persona, operación y resultado. Primero leo uno normal para tener con qué comparar."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Filtra por la cuenta de Tere. Entre buscar, entrar, pedir y pagar, elige lo que acaba de crear; abre esa línea antes de relacionar sus campos."
+        }
+      ],
+      "debrief": "Has seguido un pedido normal y distinguido quién figura, desde dónde llega y qué servicio lo apunta.",
+      "everyday": "En el registro de un router o una aplicación, empieza por una operación conocida para entender sus campos.",
+      "red": "Un nombre de cuenta no demuestra quién tenía el aparato. Una lectura y un cambio tampoco son lo mismo.",
+      "blue": "Conserva fuente, cuenta, origen y resultado al revisar un suceso; cada uno responde una pregunta diferente.",
+      "closing": "Irene (asintiendo junto al visor): Bien. Ese es el dibujo de un pedido limpio: ya tienes con qué comparar.\nLara (haciendo sitio en la mesa): Te dejo la libreta al lado por si hace falta anotar alguna regla."
+    },
+    {
+      "id": 2,
+      "title": "Un pedido, cinco registros",
+      "sender": "Vera",
+      "brief": "Vera: «Alba pregunta por su pedido. No quiero llamaros a los tres cada vez. Aquí aparece el pedido creado, pero Sam habla de una etiqueta y Javi de una entrega. ¿Puedes seguir el mismo número de principio a fin?»",
+      "mission": "Sigue el pedido de Alba por su número desde que se crea en la web hasta que Javi lo entrega, porque cada persona ve solo un tramo.",
+      "concept": {
+        "title": "Un identificador compartido",
+        "text": "El número de pedido permite reunir sucesos de varios servicios. Dos líneas cercanas en el tiempo no tienen por qué pertenecer a la misma operación.",
+        "analogy": "El número de seguimiento de un paquete cose lo que apunta cada oficina."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [
+        "Busca el número del pedido creado por Alba. Abre los cinco pasos que comparten ese número y colócalos según el proceso del negocio."
+      ],
+      "hints": [
+        {
+          "who": "Vera · lo que vivió",
+          "text": "Alba no pregunta por lo que pidió el bar. Fíjate en su cuenta al tomar el número."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Portal, almacén y reparto conservan el mismo número; cada uno registra un paso distinto."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un pedido pasa por varias manos, como una comanda. El número une los pasos; dos tiques de la misma hora pueden ser de mesas distintas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Encuentra el pedido creado de Alba, busca su número y abre creado, pago, etiqueta, recogida y entrega. Un pedido vecino no vale aunque la hora se parezca."
+        }
+      ],
+      "debrief": "Has reunido cinco registros independientes por el identificador del pedido, sin confundirlo con el del bar.",
+      "everyday": "Usa un número de operación, de pedido o de solicitud para seguir un trámite entre varios sistemas.",
+      "red": "Las operaciones vecinas pueden ser de personas distintas; correlacionar solo por hora induce errores.",
+      "blue": "Conserva identificadores comunes y comprueba el resultado en cada paso del trabajo.",
+      "closing": "Vera (pegando un pósit en la pantalla): «Buscar por número». Una llamada menos molestando a Sam en el almacén.\nIrene (sonriendo): Y una respuesta inmediata y fiable para Alba."
+    },
+    {
+      "id": 3,
+      "title": "La misma hora no siempre se escribe igual",
+      "sender": "Irene",
+      "brief": "Irene: «Vuelve al pedido de Alba. Sin poner los relojes de acuerdo, el portal parece confirmar cosas antes de que Javi las haga. No corras a buscar a nadie: abre los datos originales de las tres fuentes y mira cómo escriben la hora».",
+      "mission": "Abre las fuentes originales del pedido de Alba para cuadrar por qué el reloj de una máquina hacía parecer las cosas al revés.",
+      "concept": {
+        "title": "Normalizar horas",
+        "text": "Un servicio escribe hora universal y otros la local. En esta copia de práctica la local va una hora por delante. Cambiar la presentación no cambia el registro original.",
+        "analogy": "Dos relojes en ciudades distintas pueden señalar horas distintas para el mismo instante."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Horas y grupos",
+          "does": "Iguala relojes o agrupa fallos para comparar patrones; el original se conserva."
+        }
+      ],
+      "steps": [
+        "Busca el número de Alba sin normalizar. Abre una línea del portal, otra del almacén y otra del reparto; después activa la misma hora y aplica."
+      ],
+      "hints": [
+        {
+          "who": "Irene · lo que vivió",
+          "text": "No estoy diciendo que alguien entregara antes de recoger. Digo que las horas, así escritas, no se pueden comparar."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El dato original conserva su formato. El visor convierte la hora para ordenar y deja intacta la fuente."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cuando alguien llama desde otro país no cambio la hora de su reloj: anoto la diferencia. Guarda también la hora que escribió la fuente."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Consulta el formato original de cada fuente. Busca el mismo pedido antes y después de activar «Mostrar todo en la misma hora»."
+        }
+      ],
+      "debrief": "Has identificado el reloj de cada fuente y ordenado los sucesos en una referencia común.",
+      "everyday": "Antes de reconstruir una incidencia entre equipos, anota sus zonas horarias y cómo registran la fecha.",
+      "red": "Un orden temporal aparente puede venir de relojes diferentes, sin actividad indebida.",
+      "blue": "Normaliza para comparar y conserva el dato original para poder comprobar la conversión.",
+      "closing": "Irene (cerrando la vista de tres columnas): La mitad de las falsas alarmas de guardia empiezan por dos relojes hablando distinto.\nVera (añadiendo otro pósit debajo): «Primero, igualar la hora». Apuntado."
+    },
+    {
+      "id": 4,
+      "title": "Lo que decía la pantalla de Tere",
+      "sender": "Tere",
+      "brief": "Tere (al teléfono, enfadada): En la pantalla pone «entregado» y aquí no han bajado ni una caja.\nJavi (enseñando su PDA mojada y la hoja de ruta): Te juro que acabo de aparcar dos calles más abajo.\nArturo (apoyado en el mostrador, triunfante): ¿Lo veis? Os han entrado en el sistema. Os lo dije.\nMara (interrumpiéndole seca): Antes de anunciar desastres, miremos quién marcó ese estado.",
+      "mission": "Descubre qué cambió de verdad el pedido anterior de Tere a «entregado» y contrástalo con la hoja de ruta de Javi antes de acusar a nadie.",
+      "concept": {
+        "title": "Contrastar con la realidad",
+        "text": "Una pantalla muestra lo que alguien o algo apuntó. El registro explica el cambio; la ruta de Javi permite comprobar si correspondía a una entrega real.",
+        "analogy": "Una casilla marcada en una lista no mueve una caja hasta el bar."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Javi · lo que vivió",
+          "text": "Llevo los dos bares en líneas seguidas. En el de la plaza sí me firmaron; en el de Tere todavía no había parado."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La PDA manda un aviso al portal. Las consultas de Tere y Vera leen el estado, pero no lo cambian."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "La pantalla es un resguardo, no la caja en la puerta del bar. Para confirmar una entrega necesito contrastar las dos cosas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Abre el cambio a entregado y compáralo con la hoja de ruta, incluido el pedido vecino. No atribuyas una modificación a una consulta posterior."
+        }
+      ],
+      "debrief": "El cambio procede de la PDA de Javi. La hoja de ruta permite contrastar el despiste; no aparece otra sesión cambiando ese pedido.",
+      "everyday": "Cruza un registro técnico con la operación real: un albarán, una llamada o una hoja de ruta.",
+      "red": "Un estado extraño no demuestra una intrusión ni identifica a un atacante.",
+      "blue": "Distingue lectura de escritura y pide una segunda fuente antes de atribuir una causa.",
+      "closing": "Javi (colgando con el bar): Corregido. Te bajo las cajas las primeras en cinco minutos.\nTere (medio riéndose ya): Y un zumo de cortesía por el susto.\nLara (mirando a Arturo): Lo que hemos encontrado no es ninguna intrusión: es un dedo mojado en la línea de al lado."
+    },
+    {
+      "id": 5,
+      "title": "El ruido de siempre",
+      "sender": "Sam",
+      "brief": "Sam: «Ese ERR_LECTURA lo hace el cable doblado. Estoy esperando el recambio. Si apartas todo lo del lector verás menos líneas, sí, pero también dejarás de ver lo demás. Quiero saber qué está haciendo además del ruido».",
+      "mission": "Aparta del visor solo el fallo repetido del cable doblado de Sam para que no tape lo demás que está haciendo el lector.",
+      "concept": {
+        "title": "Apartar ruido sin quedarse ciego",
+        "text": "Ocultar una clase concreta de error permite leer lo demás. Ocultar el aparato entero también oculta acciones distintas que sí importan. Las líneas apartadas siguen contándose y se pueden recuperar.",
+        "analogy": "Bajar el ruido de la radio no es desconectar el teléfono."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Apartado ahora mismo",
+          "does": "Oculta por un campo exacto y revisa qué desapareció. Puedes retirar cada regla."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Sam · lo que vivió",
+          "text": "El error del cable es siempre el mismo. El intento de entrar por mantenimiento no hace ese ruido."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La regla de apartado compara un campo exacto: acción, origen, fuente o cuenta. No borra registros."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "La alarma del horno puede sonar porque termina el pan. Apartar ese ruido no es arrancarle el cable al horno: quiero seguir viendo lo demás."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Prueba qué desaparece si apartas por origen y deshazlo. Quédate solo con el error conocido; el otro suceso tiene que seguir visible."
+        }
+      ],
+      "debrief": "Has reducido el ruido sin ocultar el intento de mantenimiento del mismo equipo.",
+      "everyday": "Al silenciar alertas repetidas, comprueba qué más deja de verse y cómo se recupera.",
+      "red": "Un equipo ruidoso puede tener también sucesos importantes; suprimirlo entero crea un punto ciego.",
+      "blue": "Usa filtros precisos, conserva los originales y revisa el volumen de lo apartado.",
+      "closing": "Sam (respirando aliviado): Ya se leen las líneas buenas. El cable del lector lo cambio en cuanto llegue el recambio.\nIrene (apuntando el filtro): Así se aparta el ruido de verdad: ocultando lo repetido y dejando ver lo distinto."
+    }
+  ],
+  "actEnding": {
+    "title": "El turno sigue",
+    "scene": [
+      "Lara: Dani, quedan los pagos de ServiBarrio que vimos el domingo. ¿Qué le cuentas a Arturo?",
+      "Dani: Cómo van las cosas. Me debe dinero; si no le sirvo de algo, no me paga. Nada importante.",
+      "Lara: Eso queda como dicho. Lo que encontremos irá al lado.",
+      "Irene: Ya sabemos leer. Mañana veremos qué merece una alarma."
+    ],
+    "learned": [
+      "Leer campos y originales.",
+      "Seguir pedidos e igualar horas.",
+      "Apartar ruido sin ocultar lo distinto."
+    ],
+    "next": "Mañana Bruno no recuerda la clave. El visor sí recuerda de dónde entra."
+  },
+  "season": {
+    "number": 6,
+    "title": "El lunes de guardia",
+    "intro": "Después de la revisión, Mara abre la tienda y organiza una guardia. Los clientes siguen pidiendo; el equipo aprende a mirar, contener y recuperar.",
+    "how": "El visor, los documentos y la mesa son una simulación local. No hay cronómetro, claves para pegar ni notas obligatorias. Cada cambio se comprueba contra lo indebido y contra el trabajo legítimo."
+  }
+}

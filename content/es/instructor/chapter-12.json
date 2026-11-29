@@ -3,7 +3,7 @@
   "solution": "Envía notificationPreference con valor daily en PATCH /api/profile y consulta GET /api/me. Compara el valor persistido con el enviado.",
   "expectedTechnicalResult": "PATCH permitido de demo.pera y GET posterior devuelven notificationPreference=daily.",
   "understandingAnswer": "No; guardar una preferencia permitida es una función legítima.",
-  "feedbackOnIncorrect": "No; guardar una preferencia permitida es una función legítima. Vuelve a comparar las fuentes y repite la observación: Cambia solo notificationPreference conservando el JSON válido.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "Lista de preferencias permitidas; conservar edición normal.",
   "positiveTest": "daily persiste en perfil.",
   "negativeTest": "Valor fuera del conjunto permitido no se guarda.",

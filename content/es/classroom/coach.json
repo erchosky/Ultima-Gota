@@ -1,0 +1,997 @@
+{
+  "1": {
+    "mission": "Ayuda a Sam a encontrar la ficha correcta en la copia de la tienda.",
+    "concept": {
+      "title": "La dirección (URL) también es un mando",
+      "text": "Lo que ves escrito en la barra de arriba del navegador no es decoración: es el mensaje que tu navegador envía a la tienda para pedir una página. Parte de ese mensaje son datos que tú puedes cambiar a mano.",
+      "analogy": "Es como pedir en una cafetería por número de menú: si dices «el 2» en lugar de «el 1», te traen otro plato. La cocina no cambia; solo cambia lo que pides."
+    },
+    "anatomy": {
+      "caption": "Así se lee la dirección de una ficha",
+      "parts": [
+        [
+          "http://127.0.0.1:4311",
+          "la tienda (dónde pides)"
+        ],
+        [
+          "/producto",
+          "la página (qué pides)"
+        ],
+        [
+          "?",
+          "aquí empiezan los datos"
+        ],
+        [
+          "id",
+          "nombre del dato"
+        ],
+        [
+          "=1",
+          "su valor: el producto 1"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": "Tu copia aparte se prepara sola al abrirla, sin tocar datos reales. Se abre una pestaña nueva con la tienda de práctica. El escritorio se queda abierto en la pestaña anterior: irás y volverás entre las dos."
+      },
+      {
+        "where": "tienda",
+        "text": "Mira la barra de direcciones (arriba del todo) y localiza el final: id=1.",
+        "how": "Si no ves la dirección completa, haz clic una vez sobre ella. Atajo para seleccionarla: Ctrl+L en Windows o Cmd+L en Mac."
+      },
+      {
+        "where": "tienda",
+        "text": "Cambia solo ese número por el de la pera y pulsa Intro.",
+        "how": "Sam te dio la lista en su mensaje: naranja es 1 y pera es 2. No borres nada más de la dirección."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "productId": "El número que has dejado escrito después de id= en la dirección.",
+      "name": "El título grande de la ficha que ha aparecido al cambiar el número."
+    },
+    "red": "Un atacante lo primero que hace es mirar las direcciones y preguntarse: «¿qué pasa si cambio este número?». Aquí no pasa nada malo, porque las fichas son públicas. Pero es la misma maniobra que más adelante usarás sobre pedidos privados.",
+    "blue": "Un defensor asume que cualquier persona puede cambiar cualquier dato de la dirección. La pregunta de defensa nunca es «¿lo cambiarán?», sino «¿qué pasa cuando lo cambien?».",
+    "tag": "Reconocimiento · parámetros de la URL",
+    "observedExample": "Cambié el 1 por el 2 y apareció otra ficha."
+  },
+  "2": {
+    "mission": "Abre Red en el navegador, recarga la ficha de la pera y caza la petición exacta que trae los datos —sin pagar un euro a Arturo—.",
+    "concept": {
+      "title": "Una página son muchas peticiones",
+      "text": "Cuando abres una página, el navegador no recibe un solo bloque: pide por separado el diseño, el código, las imágenes y los datos. Cada cosa que pide se llama petición, y la herramienta Red te las enseña todas en una lista.",
+      "analogy": "Es como ver el ticket de la compra en lugar de la bolsa: en la bolsa ves «la compra», en el ticket ves cada producto por separado."
+    },
+    "anatomy": {
+      "caption": "Así se lee una fila de Red",
+      "parts": [
+        [
+          "GET",
+          "método: «dame esto»"
+        ],
+        [
+          "/api/products",
+          "qué se pide: datos de producto"
+        ],
+        [
+          "?id=2",
+          "cuál: el producto 2"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Abre las herramientas del navegador y entra en la pestaña «Red» (en inglés, «Network»).",
+        "how": "Pulsa F12, o Ctrl+Mayús+I en Windows, o Cmd+Opción+I en Mac. También desde el menú del navegador: Más herramientas → Herramientas para desarrolladores. Se abre un panel; arriba tiene pestañas: busca «Red» o «Network»."
+      },
+      {
+        "where": "tienda",
+        "text": "Con Red abierta, recarga la página (F5 o Cmd+R). La lista se llenará de filas.",
+        "how": "Red solo apunta lo que ocurre mientras está abierta. Por eso hay que recargar después de abrirla."
+      },
+      {
+        "where": "tienda",
+        "text": "Busca la fila cuya dirección contiene «products» e «id=2» y haz clic en ella.",
+        "how": "Hay un buscador o filtro arriba de la lista: escribe «products». Ignora las filas que terminan en .js y .css, y las llamadas «context» y «catalog»."
+      },
+      {
+        "where": "tienda",
+        "text": "En el panel que se abre, mira «Cabeceras» (Headers): ahí están la dirección completa y el método.",
+        "how": "Para copiar la dirección sin errores: clic derecho sobre la fila → Copiar → Copiar URL."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve y apunta el producto, el método y la dirección completa."
+      }
+    ],
+    "fields": {
+      "productId": "El número que va después de id= en la petición que has elegido.",
+      "method": "La palabra en mayúsculas que aparece en Cabeceras como «Método de la petición» (Request Method).",
+      "resource": "La dirección de esa fila, entera. Lo más seguro: clic derecho sobre la fila → Copiar → Copiar URL, y pegarla aquí."
+    },
+    "red": "La pestaña Red es el mapa del atacante: le dice con qué direcciones internas habla la página (las que empiezan por /api). Esas direcciones son las que luego probará directamente, sin pasar por los botones.",
+    "blue": "Para quien defiende, Red es la forma de comprobar qué sale y qué entra de verdad. Todo lo que la página pide aquí es visible para cualquiera: nada de lo que viaja al navegador puede considerarse escondido.",
+    "tag": "Reconocimiento · tráfico HTTP",
+    "observedExample": "Al recargar salieron varias filas; la de los datos de la pera era una sola."
+  },
+  "3": {
+    "mission": "Comprueba cuánto responde el servidor por la pera y compáralo con la hoja de Sam y con el precio que pinta la pantalla.",
+    "concept": {
+      "title": "Lo que llega y lo que se pinta son cosas distintas",
+      "text": "El servidor (la tienda) envía datos en bruto. Después, el código de la página decide cómo enseñarlos. Si lo que ves no coincide con lo que llegó, el problema está en el paso de «pintar», no en el dato guardado. Los datos en bruto suelen venir en un formato llamado JSON: una lista de nombre y valor.",
+      "analogy": "La cocina manda un plato y el camarero lo anuncia. Si el camarero dice otro precio, el fallo es del camarero: la cuenta de cocina sigue siendo la buena."
+    },
+    "anatomy": {
+      "caption": "Así se lee una respuesta JSON",
+      "parts": [
+        [
+          "{",
+          "empieza un objeto"
+        ],
+        [
+          "\"id\": 2,",
+          "nombre «id», valor 2"
+        ],
+        [
+          "\"priceCents\": …",
+          "precio en céntimos (100 = 1 €)"
+        ],
+        [
+          "}",
+          "fin"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Abre Red, recarga la ficha de la pera y selecciona la petición del producto 2 (como en el caso anterior).",
+        "how": "F12 → pestaña Red → recargar → fila con «products?id=2»."
+      },
+      {
+        "where": "tienda",
+        "text": "En el panel de esa fila, abre la pestaña «Respuesta» (Response) o «Vista previa» (Preview).",
+        "how": "Verás texto entre llaves { }. Cada línea es un nombre, dos puntos y un valor."
+      },
+      {
+        "where": "tienda",
+        "text": "Localiza el precio recibido: el campo priceCents. Está en céntimos.",
+        "how": "Para pasarlo a euros divide entre 100. Por ejemplo, 350 céntimos son 3,50 €."
+      },
+      {
+        "where": "tienda",
+        "text": "Mira ahora el precio que enseña la ficha en la página. ¿Coincide?"
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta los tres precios: el de la hoja de Sam, el recibido y el visible.",
+        "how": "La hoja de Sam dice 2,10 €: lo cuentan Lara y Nico en sus mensajes. Puedes escribir cada precio en céntimos (un número entero) o en euros con coma y símbolo €: el juego entiende las dos formas."
+      }
+    ],
+    "fields": {
+      "productId": "El producto que estás mirando: el número después de id=.",
+      "expectedCents": "Lo que dice la hoja de Sam (sale en el mensaje del caso). Puedes escribirlo en euros con coma y el símbolo €.",
+      "priceCents": "El valor de priceCents en la pestaña Respuesta de Red.",
+      "visibleCents": "El precio que se ve en la ficha de la tienda, en la página."
+    },
+    "red": "Un atacante compara siempre lo que ve con lo que llega. A veces la respuesta trae más datos de los que la página enseña (campos ocultos, datos de otros usuarios). Leer la respuesta en bruto es su forma de encontrar lo que la interfaz tapa.",
+    "blue": "Quien defiende usa la misma comparación para localizar un fallo: si el dato llega bien y se pinta mal, el error está en el código de la página. Saber en qué capa está el fallo evita «arreglar» el sitio equivocado.",
+    "tag": "Análisis · respuestas JSON",
+    "observedExample": "La respuesta traía un precio y la ficha enseñaba otro distinto."
+  },
+  "4": {
+    "mission": "Prueba a cambiar el nombre en pantalla, recarga delante de Sam y Arturo para comprobar si dura de verdad y anota el enlace olvidado de verano.",
+    "concept": {
+      "title": "Tu navegador es tuyo: puedes cambiar lo que ves, pero no lo que hay guardado",
+      "text": "El inspector te deja editar la página que tienes delante. Ese cambio solo existe en tu pantalla. El servidor no se entera, y al recargar todo vuelve a como estaba.",
+      "analogy": "Es como escribir con rotulador sobre el cristal del escaparate: tú ves otro precio, pero la etiqueta del producto dentro de la tienda no ha cambiado."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Haz clic derecho sobre el nombre del producto y elige «Inspeccionar».",
+        "how": "Se abre el panel de herramientas en la pestaña «Elementos» (o «Inspector» en Firefox) con una línea resaltada: es el trozo de página que contiene ese nombre."
+      },
+      {
+        "where": "tienda",
+        "text": "Haz doble clic sobre el texto del nombre dentro del inspector, escribe otra cosa y pulsa Intro.",
+        "how": "Usa algo que reconozcas, como «Pera de prueba». Verás que el título de la página cambia al momento."
+      },
+      {
+        "where": "tienda",
+        "text": "Recarga la página (F5 o Cmd+R) y mira qué nombre aparece ahora."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre Red, recarga otra vez y lee el nombre en la Respuesta de la petición del producto.",
+        "how": "Es el campo «name» de la respuesta, como leíste el precio en el caso anterior."
+      },
+      {
+        "where": "tienda",
+        "text": "De paso, localiza en la ficha la mención a la campaña «Verano sin colas». No hay que apuntarla: es la pista del siguiente acto."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta lo que escribiste, el nombre tras recargar y el nombre de la respuesta."
+      }
+    ],
+    "fields": {
+      "editedText": "El texto que escribiste tú en el inspector.",
+      "restoredName": "El título de la ficha después de recargar la página.",
+      "serverName": "El valor del campo name en la pestaña Respuesta de Red."
+    },
+    "red": "Editar la página en tu navegador no es atacar nada: solo te engañas a ti. Pero el inspector sí sirve al atacante para quitar límites que solo existen en la pantalla (un botón desactivado, un campo oculto, un máximo). Lo verás en el expediente 16.",
+    "blue": "Regla de oro del defensor: nunca te fíes de lo que viene del navegador. Una captura de pantalla tampoco prueba nada, porque cualquiera puede editar su vista antes de hacerla.",
+    "tag": "Fundamentos · cliente y servidor",
+    "observedExample": "Cambié el nombre en el inspector y, al recargar, volvió el de antes."
+  },
+  "5": {
+    "mission": "Deja escrita una comprobación que cualquiera pueda repetir sobre el precio de la pera y verifica que el arreglo conserva bien la naranja.",
+    "concept": {
+      "title": "Un hallazgo sin pasos para repetirlo no sirve",
+      "text": "En seguridad no basta con «he visto algo raro». Hay que dejar por escrito qué hiciste, qué esperabas y qué pasó, para que quien lo arregla pueda verlo por sí mismo. Y un arreglo se prueba dos veces: que el fallo desaparece y que lo que funcionaba sigue funcionando.",
+      "analogy": "Es una receta: si otra persona sigue tus pasos y le sale lo mismo, tu prueba vale."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Repite lo que ya sabes con la pera: abre Red, recarga y lee el precio recibido. Mira también el precio visible."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta los tres precios y escribe los pasos, uno detrás de otro, como si se los dictaras a Nico.",
+        "how": "Por ejemplo: «1. Abrir la ficha del producto… 2. Abrir Red y recargar… 3. Leer el campo… 4. Comparar con…»."
+      },
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Comprobar mi prueba». Después vendrán dos partes más, el repaso y la corrección: te iré avisando de cada una."
+      }
+    ],
+    "fields": {
+      "productId": "El producto del precio raro: el número después de id=.",
+      "expectedCents": "El precio de la hoja de Sam.",
+      "priceCents": "El valor de priceCents en la Respuesta de Red.",
+      "visibleCents": "El precio que enseña la ficha antes de corregir.",
+      "steps": "Tus pasos numerados para llegar al resultado. Piensa en alguien que no estaba mirando tu pantalla."
+    },
+    "red": "El trabajo de un atacante profesional (un pentester) termina en un informe. Si el cliente no puede repetir el hallazgo, no existe. Escribir pasos claros es la mitad del oficio.",
+    "blue": "El equipo que defiende vive de estos informes y de las pruebas de regresión: comprobar que el parche cierra el fallo y que no rompe el uso normal. Un arreglo que deja la tienda sin funcionar también es un incidente.",
+    "tag": "Método · evidencia y regresión",
+    "observedExample": "El precio recibido coincide con la hoja, pero la ficha enseña otro."
+  },
+  "6": {
+    "mission": "Abre el archivo público que carga la campaña retirada y localiza qué cuenta ficticia «demo» dejaron escrita a la vista de cualquiera.",
+    "concept": {
+      "title": "Lo que llega al navegador no es secreto",
+      "text": "Para que una página funcione, la tienda envía archivos de código (JavaScript) a tu navegador. Esos archivos se pueden abrir y leer como cualquier texto. Si alguien dejó dentro una contraseña, la ha publicado, aunque no haya ningún botón que la enseñe.",
+      "analogy": "Es como dejar la llave pegada con celo debajo del mostrador: no está a la vista, pero cualquiera que se agache la encuentra."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "En la ficha de la pera, busca el enlace a la campaña «Verano sin colas» y ábrelo."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre Red y recarga. Busca la fila de un archivo .js que tenga que ver con la campaña.",
+        "how": "Puedes filtrar por «JS» o escribir «verano» en el buscador de Red."
+      },
+      {
+        "where": "tienda",
+        "text": "Haz clic en esa fila y abre «Respuesta»: es el contenido del archivo. Busca dentro la palabra demo.",
+        "how": "Con el contenido a la vista, pulsa Ctrl+F (Cmd+F en Mac) y escribe demo."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta el usuario, la contraseña ficticia y la dirección completa del archivo donde estaban.",
+        "how": "Dirección completa: clic derecho sobre la fila → Copiar → Copiar URL."
+      }
+    ],
+    "fields": {
+      "username": "El nombre de usuario que aparece en el archivo, junto a la palabra demo.",
+      "password": "La contraseña que aparece al lado. Es ficticia y el cuaderno la guardará oculta.",
+      "resource": "La dirección del archivo .js donde lo encontraste: clic derecho sobre su fila en Red → Copiar URL."
+    },
+    "red": "Buscar secretos en archivos públicos es de lo primero que hace un atacante: contraseñas, claves, direcciones internas, comentarios olvidados. No hace falta «hackear» nada; basta con leer lo que la web ya entrega.",
+    "blue": "Defensa: nunca meter secretos en el código que va al navegador, revisar lo que se publica y, si algo se filtró, cambiar esa contraseña. Borrar el archivo no basta: quien ya lo leyó la sigue teniendo.",
+    "tag": "OWASP · exposición de datos sensibles"
+  },
+  "7": {
+    "mission": "Inicia sesión con esa cuenta de pruebas para demostrar si todavía abre puertas y qué identidad devuelve la tienda.",
+    "concept": {
+      "title": "Iniciar sesión es demostrar quién eres",
+      "text": "A esto se le llama autenticación. Tú dices un usuario y una contraseña, y el servidor decide si te cree. Lo que cuenta no es el saludo de la pantalla, sino la identidad que el servidor devuelve cuando le preguntas «¿quién soy?».",
+      "analogy": "Es enseñar el carné en la entrada. Lo importante no es que el portero sonría, sino el nombre que apunta en su lista."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Prepara la tienda para abrir tu copia aparte."
+      },
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Recuperar credenciales ficticias» para tener a mano el usuario y la contraseña del caso anterior.",
+        "how": "Aparecen dentro del paso «Investiga». Tienes botones para copiar el usuario y la contraseña."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre la tienda, entra en «Mi cuenta» e inicia sesión con esos datos."
+      },
+      {
+        "where": "tienda",
+        "text": "Lee en «Mi cuenta» la identidad que ha devuelto el servidor: nombre e identificador.",
+        "how": "Si quieres verlo en bruto: abre Red, recarga y mira la Respuesta de la petición que termina en /api/me."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "userId": "El «Identificador recibido» que muestra Mi cuenta (o el campo id de la respuesta de /api/me).",
+      "name": "El «Nombre recibido» que muestra Mi cuenta."
+    },
+    "red": "Una contraseña encontrada no vale nada hasta que se prueba. El atacante la valida y mira qué identidad obtiene. Fuera de un laboratorio, probar credenciales ajenas sin permiso es delito: aquí Vera lo ha autorizado.",
+    "blue": "El defensor desactiva las cuentas de prueba antes de publicar, cambia las contraseñas filtradas y vigila los inicios de sesión de cuentas que no deberían usarse.",
+    "tag": "OWASP · fallos de identificación y autenticación"
+  },
+  "8": {
+    "mission": "Entra en la tienda y localiza en Almacenamiento cómo recuerda quién eres sin volver a pedir contraseña —y si protege esa cookie—.",
+    "concept": {
+      "title": "La sesión: una pulsera que enseñas en cada petición",
+      "text": "El servidor no te recuerda por sí solo. Al iniciar sesión te da una cookie: un dato pequeño que tu navegador guarda y envía de vuelta en cada petición. Quien tenga esa cookie es, para el servidor, tú. Por eso no es la contraseña, pero vale casi lo mismo mientras dure.",
+      "analogy": "Es la pulsera de un festival: enseñas la entrada una vez y, a partir de ahí, solo miran la pulsera."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Prepara la tienda y recupera las credenciales ficticias."
+      },
+      {
+        "where": "tienda",
+        "text": "Antes de entrar, abre «Mi cuenta» y fíjate en si el acceso privado está permitido o denegado."
+      },
+      {
+        "where": "tienda",
+        "text": "Inicia sesión con la cuenta de pruebas y vuelve a mirar el acceso."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre las herramientas y busca las cookies de la tienda.",
+        "how": "Chrome o Edge: pestaña «Aplicación» (Application) → Cookies → la dirección de la tienda. Firefox: pestaña «Almacenamiento» → Cookies."
+      },
+      {
+        "where": "tienda",
+        "text": "Localiza la cookie que apareció al iniciar sesión. Apunta su nombre y si tiene marcada la columna HttpOnly. No copies su valor.",
+        "how": "Habrá más de una cookie. La de la cuenta es la que no estaba antes de iniciar sesión."
+      },
+      {
+        "where": "escritorio",
+        "text": "Rellena lo observado: nombre de la cookie, HttpOnly, acceso antes y después, y nombre del perfil."
+      }
+    ],
+    "fields": {
+      "cookieName": "El nombre (columna Name) de la cookie que apareció al iniciar sesión.",
+      "cookieHttpOnly": "Mira la columna HttpOnly de esa cookie: si tiene una marca, es «Sí».",
+      "accessBefore": "Lo que indicaba Mi cuenta antes de iniciar sesión.",
+      "accessAfter": "Lo que indica Mi cuenta después de iniciar sesión.",
+      "name": "El nombre del perfil que muestra Mi cuenta una vez dentro."
+    },
+    "red": "Robar una cookie de sesión es robar la cuenta sin conocer la contraseña. Es el premio de muchos ataques, sobre todo de los que inyectan código en una página (los verás en los últimos expedientes).",
+    "blue": "Las defensas son atributos de la cookie: HttpOnly impide que el código de la página la lea, Secure obliga a que viaje cifrada y SameSite limita que otras webs la usen. Y las sesiones deben caducar.",
+    "tag": "Fundamentos · sesiones y cookies"
+  },
+  "9": {
+    "mission": "Entra en tu perfil, pulsa «Cerrar sesión» y vuelve a consultar al servidor para demostrar que no deja la puerta entreabierta a Sam.",
+    "concept": {
+      "title": "Cerrar sesión tiene que cerrar de verdad",
+      "text": "Al salir, el servidor debe dejar de aceptar tu cookie. Si solo se borra el nombre de la pantalla pero la cookie sigue valiendo, la puerta sigue abierta. La única forma de saberlo es hacer una petición nueva después de salir. Y ojo: encontrar que algo funciona bien también es un resultado.",
+      "analogy": "Devolver la tarjeta del hotel no sirve si recepción no la desactiva: quien la encuentre podrá seguir entrando."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Prepara la tienda y recupera las credenciales ficticias."
+      },
+      {
+        "where": "tienda",
+        "text": "Inicia sesión y abre «Mi cuenta». Apunta quién eres y que el acceso está permitido."
+      },
+      {
+        "where": "tienda",
+        "text": "Pulsa «Cerrar sesión»."
+      },
+      {
+        "where": "tienda",
+        "text": "Vuelve a abrir «Mi cuenta» para que la tienda haga una consulta nueva. ¿Qué acceso indica ahora?",
+        "how": "Si tienes Red abierta, verás una fila nueva para /api/me con otro código de estado."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "name": "El nombre que mostraba Mi cuenta mientras tenías la sesión abierta.",
+      "accessBefore": "El acceso privado con la sesión abierta.",
+      "accessAfter": "El acceso privado en la consulta que hiciste después de cerrar sesión."
+    },
+    "red": "Tras un «cerrar sesión», el atacante prueba si la cookie antigua sigue funcionando. En ordenadores compartidos, una sesión que no se cierra bien es una cuenta regalada.",
+    "blue": "El defensor invalida la sesión en el servidor al salir, no solo en el navegador, y lo comprueba con una prueba como esta. Documentar «esto funciona bien» también forma parte de una revisión.",
+    "tag": "OWASP · gestión de sesiones"
+  },
+  "10": {
+    "mission": "Con la sesión de Alba, abre su pedido 203 y prueba a cambiarlo por el 204 de Bruno para comprobar si el sistema verifica de quién es cada pedido.",
+    "concept": {
+      "title": "Saber quién eres no es lo mismo que saber qué puedes ver",
+      "text": "Autenticación es «quién eres». Autorización es «qué te dejo hacer». Este fallo aparece cuando el servidor comprueba que has iniciado sesión, pero no comprueba que el pedido que pides sea tuyo. Tiene nombre propio: IDOR, o control de acceso roto. Es el fallo más frecuente en aplicaciones web.",
+      "analogy": "Es un guardarropa que te pide la ficha para entrar, pero luego te da el abrigo del número que digas, sin mirar si es el de tu ficha."
+    },
+    "anatomy": {
+      "caption": "La misma maniobra del expediente 1, ahora sobre algo privado",
+      "parts": [
+        [
+          "/pedido",
+          "la página de un pedido"
+        ],
+        [
+          "?id=",
+          "cuál"
+        ],
+        [
+          "203",
+          "el de Alba… ¿y si pongo el de Bruno?"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Prepara la tienda y recupera las credenciales de Alba y Bruno."
+      },
+      {
+        "where": "tienda",
+        "text": "Inicia sesión como Alba en «Mi cuenta» y comprueba que la tienda te reconoce como ella."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre «Mis pedidos» y entra en el pedido de Alba. Fíjate en la dirección y en quién figura como propietario."
+      },
+      {
+        "where": "tienda",
+        "text": "Sin cerrar sesión, cambia en la dirección solo el número del pedido por el de Bruno y pulsa Intro.",
+        "how": "Alba te dio los dos números en su mensaje. Mira qué propietario aparece y qué sesión consulta."
+      },
+      {
+        "where": "tienda",
+        "text": "Para tener la dirección de la petición de datos, abre Red, recarga y busca la fila con «orders?id=».",
+        "how": "La página es /pedido?id=… pero los datos se piden a /api/orders?id=…. Esa segunda es la que hay que apuntar: clic derecho → Copiar URL."
+      },
+      {
+        "where": "tienda",
+        "text": "Contraste: cierra sesión, entra como Bruno y abre su pedido. Así ves el acceso legítimo del dueño."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta quién consultó, los dos pedidos, el propietario y la dirección de la petición."
+      }
+    ],
+    "fields": {
+      "actorName": "La cuenta con la que estabas dentro cuando pediste el pedido que no era tuyo.",
+      "ownOrderId": "El número del pedido que sí pertenece a esa cuenta.",
+      "foreignOrderId": "El número del pedido de la otra persona que conseguiste abrir.",
+      "ownerName": "El nombre que figura como «Propietario» en ese pedido ajeno.",
+      "controlName": "La cuenta del dueño real, con la que repetiste la consulta para comparar.",
+      "resource": "La dirección de la petición de datos del pedido ajeno (la que contiene /api/orders). Cópiala desde Red."
+    },
+    "red": "Este es el ataque más rentable y más simple que existe: iniciar sesión con tu cuenta y cambiar un identificador para ver lo de otro. No requiere herramientas. En informes reales aparece como IDOR o BOLA.",
+    "blue": "La defensa está en el servidor: en cada petición, comprobar que el objeto pedido pertenece a quien lo pide. No sirve esconder el botón ni usar números difíciles de adivinar. Y los registros deben avisar cuando una cuenta pide muchos objetos que no son suyos.",
+    "tag": "OWASP A01 · control de acceso roto (IDOR)"
+  },
+  "11": {
+    "mission": "Repite dos veces la consulta del pedido ajeno desde la Mesa de peticiones sin abrir pestañas nuevas para que Nico pueda probar sus arreglos al vuelo.",
+    "concept": {
+      "title": "Repetir una petición sin pasar por la página",
+      "text": "Hasta ahora las peticiones las hacía la página por ti. Un profesional las envía directamente: elige el método, la dirección y lo que manda, y lo repite las veces que haga falta. Así se puede probar algo de forma controlada, cambiando una sola cosa cada vez.",
+      "analogy": "Es dejar de pedir al camarero y hablar con la cocina por el interfono: mismo pedido, sin intermediarios, y puedes repetirlo palabra por palabra."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "En «Mi cuenta», entra como Alba con el botón «Entrar como…».",
+        "how": "Desde este expediente ya no hace falta teclear contraseñas: la copia ofrece las cuentas autorizadas."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre «Mesa de peticiones», elige la petición preparada del pedido 204 y pulsa «Enviar petición»."
+      },
+      {
+        "where": "tienda",
+        "text": "Reenvíala sin cambiar nada. Fíjate en que cada envío tiene una referencia distinta.",
+        "how": "La referencia aparece en el historial de respuestas de la mesa. Dos referencias diferentes significan dos peticiones reales."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "actorName": "La cuenta con la que hiciste los dos envíos.",
+      "method": "El método de la petición preparada: la palabra en mayúsculas del principio.",
+      "resource": "La dirección que enviaste las dos veces, tal como aparece en la mesa.",
+      "requestOne": "Elige en la lista tu primer envío. Si no aparece, vuelve a la tienda, envía y regresa.",
+      "requestTwo": "Elige el segundo envío: tiene otra hora y otra referencia."
+    },
+    "red": "Las herramientas de ataque más usadas (Burp Suite, ZAP, curl) hacen justo esto: capturar una petición y reenviarla cambiando piezas. La Mesa es una versión pequeña de su «Repeater».",
+    "blue": "Para defender, repetir exactamente la misma petición antes y después de un parche es la forma fiable de saber si el arreglo funciona. Cada envío deja una huella en los registros, y eso también ayuda a investigar.",
+    "tag": "Herramientas · reenvío de peticiones"
+  },
+  "12": {
+    "mission": "Edita en la Mesa solo el campo permitido de notificaciones y vuelve a consultar el perfil para demostrar que el cambio quedó guardado.",
+    "concept": {
+      "title": "El cuerpo: lo que va dentro del sobre",
+      "text": "Algunas peticiones no solo piden: también envían datos para guardar. Esos datos viajan en el cuerpo de la petición, escritos en JSON. Para saber si algo se guardó de verdad no basta con la respuesta del envío: hay que volver a leerlo con otra petición.",
+      "analogy": "La dirección es lo que pone en el sobre; el cuerpo es la carta que va dentro. Y para saber si llegó, preguntas después, no te fías del buzón."
+    },
+    "anatomy": {
+      "caption": "Una petición que guarda algo",
+      "parts": [
+        [
+          "PATCH",
+          "método: «modifica esto»"
+        ],
+        [
+          "/api/profile",
+          "qué: el perfil"
+        ],
+        [
+          "{\"notificationPreference\": \"…\"}",
+          "cuerpo: el dato nuevo"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Entra como demo.pera desde «Mi cuenta»."
+      },
+      {
+        "where": "tienda",
+        "text": "En la Mesa de peticiones elige la petición PATCH del perfil. En «Cuerpo JSON» cambia solo el valor de la preferencia y envía.",
+        "how": "Cambia solo lo que va entre las segundas comillas. Las llaves, las comillas y los dos puntos deben seguir en su sitio o el JSON no será válido. Vera eligió el resumen diario."
+      },
+      {
+        "where": "tienda",
+        "text": "Ahora envía la petición GET /api/me y lee qué preferencia devuelve."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "name": "El nombre del perfil que devuelve GET /api/me.",
+      "preference": "El valor de notificationPreference en la respuesta de GET /api/me, después de guardar."
+    },
+    "red": "Si puedes editar el cuerpo, puedes enviar cosas que el formulario nunca te ofrecería. Aquí es un cambio permitido; en el siguiente expediente probarás a colar un campo que no te corresponde.",
+    "blue": "El defensor comprueba el efecto real: leer el dato después de escribirlo. Y decide en el servidor qué campos acepta de cada usuario, sin fiarse del formulario.",
+    "tag": "Fundamentos · cuerpo de la petición"
+  },
+  "13": {
+    "mission": "Prueba a colar el campo interno de soporte en la petición de perfil y comprueba si una cuenta normal acaba entrando donde no debería.",
+    "concept": {
+      "title": "Campos que el usuario nunca debería poder tocar",
+      "text": "El perfil tiene datos tuyos (tus preferencias) y datos internos (tus permisos). Si el servidor guarda todo lo que le llega sin distinguir, basta con añadir el campo interno a la petición para subirte los permisos. Se conoce como asignación masiva y lleva a una escalada de privilegios.",
+      "analogy": "Rellenas el formulario del gimnasio y, al margen, escribes «socio VIP: sí». Si en recepción lo pasan al ordenador sin mirar, ya eres VIP."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Entra como demo.pera y, en la Mesa, envía GET /api/support/summary. Apunta si te deja o no."
+      },
+      {
+        "where": "tienda",
+        "text": "Envía GET /api/me y lee la respuesta: además de tus preferencias aparece un campo interno sobre el acceso a soporte.",
+        "how": "Fíjate en su nombre exacto y en su valor actual. Ese es el campo que el cliente no debería poder decidir."
+      },
+      {
+        "where": "tienda",
+        "text": "Elige la petición PATCH del perfil y añade ese campo interno al cuerpo con el valor contrario. Envía.",
+        "how": "Para añadir un campo al JSON: una coma detrás del campo anterior, el nombre entre comillas, dos puntos y el valor. Los valores true y false van sin comillas."
+      },
+      {
+        "where": "tienda",
+        "text": "Repite GET /api/support/summary y GET /api/me. ¿Ha cambiado el acceso? ¿Se ha guardado el campo?"
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta la cuenta, el nombre del campo y el acceso antes y después."
+      }
+    ],
+    "fields": {
+      "name": "La cuenta con la que hiciste la prueba.",
+      "fieldName": "El nombre exacto del campo interno que añadiste al cuerpo, tal como aparece en la respuesta de GET /api/me.",
+      "accessBefore": "Lo que respondió el resumen de soporte antes de tocar nada.",
+      "accessAfter": "Lo que respondió el resumen de soporte después de tu PATCH.",
+      "persistedCapability": "Mira GET /api/me después del cambio: ¿el campo interno sigue con el valor que enviaste?"
+    },
+    "red": "El atacante lee las respuestas para descubrir campos internos (rol, admin, permisos) y los devuelve cambiados en la siguiente petición. Si cuela, ha pasado de cliente a personal interno sin robar ninguna cuenta.",
+    "blue": "La defensa es una lista blanca: el servidor acepta solo los campos que ese usuario puede editar y descarta el resto. Los permisos nunca se leen de lo que envía el cliente.",
+    "tag": "OWASP · asignación masiva y escalada de privilegios"
+  },
+  "14": {
+    "mission": "Lanza los seis casos de prueba en la Mesa para distinguir códigos HTTP y cazar qué error cuenta más de la cuenta sobre el reparto.",
+    "concept": {
+      "title": "Los códigos de estado y los errores que hablan demasiado",
+      "text": "Cada respuesta trae un número que resume qué pasó: 200 todo bien, 400 la petición está mal escrita, 401 no has iniciado sesión, 403 has iniciado sesión pero no tienes permiso, 404 eso no existe. El número orienta, pero hay que leer también el contenido: un 200 puede esconder un «no», y un error puede incluir detalles internos que nadie debería ver.",
+      "analogy": "El código es la cara del portero; el cuerpo es lo que te dice. Un buen portero te dice «no puedes pasar», no te cuenta dónde está la caja fuerte."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Bloque 1. En la Mesa, envía GET /api/support/summary tres veces: como soporte.vera, sin sesión y como demo.pera. Apunta el código de cada una.",
+        "how": "Cambia de cuenta en «Mi cuenta» con «Entrar como…» o «Cerrar sesión» y vuelve a la Mesa. El código es el número de tres cifras de la respuesta."
+      },
+      {
+        "where": "escritorio",
+        "text": "Rellena esos tres códigos y pulsa «Comprobar bloque de acceso»."
+      },
+      {
+        "where": "tienda",
+        "text": "Bloque 2. Envía la petición de integración cambiando la referencia por un número sin comillas, la del producto 999 y la de la ruta heredada.",
+        "how": "En la de integración, sustituye el texto entre comillas por un número cualquiera. Lee entero el cuerpo del error: menciona algo interno."
+      },
+      {
+        "where": "tienda",
+        "text": "En la ruta heredada, compara el código con lo que dice el cuerpo. ¿De verdad te ha dejado pasar?"
+      },
+      {
+        "where": "escritorio",
+        "text": "Rellena el segundo bloque y comprueba tu prueba."
+      }
+    ],
+    "fields": {
+      "allowedStatus": "El número de tres cifras de la respuesta al resumen de soporte con la cuenta de Vera.",
+      "anonymousStatus": "El código de la misma petición enviada sin haber iniciado sesión.",
+      "forbiddenStatus": "El código de la misma petición con la cuenta cliente demo.pera.",
+      "invalidStatus": "El código de la petición de integración cuando la referencia es un número en lugar de un texto.",
+      "missingStatus": "El código al pedir el producto 999, que no existe.",
+      "legacyStatus": "El código de la ruta /api/legacy/support.",
+      "legacyMeaning": "Lee el cuerpo de esa ruta heredada, no solo el código: ¿dice que el acceso está permitido o que no?",
+      "internalDetail": "En el cuerpo del error de integración aparece una ruta interna de Mercurio que no hacía falta enseñar. Cópiala."
+    },
+    "red": "Los mensajes de error son una mina: nombres de sistemas internos, rutas de archivos, versiones. El atacante provoca errores a propósito (datos mal formados, cosas que no existen) para que la aplicación le cuente cómo está hecha.",
+    "blue": "El defensor muestra errores genéricos al usuario y guarda el detalle en los registros internos. Y usa los códigos con coherencia, porque las alarmas y los monitores se fían de ellos: un «no» devuelto como 200 pasa desapercibido.",
+    "tag": "OWASP · configuración insegura y fuga de información"
+  },
+  "15": {
+    "mission": "Pon a prueba los arreglos de Nico en pareja: lo cotidiano de Alba y Vera tiene que seguir funcionando y los abusos tienen que rebotar.",
+    "concept": {
+      "title": "Un arreglo se prueba por los dos lados",
+      "text": "Bloquear el ataque es solo la mitad. Si para cerrarlo rompes lo que los usuarios sí pueden hacer, has cambiado un problema por otro. Por eso cada control se prueba con una pareja: un caso que debe pasar y un caso que debe fallar.",
+      "analogy": "Cambias la cerradura: compruebas que la llave vieja ya no abre y también que la nueva sí. Si no abre ninguna, no has arreglado la puerta."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "En la copia de práctica, reproduce los dos fallos que ya conoces: Alba abre el pedido de Bruno, y demo.pera se concede soporte."
+      },
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Preparar copia corregida propuesta» y abre la tienda otra vez: ahora carga los controles corregidos.",
+        "how": "La franja superior de la tienda indica en qué versión estás."
+      },
+      {
+        "where": "tienda",
+        "text": "Pareja 1: como Alba, pide su pedido y luego el de Bruno."
+      },
+      {
+        "where": "tienda",
+        "text": "Pareja 2: como demo.pera, guarda una preferencia normal y luego intenta el cambio de permiso. Consulta el perfil después."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve con Lara y el equipo y confirma tu comprobación con un clic.",
+        "how": "Como ya hemos visto tus pasos en la copia de tienda, el botón confirmará la prueba directamente."
+      }
+    ],
+    "fields": {
+      "ownAccess": "En la copia corregida, ¿Alba puede ver su propio pedido?",
+      "foreignAccess": "En la copia corregida, ¿Alba puede ver el pedido de Bruno?",
+      "preferenceResult": "Tras guardar una preferencia normal en la copia corregida, ¿aparece al consultar el perfil?",
+      "permissionResult": "Al intentar cambiar el permiso interno en la copia corregida, ¿se bloquea o se acepta?"
+    },
+    "red": "Después de un parche, el atacante vuelve a probar: busca la variante que el arreglo olvidó. Un parche que solo cubre el ejemplo del informe se salta enseguida.",
+    "blue": "Esto es una prueba de regresión de seguridad. Los buenos equipos la dejan automatizada para que el fallo no reaparezca dentro de seis meses con otro cambio.",
+    "tag": "Método · verificación de correcciones"
+  },
+  "16": {
+    "mission": "Manda por la Mesa un pedido de cero botellas fuera de lo que deja elegir el desplegable y demuestra que no basta con limitar los botones en pantalla.",
+    "concept": {
+      "title": "El formulario no es la regla",
+      "text": "Los límites de un formulario (mínimos, máximos, campos obligatorios) viven en tu navegador y están para ayudarte, no para proteger. Quien envía la petición directamente se los salta. La regla de verdad tiene que comprobarla el servidor al recibir los datos.",
+      "analogy": "Un cartel de «máximo 20 por persona» no impide nada si en caja no cuentan lo que llevas."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Entra como demo.pera y abre «Pedido de práctica». Intenta bajar la cantidad de 1 con el formulario: no te deja."
+      },
+      {
+        "where": "tienda",
+        "text": "Ve a la Mesa, elige la petición POST del pedido de práctica y cambia en el cuerpo solo el valor de quantity por uno fuera de la regla. Envía.",
+        "how": "La regla acordada: enteros entre 1 y 20. No cambies el producto ni nada más."
+      },
+      {
+        "where": "tienda",
+        "text": "Envía la petición GET del pedido 901 y lee qué cantidad quedó guardada."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta el producto, la cuenta, la cantidad guardada y si se conserva. Después elige y prueba la corrección."
+      }
+    ],
+    "fields": {
+      "productId": "El productId que aparece en el cuerpo de la petición del pedido.",
+      "name": "La cuenta con la que enviaste el pedido.",
+      "quantity": "La cantidad que devuelve la consulta del pedido 901 después de tu envío.",
+      "persisted": "Al consultar el pedido 901, ¿aparece la cantidad que enviaste fuera de la regla?"
+    },
+    "red": "Saltarse la validación del navegador es rutina: cantidades negativas, precios a cero, textos enormes. Todo lo que el formulario «no deja» es justo lo primero que se prueba enviando la petición a mano.",
+    "blue": "Validar siempre en el servidor: tipo, rango y formato de cada dato que llega. La validación del navegador se mantiene por comodidad del usuario, nunca como defensa.",
+    "tag": "OWASP · validación de entradas"
+  },
+  "17": {
+    "mission": "Guarda el texto con etiqueta HTML que probó Vera en las dos pantallas y descubre cuál lo muestra literal y cuál obedece la etiqueta.",
+    "concept": {
+      "title": "Texto que se muestra y texto que se interpreta",
+      "text": "Una página está escrita en HTML: etiquetas como <strong> que dan estructura y formato. Si la página coloca lo que escribe un usuario sin tratarlo, el navegador puede tomar ese texto como parte de la página. Hoy solo será una negrita. Es el primer paso para entender los ataques de inyección de código en páginas.",
+      "analogy": "Dictas una nota y dices «en mayúsculas». Un ayudante escribe la frase «en mayúsculas»; el otro se pone a escribir en mayúsculas. El segundo ha obedecido tu texto."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Entra como demo.pera y abre «Descripciones»."
+      },
+      {
+        "where": "tienda",
+        "text": "Guarda la entrada de ejemplo con la etiqueta strong y mira los dos campos.",
+        "how": "En uno verás las etiquetas escritas tal cual, con sus símbolos < >. En el otro verás la palabra en negrita y las etiquetas habrán desaparecido."
+      },
+      {
+        "where": "tienda",
+        "text": "Compruébalo con el inspector: clic derecho sobre cada resultado → Inspeccionar. En uno hay texto; en el otro hay un elemento strong de verdad."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta lo que enviaste y qué hizo cada campo. Piensa bien qué has demostrado y qué no."
+      }
+    ],
+    "fields": {
+      "input": "El texto exacto que guardaste en los dos campos, con sus etiquetas.",
+      "literal": "¿Qué hizo el primer campo con tu texto: lo mostró tal cual o lo convirtió en formato?",
+      "formatted": "¿Y el segundo campo?",
+      "execution": "Una negrita es formato. ¿Has visto ejecutarse algún código JavaScript, o solo un cambio de aspecto?"
+    },
+    "red": "El atacante usa una etiqueta inocente como sonda: si su negrita sale en negrita, sabe que la página interpreta lo que él escribe, y que quizá acepte etiquetas más peligrosas.",
+    "blue": "La defensa es tratar siempre la entrada del usuario como texto al mostrarla (escaparla). Y ser preciso al informar: «interpreta HTML» y «ejecuta código» son hallazgos de gravedad distinta.",
+    "tag": "OWASP A03 · inyección (HTML)"
+  },
+  "18": {
+    "mission": "Mete tu palabra en el enlace broma de Sam y síguela por el fragmento de código hasta ver exactamente dónde la coloca la página.",
+    "concept": {
+      "title": "De la fuente al sumidero",
+      "text": "Para saber si una entrada es peligrosa hay que seguir su recorrido: por dónde entra (la fuente), qué le hacen por el camino y dónde termina (el destino, o sumidero). Si termina en un sitio que interpreta HTML, como la propiedad innerHTML, ahí está el riesgo.",
+      "analogy": "Echas colorante en un desagüe para ver por qué tubería sale. La marca es tu colorante."
+    },
+    "anatomy": {
+      "caption": "El recorrido que vas a seguir",
+      "parts": [
+        [
+          "?mensaje=TU-MARCA",
+          "fuente: lo que tú controlas"
+        ],
+        [
+          "→ código de la página",
+          "lo lee y lo transforma"
+        ],
+        [
+          "→ elemento de la página",
+          "destino: donde se inserta"
+        ]
+      ]
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Prepara la tienda para abrir tu copia aparte."
+      },
+      {
+        "where": "escritorio",
+        "text": "Antes de investigar, completa el puente de lectura: unas preguntas cortas sobre un fragmento de código de ejemplo.",
+        "how": "No hace falta saber programar. Lee cada línea como una frase: «toma esto de aquí y ponlo allí»."
+      },
+      {
+        "where": "tienda",
+        "text": "Abre «Mensaje de campaña». Cambia el valor de mensaje por una marca tuya y cárgalo.",
+        "how": "La tienda te sugiere una marca única para esta copia. Puedes cambiarla en la dirección, después de mensaje=, o en el campo de la página."
+      },
+      {
+        "where": "tienda",
+        "text": "Localiza con el inspector el elemento donde aparece tu marca y fíjate en su identificador (id)."
+      },
+      {
+        "where": "tienda",
+        "text": "Pulsa «Ver fragmento público» y lee las líneas: cuál toma el parámetro, cuál lo decodifica y cuál lo inserta.",
+        "how": "Busca tres cosas: el nombre del parámetro que se lee, la función que lo decodifica y la propiedad con la que se coloca en la página."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta la marca, el parámetro, la función, el destino y la propiedad."
+      }
+    ],
+    "fields": {
+      "marker": "La marca que pusiste en la dirección, tal cual.",
+      "entry": "El nombre del parámetro de la dirección: lo que va justo antes del signo igual.",
+      "transform": "En el fragmento público, el nombre de la función que decodifica el valor leído de la dirección.",
+      "destination": "El selector del elemento donde aparece tu marca: una almohadilla seguida de su id.",
+      "sink": "En el fragmento, la propiedad a la que se asigna el mensaje para colocarlo en la página."
+    },
+    "red": "Así se buscan los fallos de inyección en el navegador: el atacante mete una marca reconocible en cada entrada y mira dónde reaparece. Si reaparece dentro de innerHTML, ya sabe dónde atacar.",
+    "blue": "Quien revisa código hace lo mismo al revés: busca los destinos peligrosos (innerHTML, document.write, eval) y sube hasta comprobar si les llega algo que controla el usuario. El arreglo habitual es usar textContent.",
+    "tag": "OWASP A03 · XSS basado en DOM (análisis)"
+  },
+  "19": {
+    "mission": "Demuestra en el recuadro aislado si el aviso del enlace puede llegar a ejecutar una acción en el navegador sin intervención tuya y si el arreglo lo corta.",
+    "concept": {
+      "title": "XSS: cuando tu texto se convierte en código",
+      "text": "Si una página inserta lo que escribes como si fuera parte de ella, puedes escribir algo que el navegador ejecute. Eso es Cross-Site Scripting (XSS). Aquí la muestra solo deja una marca local, pero en un caso real ese código podría actuar en nombre de la víctima o robar su sesión.",
+      "analogy": "Un libro de visitas donde alguien escribe «quien lea esto, que abra la caja». Si el recepcionista obedece lo que lee, el fallo no está en la frase: está en que obedece."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "En «Mensaje de campaña», pulsa «Pedir muestra explicada» y lee cada fragmento."
+      },
+      {
+        "where": "tienda",
+        "text": "Completa las tres piezas de la muestra: cuándo se ejecuta, sobre qué elemento y qué dato escribe.",
+        "how": "La muestra es una imagen que no existe. Como no carga, salta su manejador de error, y ese manejador escribe la marca. Elige el evento que se dispara cuando algo falla al cargar, el elemento llamado como la marca y la propiedad de datos."
+      },
+      {
+        "where": "tienda",
+        "text": "Pulsa «Construir y usar muestra» y carga el mensaje. Mira si la página informa de la marca ejecutada."
+      },
+      {
+        "where": "escritorio",
+        "text": "Vuelve, elige en la lista la petición que cargó tu muestra y el efecto observado. Luego prueba la corrección.",
+        "how": "Escribir la marca a mano con el inspector no cuenta: el efecto tiene que venir de la entrada."
+      }
+    ],
+    "fields": {
+      "requestRef": "Elige en la lista la carga del mensaje en la que usaste la muestra. Si no aparece, vuelve a la tienda, cárgala y regresa.",
+      "effect": "¿La marca la produjo el mensaje al cargarse, o la escribiste tú a mano?"
+    },
+    "red": "Con XSS el atacante ejecuta su código en el navegador de otra persona: puede leer lo que ella ve, hacer acciones con su sesión o robar cookies que no tengan HttpOnly. En un XSS de este tipo, le basta con que la víctima abra un enlace preparado.",
+    "blue": "Defensas: insertar como texto (textContent) en lugar de como HTML, escapar la salida, una política CSP que limite qué código puede ejecutarse y cookies con HttpOnly para reducir el daño.",
+    "tag": "OWASP A03 · XSS basado en DOM"
+  },
+  "20": {
+    "mission": "Guarda una reseña con la cuenta de Alba y entra luego como Bruno para demostrar si lo guardado en tienda salta al siguiente cliente.",
+    "concept": {
+      "title": "XSS almacenado: la trampa se queda puesta",
+      "text": "En el caso anterior, el código viajaba en la dirección y solo afectaba a quien abría ese enlace. Si el texto peligroso se guarda en el servidor (una reseña, un comentario), se sirve a todas las personas que visiten esa página, sin que hagan nada especial. Por eso el XSS almacenado es el más grave.",
+      "analogy": "Ya no es una nota que entregas en mano: es un cartel colgado en el tablón, y lo lee todo el que pasa."
+    },
+    "steps": [
+      {
+        "where": "escritorio",
+        "text": "Pulsa «Abrir la tienda» para abrir tu copia segura en otra pestaña.",
+        "how": ""
+      },
+      {
+        "where": "tienda",
+        "text": "Entra como Alba, abre «Reseñas» y guarda la muestra explicada como reseña de práctica.",
+        "how": "Usa la misma muestra inofensiva del expediente anterior. Al guardar, la reseña recibe una referencia: apúntala."
+      },
+      {
+        "where": "tienda",
+        "text": "Cambia de cuenta: entra como Bruno y abre esa misma reseña."
+      },
+      {
+        "where": "tienda",
+        "text": "Mira si la marca aparece también en la sesión de Bruno, que nunca escribió nada."
+      },
+      {
+        "where": "escritorio",
+        "text": "Apunta la referencia, quién la guardó, quién la recibió y el efecto. Después viene el repaso y la corrección."
+      }
+    ],
+    "fields": {
+      "reviewId": "La referencia que la tienda asignó a tu reseña al guardarla.",
+      "authorName": "La cuenta con la que guardaste la reseña.",
+      "readerName": "La otra cuenta, con la que la abriste después.",
+      "effect": "En la sesión de la segunda cuenta, ¿la marca salió de lo guardado o la pusiste a mano?"
+    },
+    "red": "Un XSS almacenado en una página concurrida afecta a cada visitante, también a los administradores. Así se han propagado gusanos por redes sociales enteras a partir de un solo comentario.",
+    "blue": "Se defiende igual que el anterior (escapar al mostrar, CSP, HttpOnly) y además revisando lo ya guardado: si hubo un fallo, puede quedar contenido peligroso almacenado que hay que localizar y limpiar.",
+    "tag": "OWASP A03 · XSS almacenado"
+  }
+}

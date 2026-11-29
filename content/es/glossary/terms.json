@@ -53,7 +53,7 @@
     "introducedIn": "UG-05",
     "term": "Evidencia",
     "definition": "Registro con fuente y pasos que permite justificar una observación concreta.",
-    "example": "Esperado210; recibido210; visible240."
+    "example": "Esperado210; recibido 210; visible 240."
   },
   {
     "id": "javascript",
@@ -130,7 +130,7 @@
     "introducedIn": "UG-21",
     "term": "Fila y columna",
     "definition": "Una fila representa un registro; una columna un tipo de dato de cada registro.",
-    "example": "Fila producto2; columna priceCents."
+    "example": "Fila producto 2; columna priceCents."
   },
   {
     "id": "select",

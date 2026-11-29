@@ -2,5 +2,6 @@
   "id": "H19-1",
   "level": 1,
   "type": "concept",
-  "text": "La ejecución debe proceder de la entrada no confiable."
+  "text": "No confundas un texto inocuo con una ejecución real: solo queda probado cuando el código nace de la entrada de campaña y activa nuestra marca aislada.",
+  "who": "Mara"
 }

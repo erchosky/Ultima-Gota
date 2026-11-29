@@ -1,0 +1,332 @@
+{
+  "act": {
+    "number": 4,
+    "title": "El Día 0",
+    "intro": "Domingo. Las máquinas guardan registros; las personas, recuerdos. Hay que distinguirlos."
+  },
+  "levels": [
+    {
+      "id": 12,
+      "title": "Las piezas históricas",
+      "sender": "Mara",
+      "brief": "Mara (extendiendo copias impresas en la mesa grande): Mañana abrimos y Alba sigue esperando una respuesta honesta. Ahora toca reunir los registros originales de aquel día.\nLara (separando las carpetas en dos pilas): Son cuatro fuentes distintas. Prohibido mezclar lo que probamos este fin de semana con lo que quedó escrito aquel día.\nVera (abriendo su móvil): Y aquí traigo la captura del mensaje original de Alba.",
+      "mission": "Reúne los cuatro registros originales del incidente de Alba y anota de dónde salió cada uno y quién lo generó.",
+      "concept": {
+        "title": "De dónde sale cada pieza",
+        "text": "Una prueba necesita procedencia: de qué equipo sale, qué servicio la escribió y qué reloj usaba. Una reproducción actual no sustituye a un original.",
+        "analogy": "Un tique de caja y lo que recuerda un vecino aportan pruebas diferentes."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "entrar web / entrar fotos / entrar obrador",
+          "does": "Abre un puesto documental autorizado; ls muestra sus archivos."
+        },
+        {
+          "cmd": "pedir ruta javi",
+          "does": "Recupera la hoja firmada de Javi."
+        },
+        {
+          "cmd": "Tablero de evidencias",
+          "does": "Relaciona piezas ya recuperadas. Selecciona y compara; las notas son personales y no se evalúan."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "El papel de Javi y el registro del servidor no los escribió la misma persona ni cuentan la misma clase de hecho."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Cada registro vive donde se generó: el de la web en el servidor web, el de soporte en el obrador y el de la integración en el disco de copias. La hoja de ruta no está en ningún ordenador: la tiene Javi."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un tique de caja y lo que recuerda un vecino aportan pruebas diferentes."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Entra en los puestos documentales y lista sus archivos. La integración está en el disco de copias; la hoja firmada se pide a Javi."
+        }
+      ],
+      "steps": [
+        "Entra en los puestos documentales y lista sus archivos. La integración está en el disco de copias; la hoja firmada se pide a Javi.",
+        "Antes de probar, piensa qué resultado esperas. Pedir ayuda no penaliza."
+      ],
+      "debrief": "Cada registro quedó asociado a quien lo produjo y al lugar donde se conservó. Lo que hiciste en la revisión actual no cambia lo que consta del Día 0.",
+      "everyday": "Al reunir pruebas, guarda su fuente y separa originales de reproducciones.",
+      "red": "Una prueba nueva no reconstruye por sí sola quién actuó antes.",
+      "blue": "Conserva originales, fuente y reloj; anota los recuerdos como testimonios.",
+      "closing": "Vera (leyendo la hora del mensaje en su móvil): 08:57. «Hola, he entrado a ver mi pedido y me sale el de un tal Bruno.»\nMara (colocando la nota junto a las cuatro hojas): Quinta pieza sobre la mesa. Ahora pongamos en hora los relojes.",
+      "start": "/"
+    },
+    {
+      "id": 13,
+      "title": "Relojes que no dicen la misma hora",
+      "sender": "Doña Carmen",
+      "brief": "Ese pedido no pudo salir antes de prepararse. Antes de buscar una avería, mire qué hora escribe cada máquina. El banco me manda los movimientos con otro reloj y no por eso he cobrado dos veces. Ponga los sucesos en hora local y ordénelos; la referencia está en las propias fuentes",
+      "mission": "Comprueba por qué las horas de los registros no encajan con la entrega real y ponlos todos en la hora de la tienda.",
+      "concept": {
+        "title": "Una hora necesita su referencia",
+        "text": "Z marca la hora universal. La cabecera de cada archivo indica su relación con la hora local; usa esa referencia antes de comparar el orden.",
+        "analogy": "Quedar a las ocho no basta si una persona está en Canarias y la otra en Madrid."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "entrar web / entrar fotos / entrar obrador",
+          "does": "Abre un puesto documental autorizado; ls muestra sus archivos."
+        },
+        {
+          "cmd": "pedir ruta javi",
+          "does": "Recupera la hoja firmada de Javi."
+        },
+        {
+          "cmd": "Tablero de evidencias",
+          "does": "Relaciona piezas ya recuperadas. Selecciona y compara; las notas son personales y no se evalúan."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "Compruebe la referencia horaria que pone cada cabecera antes de cambiar el orden."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El servidor web y la integración escriben en hora universal, con una Z al final. El panel de soporte y la hoja de Javi usan la hora de aquí. Nunca los puse de acuerdo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Quedar a las ocho no basta si una persona está en Canarias y la otra en Madrid."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "La marca Z indica hora universal. Las cabeceras dicen cuánto sumar; selecciona cada hora local y mueve los sucesos en el tablero."
+        }
+      ],
+      "steps": [
+        "La marca Z indica hora universal. Las cabeceras dicen cuánto sumar; selecciona cada hora local y mueve los sucesos en el tablero.",
+        "Antes de probar, piensa qué resultado esperas. Pedir ayuda no penaliza."
+      ],
+      "debrief": "Convertiste los relojes a una referencia común y conservaste las horas originales. La recogida física y el mensaje del portal son sucesos distintos.",
+      "everyday": "Para comparar registros de servicios distintos, comprueba la zona horaria.",
+      "red": "Una cronología mal normalizada puede inventar una secuencia causal.",
+      "blue": "Normaliza horas y guarda también la marca original, para poder revisar la conversión.",
+      "closing": "Nico (frotándose los ojos): Llevo media hora buscando un fallo que no existía por culpa de dos husos horarios.\nDoña Carmen (sin inmutarse): Yo llevo treinta años cuadrando relojes de bancos, muchacho.",
+      "start": "/"
+    },
+    {
+      "id": 14,
+      "title": "Tres historias que parecían una",
+      "sender": "Lara",
+      "brief": "Ahora todo parece una sola historia: alguien entra, mira un pedido, cambia un envío y duplica un descuento. Quiero que revises cada unión. Solo une lo que tenga una sesión o una operación común. La comprobación de Alba, la preparación y la recogida física pueden quedar aparte. Dos cosas cercanas en el reloj no necesitan tener el mismo autor",
+      "mission": "Separa las historias del incidente que parecían una sola para unir solo los pasos que de verdad comparten sesión u operación.",
+      "concept": {
+        "title": "Unir solo lo que tiene prueba",
+        "text": "Una sesión o una operación común pueden sostener una relación. Compartir pedido o cercanía en el reloj no demuestra un mismo autor.",
+        "analogy": "Un cristal roto y una nevera vacía pueden tener dos causas distintas."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "entrar web / entrar fotos / entrar obrador",
+          "does": "Abre un puesto documental autorizado; ls muestra sus archivos."
+        },
+        {
+          "cmd": "pedir ruta javi",
+          "does": "Recupera la hoja firmada de Javi."
+        },
+        {
+          "cmd": "Tablero de evidencias",
+          "does": "Relaciona piezas ya recuperadas. Selecciona y compara; las notas son personales y no se evalúan."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara · lo que vivió",
+          "text": "Busca el identificador común antes de unir dos líneas. Si solo comparten la hora, deja la unión pendiente."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Cada sistema apunta un identificador: la web, el de sesión; la integración, el de operación o el de mensaje. Dos líneas van juntas solo si comparten identificador, no por caer en el mismo minuto."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un cristal roto y una nevera vacía pueden tener dos causas distintas."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "La misma sesión une el acceso histórico, no a Alba. El mismo identificador une los dos descuentos; el aviso sin firma no tiene esa unión."
+        }
+      ],
+      "steps": [],
+      "debrief": "La sesión histórica, el mensaje logístico sin verificar y el reintento de Mercurio forman tres historias. Ni la cercanía de horas ni el mismo pedido justifican unir sus autores.",
+      "everyday": "Una fecha cercana no prueba una autoría común.",
+      "red": "Identificadores compartidos sostienen relaciones; la proximidad temporal no basta.",
+      "blue": "Separa la sesión histórica, el mensaje sin autenticar y el reintento legítimo de Mercurio.",
+      "closing": "Mara (mirando las tres líneas separadas en la pizarra): ¿Entonces lo del descuento doble no fue nadie del equipo?\nLara (señalando el registro): Fue un programa haciendo dos veces lo que tenía que hacer una.\nJavi (mostrando su hoja firmada): Y que conste lo del envío: yo ese pedido lo recogí a las diez y cuarto y lo tengo firmado.",
+      "start": "/"
+    },
+    {
+      "id": 15,
+      "title": "Lo que dijo Arturo",
+      "sender": "Mara",
+      "brief": "Mara (desdoblando una servilleta gastada): Llevo semanas apuntando cinco frases de Arturo. Quiero contrastarlas una por una con contratos y extractos: lo que sea verdad se lo reconocemos sin problema.\nLara (colocando al lado tres recibos distintos): Entre los papeles aparecen también tres pagos a Dani. Compáralos con las fechas que apuntamos; no tenemos las conversaciones entre ellos.",
+      "mission": "Contrasta una por una las cinco afirmaciones de Arturo y las fechas de los pagos a Dani con los contratos y albaranes reales.",
+      "concept": {
+        "title": "Una frase frente a un documento",
+        "text": "La afirmación concreta se contrasta con un documento concreto. Puede ser cierta, falsa, parcial o seguir sin demostrarse.",
+        "analogy": "Pedir que algo quede por escrito permite comprobar qué se prometió, sin decidir por simpatía."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "entrar web / entrar fotos / entrar obrador",
+          "does": "Abre un puesto documental autorizado; ls muestra sus archivos."
+        },
+        {
+          "cmd": "pedir ruta javi",
+          "does": "Recupera la hoja firmada de Javi."
+        },
+        {
+          "cmd": "Tablero de evidencias",
+          "does": "Relaciona piezas ya recuperadas. Selecciona y compara; las notas son personales y no se evalúan."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "La servilleta conserva lo que Arturo dijo. Los recibos y nuestra agenda tienen fechas: mira qué demuestra cada papel por separado."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El contrato, el albarán y los correos están en el buzón del servidor de fotos; la nota de la campaña, en la web; mi revisión, en el obrador. Cada frase de Arturo se contrasta con un papel concreto."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Pedir que algo quede por escrito permite comprobar qué se prometió, sin decidir por simpatía."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee también los documentos del buzón de fotos. Una afirmación parcial no es una verdad completa; las coincidencias de fechas no prueban una causa."
+        }
+      ],
+      "steps": [],
+      "debrief": "Has contrastado las frases con sus fuentes y relacionado cada transferencia con una anotación fechada. Eso demuestra pagos y coincidencias; no reconstruye conversaciones ni su motivo.",
+      "everyday": "Contrasta una afirmación concreta con el documento que la puede sostener.",
+      "red": "Desmentir a alguien no demuestra que participara en el incidente.",
+      "blue": "Contrasta documentos sin convertir una coincidencia de pagos en prueba de qué se dijo.",
+      "closing": "Mara (doblando la servilleta con gesto tranquilo): Una frase entera era cierta. Lo que dijo de Nico, solo en parte. Y lo que es verdad se le reconoce.\nSam (mirando los recibos de Dani): Esos pagos coinciden en fecha, sí, pero no demuestran qué hablaron.\nLara (guardando las hojas): Coincidir en fecha no es probar causa. Pero el lunes se lo pregunto en persona.",
+      "start": "/"
+    },
+    {
+      "id": 16,
+      "title": "Lo que podemos afirmar",
+      "sender": "Mara",
+      "brief": "Mara (mirando la persiana a medio subir): Son las siete de la mañana y Alba espera en la puerta. Necesito saber qué podemos afirmar y qué no.\nDoña Carmen (preparando su firma): Elijan medidas reales que corten los caminos vistos sin pararme la facturación de la semana.\nLara (abriendo el acta final): Ponles responsable claro y deja apuntado qué falta comprobar antes de subir la persiana.",
+      "mission": "Antes de subir la persiana frente a Alba, deja claro qué está probado, qué es probable y qué sigue sin saberse, y elige las medidas urgentes.",
+      "concept": {
+        "title": "Lo probado y lo que falta",
+        "text": "Una conclusión útil separa hechos, hipótesis y límites. Una medida necesita responsable y dos pruebas: cortar el abuso y conservar el trabajo.",
+        "analogy": "Un parte permite decidir qué hacer hoy y qué necesita una reparación más larga."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "entrar web / entrar fotos / entrar obrador",
+          "does": "Abre un puesto documental autorizado; ls muestra sus archivos."
+        },
+        {
+          "cmd": "pedir ruta javi",
+          "does": "Recupera la hoja firmada de Javi."
+        },
+        {
+          "cmd": "Tablero de evidencias",
+          "does": "Relaciona piezas ya recuperadas. Selecciona y compara; las notas son personales y no se evalúan."
+        },
+        {
+          "cmd": "revision abuso / revision facturas",
+          "does": "Repite por separado el intento de acceso y el trabajo normal después de guardar las medidas en el tablero."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "Tengo que poder explicárselo a Alba sin rellenar los huecos que no hemos podido comprobar."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Una clave nueva no cierra una sesión que ya está abierta: primero se revoca. Separar las redes lo decide Mara; las cuentas y las sesiones las cambio yo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un parte permite decidir qué hacer hoy y qué necesita una reparación más larga."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Une cada conclusión a una fuente y un grado de certeza. Revisa el orden de revocar sesiones y renovar claves, quién decide y quién cambia, y repite ambas pruebas."
+        }
+      ],
+      "steps": [],
+      "debrief": "Las conclusiones conservan sus límites y las medidas tienen responsables. La copia de comprobación corta los tres caminos y conserva la facturación. La corrección definitiva de permisos y la regla entre redes quedan como trabajo acordado para la guardia.",
+      "everyday": "Una conclusión útil indica su prueba, su límite y quién tiene que actuar.",
+      "red": "Una cadena puede seguir abierta por una sesión antigua aunque cambien las contraseñas.",
+      "blue": "Asigna decisiones a Mara y cambios a Nico; verifica los accesos indebidos y la facturación después de elegir medidas.",
+      "closing": "Mara (saliendo a la puerta sin papeles en las manos): Alba, lo que viste aquel día no fue error tuyo: alguien entró con una cuenta que no debía existir y miró el pedido de un vecino. El tuyo no se tocó, no sabemos quién fue ni vamos a inventarlo, y hoy eso ya no se puede hacer porque lo hemos probado.\nAlba (asintiendo aliviada): ¿Y por eso habéis cerrado todo el fin de semana?\nMara (volviendo tras el mostrador): Por eso. Anda, pasa, que el obrador acaba de exprimir las primeras botellas de naranja.",
+      "start": "/"
+    }
+  ],
+  "actEnding": {
+    "title": "Mañana abrimos",
+    "scene": [
+      "Nico apaga el ordenador del obrador y cierra la puerta con llave. Carmen llamará el lunes a sus clientes.",
+      "Mara: Mañana abrimos.",
+      "Vera: Va a entrar de todo. Los pedidos, los bares, las reclamaciones…",
+      "Lara: Hasta ahora preguntábamos por dónde se puede entrar. Mañana toca preguntar si nos enteramos cuando alguien entra.",
+      "Sam: Esa pregunta todavía no la hemos probado."
+    ],
+    "learned": [
+      "De dónde sale cada pieza",
+      "Una hora necesita su referencia",
+      "Unir solo lo que tiene prueba",
+      "Una frase frente a un documento",
+      "Lo probado y lo que falta"
+    ],
+    "next": "Puedes continuar en Temporada 6 · El lunes de guardia. La tienda abre con las medidas acordadas y sus límites anotados."
+  }
+}

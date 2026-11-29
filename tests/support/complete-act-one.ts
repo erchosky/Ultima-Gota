@@ -1,15 +1,25 @@
+import {ensurePreparation,completeReview} from "./learning.ts";
+import {proposalFor} from "./corrections.ts";
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { PATCH_CHAPTERS } from '../../shared/campaign.ts';
 import { makeClient } from './lab.ts';
+export async function answerFor(client:ReturnType<typeof makeClient>,n:number) {
+  const teacher=JSON.parse(await readFile(`content/es/instructor/chapter-${String(n).padStart(2,'0')}.json`,'utf8'));
+  const chapter=(await client.request(`/api/chapters/${n}`)).data;
+  return chapter.choices.find((choice:any)=>choice.text===teacher.understandingAnswer).id;
+}
 export const evidence=(fields:Record<string,unknown>)=>({expected:'Espero contrastar los datos de esta copia autorizada.',observed:'He conservado una observación y sus peticiones reales.',fields});
 export async function prepare(client:ReturnType<typeof makeClient>,storeOrigin:string,n:number){
   const result=await client.request(`/api/chapters/${n}/start`,{prediction:'Creo que puedo contrastar esta hipótesis con las respuestas de la tienda.'});assert.equal(result.status,200,JSON.stringify(result.data));
-  const store=makeClient(storeOrigin);assert.equal((await store.request(result.data.launchUrl.replace(storeOrigin,''))).status,302);return store;
+  const store=makeClient(storeOrigin);assert.equal((await store.request(result.data.launchUrl.replace(storeOrigin,''))).status,302);if(n===18)await ensurePreparation(client,n);return store;
 }
 export async function finish(client:ReturnType<typeof makeClient>,n:number,fields:Record<string,unknown>){
+  await ensurePreparation(client,n,fields);
   const validation=await client.request(`/api/chapters/${n}/evidence`,evidence(fields));assert.equal(validation.status,200,JSON.stringify(validation.data));
-  if(PATCH_CHAPTERS.includes(n)){const correction=await client.request(`/api/chapters/${n}/correction`,{});assert.equal(correction.status,200,JSON.stringify(correction.data));}
-  assert.equal((await client.request(`/api/chapters/${n}/understanding`,{answer:['a','b','c'][(n+1)%3]})).status,200);
+  await completeReview(client,n);
+  if(PATCH_CHAPTERS.includes(n)){const correction=await client.request(`/api/chapters/${n}/correction`,await proposalFor(client,n));assert.equal(correction.status,200,JSON.stringify(correction.data));}
+  assert.equal((await client.request(`/api/chapters/${n}/understanding`,{answer:await answerFor(client,n)})).status,200);
 }
 export async function completeActOne(client:ReturnType<typeof makeClient>,origin:string){
   await client.init();

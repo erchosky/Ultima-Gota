@@ -1,38 +1,38 @@
 {
   "wrong": [
     [
-      "Sí; cambiar cualquier identificador demuestra un ataque.",
-      "Sí; todos los productos deberían exigir una cuenta."
+      "No; los números de la dirección solo cambian el aspecto de la página.",
+      "Sí; ver una ficha distinta demuestra que el producto pertenece a otra persona."
     ],
     [
-      "Todas las filas son copias de una misma petición.",
-      "El navegador solo pide la imagen y no los datos."
+      "Cada fila corresponde necesariamente a un producto distinto del catálogo.",
+      "Las filas son reintentos de la consulta porque la primera no funcionó."
     ],
     [
-      "El servidor envió240 céntimos y la pantalla lo corrigió.",
-      "Cualquier diferencia demuestra que alguien atacó la tienda."
+      "La diferencia está en el dato del servidor, aunque su respuesta coincida con la hoja.",
+      "La diferencia basta para saber quién modificó el precio."
     ],
     [
-      "El inspector guardó el texto en la base de datos.",
-      "La cookie cambió el nombre del producto guardado."
+      "La recarga recuperó una edición guardada en el perfil del usuario.",
+      "El texto escrito en el inspector actualizó también la respuesta de la API."
     ],
     [
-      "Está demostrado que visitante-17 manipuló ese precio.",
-      "Cambiar la pantalla prueba que se modificó el servidor."
+      "La diferencia permite concluir que alguien cambió el precio durante el incidente.",
+      "Basta con corregir la pera; no hace falta comprobar otro producto."
     ]
   ],
   "support": [
     [
-      "Una dirección es el texto de la barra superior del navegador. Conserva http://127.0.0.1:4311/producto?id= y cambia solo el número conocido.",
-      "Un parámetro es un dato con nombre en esa dirección: id=1 pide el producto 1. Para escribir en la barra pulsa Ctrl+L (Cmd+L en macOS), cambia el número y pulsa Intro."
+      "Una dirección es el texto de la barra del navegador. La parte que empieza por ? contiene parámetros: pares de nombre y valor que concretan una consulta.",
+      "Para escribir en la barra pulsa Ctrl+L (Cmd+L en macOS). Conserva el resto de la dirección y modifica solo el identificador del producto que te han encargado."
     ],
     [
-      "Abre Red antes de recargar: en Firefox, menú → Más herramientas → Herramientas de desarrollo → Red. Atajo Ctrl+Mayús+E; en macOS Cmd+Opción+E. En Chromium abre el menú ⋮ → Más herramientas → Herramientas para desarrolladores y elige Red (Ctrl+Mayús+I, o Cmd+Opción+I en macOS).",
-      "Recarga la ficha. La fila /api/products?id=2 contiene datos; imágenes, estilos y scripts son otras piezas. Selecciona esa fila y busca el método en Cabeceras. Evaluamos los datos que encuentras, no si abriste una pestaña de DevTools."
+      "Abre Red antes de recargar la ficha. La página consulta datos del producto, una lista de catálogo y el contexto de la copia; también carga código JavaScript y estilos CSS.",
+      "La lista del catálogo trae varias fichas. Busca la petición que consulta un solo producto con su identificador. En Cabeceras encontrarás el método; en Respuesta, los datos recibidos."
     ],
     [
-      "JSON organiza datos en nombres y valores. En {\"id\":2,\"priceCents\":210}, id es2 y el precio son 210 céntimos, equivalentes a 2,10 €.",
-      "En Red selecciona la petición de producto 2 y abre Respuesta. Compara id, name y priceCents con la ficha y la hoja de Sam, que indica2,10 €."
+      "JSON organiza datos en nombres y valores. Por ejemplo, {\"unidades\":3} describe una cantidad. Las llaves delimitan el objeto y los dos puntos separan cada nombre de su valor.",
+      "En Red selecciona la consulta del producto y abre Respuesta. Localiza el identificador, el nombre y el campo del precio. Compara el precio con la ficha y con la hoja de Sam. Si está expresado en céntimos, 100 céntimos equivalen a 1 €."
     ],
     [
       "Sobre el nombre de la ficha pulsa botón derecho → Inspeccionar. Localiza su texto, haz doble clic y escribe una marca local como Pera de prueba.",

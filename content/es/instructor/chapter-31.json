@@ -1,7 +1,7 @@
 {
   "chapterId": "UG-31",
-  "solution": "Prueba 1999 y2000 céntimos, cuenta sin uso/con uso y reloj antes/en día1 00:00. Para subtotal2009 verifica descuento200. No añadas restricciones de producto.",
-  "expectedTechnicalResult": "Tabla cubre mínimo1999/2000, uso previo, expiración exacta y redondeo con resultados esperados correctos.",
+  "solution": "Prueba 1999 y 2000 céntimos, cuenta sin uso/con uso y reloj antes/en día1 00:00. Para subtotal2009 verifica descuento200. No añadas restricciones de producto.",
+  "expectedTechnicalResult": "Tabla cubre mínimo 1999/2000, uso previo, expiración exacta y redondeo con resultados esperados correctos.",
   "understandingAnswer": "Porque un fallo de negocio se demuestra frente a una regla explícita.",
   "feedbackOnIncorrect": "Porque un fallo de negocio se demuestra frente a una regla explícita. Vuelve a comparar las fuentes y repite la observación: Forma casos para mínimo, cuenta, fecha y redondeo.",
   "patch": "Centralizar regla y reutilizarla en correo, interfaz, servidor y pruebas.",

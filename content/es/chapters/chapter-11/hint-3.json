@@ -2,5 +2,6 @@
   "id": "H11-3",
   "level": 3,
   "type": "action",
-  "text": "Pulsa Enviar petición y después Reenviar última sin cambios."
+  "text": "Pulsa «Enviar petición» una vez y enseguida «Reenviar última» para que queden dos envíos seguidos con la misma sesión de Alba.",
+  "who": "Nico"
 }

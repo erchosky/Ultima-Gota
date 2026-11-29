@@ -1,0 +1,353 @@
+{
+  "act": {
+    "number": 3,
+    "title": "El mapa de la red",
+    "intro": "Un corte de luz ha reiniciado el router y nada está donde estaba. Nico ha montado una maqueta de la red de la tienda con los mismos aparatos. Sus direcciones cambian en cada partida y todo lo que explores aquí es de práctica."
+  },
+  "levels": [
+    {
+      "id": 13,
+      "title": "¿Dónde estoy?",
+      "sender": "Lara",
+      "brief": "Ha habido un corte de luz y el router se ha reiniciado. Sam dice que la impresora «ha desaparecido» y Vera que su enlace a las fotos no abre. Antes de buscar nada en una red hay que saber dónde está uno: qué dirección tiene tu máquina y cuál es la puerta por la que sale todo el tráfico, que aquí es el router. No des por hecho que el router «siempre es el .1»: compruébalo. Cuando lo tengas, pregúntale si está vivo y pídele su página de estado. Contrasta la dirección de tu puesto y la puerta de enlace con lo que responde.",
+      "mission": "Averigua qué dirección tiene tu puesto y por dónde sale al router después del corte de luz, y comprueba que responde.",
+      "concept": {
+        "title": "Direcciones IP y puerta de enlace",
+        "text": "Cada aparato conectado a una red tiene una dirección IP: cuatro números separados por puntos. En una red pequeña, los tres primeros son iguales para todos (la red) y el último distingue a cada aparato. La puerta de enlace es el aparato por el que se sale hacia otras redes, normalmente el router.",
+        "analogy": "Es una calle: «Calle 10.10.1» es la misma para todos los vecinos y el último número es el portal. La puerta de enlace es la esquina por la que se sale de la calle."
+      },
+      "anatomy": {
+        "caption": "Así se lee una dirección como 10.10.1.57/24",
+        "parts": [
+          [
+            "10.10.1",
+            "la red: igual para todos los aparatos de la tienda"
+          ],
+          [
+            ".57",
+            "este aparato"
+          ],
+          [
+            "/24",
+            "los tres primeros números son la red; quedan 254 direcciones"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "ip a",
+          "does": "enseña las direcciones de tu máquina"
+        },
+        {
+          "cmd": "ip route",
+          "does": "enseña por dónde sale tu máquina a otras redes"
+        },
+        {
+          "cmd": "ping -c 2 dirección",
+          "does": "pregunta a otra máquina si está encendida"
+        },
+        {
+          "cmd": "curl http://dirección/",
+          "does": "pide la página web de una máquina"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "Cuando volvió la luz, el router estuvo un rato con todas las luces naranjas. Luego se puso verde y todo funcionó «más o menos». Yo lo único que sé es que es la caja blanca de encima del armario."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El router reparte las direcciones al arrancar. La suya no siempre ha sido la misma: según quién lo configuró la última vez, está al principio o al final de la calle. Tu máquina sí sabe cuál es, porque la usa para salir."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Cuando llegas a un hotel no preguntas dónde está la salida de todos los hoteles: miras el plano de tu planta. En cualquier red, la propia máquina sabe por dónde sale. Se le pregunta a ella."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "ip route responde con una línea que empieza por «default via» seguida de una dirección: esa es la puerta de enlace. Hazle ping para ver si responde y después pídele su página con curl y esa misma dirección."
+        }
+      ],
+      "debrief": "Has preguntado a tu máquina su dirección y su puerta de enlace en lugar de darlas por sabidas, y has comprobado que el router responde. Con eso ya sabes en qué red estás y cuántas direcciones puede haber en ella.",
+      "everyday": "En casa pasa igual: el router suele estar en 192.168.1.1 o 192.168.0.1, pero no siempre. Si un día no puedes entrar a configurarlo, tu ordenador sabe cuál es su puerta de enlace.",
+      "red": "Lo primero que hace un atacante al entrar en una red es esto mismo: qué dirección tengo, qué tamaño tiene la red y quién es la puerta de enlace. Con eso decide qué rango explorar.",
+      "blue": "Un administrador tiene apuntado el plano de su red: rangos, puerta de enlace y qué aparato es cada dirección. Sin ese plano no se puede distinguir lo propio de lo intruso.",
+      "closing": "Lara (anotando la puerta de enlace): Bien. Ya sabes dónde estás parado y a quién llamas router.\nSam (levantando la mano despacio en la trastienda): Ahora toca saber quién más hay en la red… y creo que tengo algo que confesar sobre mi radio."
+    },
+    {
+      "id": 14,
+      "title": "Pasar lista",
+      "sender": "Sam",
+      "brief": "Sam (rascándose la nuca entre las cajas): La impresora va y viene desde que traje de casa un repetidor para oír la radio aquí detrás.\nArturo (dando golpecitos en la mesa): Eso no es ninguna radio, Sam: tenéis un vecino colgado de la fibra. En cuanto firméis el router de ServiBarrio corto eso en cinco minutos.\nNico (pasándote el inventario): Antes de firmar nada, pasa lista a la red, compara con la lista de tu carpeta y mira qué responde en la página de ese aparato extra.",
+      "mission": "Pasa lista a la red frente al inventario de Nico y comprueba qué es ese aparato desconocido que vuelve loca a la impresora.",
+      "concept": {
+        "title": "Descubrir qué hay en una red",
+        "text": "Para saber qué aparatos hay en una red no hace falta ir mesa por mesa: se pregunta a todas las direcciones posibles y se apunta cuáles responden. A eso se le llama barrido o descubrimiento de equipos. La lista que sale se compara con la que debería haber.",
+        "analogy": "Es pasar lista en clase: dices todos los nombres y apuntas quién contesta. Lo interesante es quien contesta sin estar en la lista."
+      },
+      "anatomy": {
+        "caption": "Así se lee la orden del barrido",
+        "parts": [
+          [
+            "nmap",
+            "la herramienta de exploración de redes más usada"
+          ],
+          [
+            "-sn",
+            "solo pregunta quién está; no mira puertos"
+          ],
+          [
+            "10.10.1.0/24",
+            "todas las direcciones de la red, de la .1 a la .254"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "nmap -sn 10.10.1.0/24",
+          "does": "pregunta a las 254 direcciones de la red quién está encendido"
+        },
+        {
+          "cmd": "cat inventario-red.txt",
+          "does": "lee el inventario de Nico"
+        },
+        {
+          "cmd": "curl http://dirección/",
+          "does": "pide la página web de una máquina"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "El repetidor lo enchufé el lunes. Tiene una lucecita azul y crea una red wifi con el nombre que yo le puse, por la radio. No sé qué dirección tiene: eso se lo dio el router."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El router da dirección a cualquier cosa que se enchufe, sin preguntar. Por eso el inventario solo vale si alguien lo compara de vez en cuando con lo que responde de verdad. Yo no lo hacía."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "El conserje de un edificio conoce a los vecinos. No necesita saber quién es el desconocido del rellano para darse cuenta de que no es de allí: le basta con la lista. La señal universal es «responde y no está apuntado»."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "El barrido te da una lista de direcciones que responden. Ve tachándolas con el inventario, que también incluye tu propia máquina. Te sobrará una: pídele su página con curl. La cafetera sí está apuntada, aunque parezca mentira."
+        }
+      ],
+      "debrief": "Has barrido la red, has comparado lo que responde con lo que estaba apuntado y has encontrado un aparato no autorizado: un repetidor doméstico que además abría una red wifi sin contraseña.",
+      "everyday": "En casa puedes hacer lo mismo desde la página del router, en «dispositivos conectados». Si aparece algo que no reconoces, o es un aparato tuyo olvidado o alguien usa tu wifi.",
+      "red": "El barrido es el primer paso de cualquier intrusión en una red interna: saber qué máquinas hay antes de elegir a cuál acercarse. Un atacante busca, sobre todo, los aparatos que nadie administra.",
+      "blue": "El equipo de defensa hace el mismo barrido cada cierto tiempo y lo compara con el inventario. Un aparato que aparece sin avisar se investiga, aunque casi siempre sea de un compañero con buena intención.",
+      "closing": "Sam (desenchufando el repetidor RADIO-SAM de detrás de las cajas): Qué vecino ni qué niño muerto, era mi radio.\nArturo (carraspeando hacia la salida): Bueno… pero un día de estos sí que se os cuela alguien de verdad.\nNico (prometiendo con calma): Te pongo un altavoz con cable mañana, Sam. Vera, ¿tú sigues sin ver tus fotos?"
+    },
+    {
+      "id": 15,
+      "title": "El enlace que ya no lleva a ningún sitio",
+      "sender": "Vera",
+      "brief": "Vera (enseñando el móvil y la pantalla del mostrador): Cuando un cliente pregunta por un zumo le mando la foto desde http://fotos.tienda.lan. Desde el móvil abre, pero desde este puesto no hay manera.\nNico (abriendo la terminal de práctica): Sam dice que el servidor está encendido. Tras el corte de luz el router le habrá dado otra dirección, y me temo que aquí sigue apuntada la antigua a mano.\nVera (anotando la dirección que necesita): Contrasta la dirección vieja de esta máquina con la buena del servidor de nombres y prueba el enlace correcto para confirmar que las fotos siguen ahí.",
+      "mission": "Contrasta la dirección antigua de fotos con la actual y prueba el servidor correcto.",
+      "concept": {
+        "title": "Nombres y direcciones",
+        "text": "Las máquinas se encuentran por su dirección IP, pero las personas usamos nombres. Alguien tiene que traducir. Primero se mira una lista propia de la máquina, el archivo /etc/hosts; si el nombre no está ahí, se pregunta a un servidor de nombres (DNS), que en la tienda es el router. Si las dos fuentes no coinciden, manda la lista de la máquina.",
+        "analogy": "Es la agenda del móvil frente a preguntar el número en información. Si en tu agenda tienes un número antiguo, llamas al antiguo sin enterarte de que cambió."
+      },
+      "tools": [
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "lee la lista de nombres apuntada en esta máquina"
+        },
+        {
+          "cmd": "ping -c 2 nombre",
+          "does": "comprueba si responde la dirección a la que lleva ese nombre"
+        },
+        {
+          "cmd": "nslookup nombre.tienda.lan",
+          "does": "pregunta la dirección al servidor de nombres del router"
+        },
+        {
+          "cmd": "curl http://dirección/",
+          "does": "pide la página web de una máquina"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Vera · lo que recuerda",
+          "text": "El enlace me funcionaba hasta el corte de luz. Desde el móvil, por el wifi, sí me abre. Desde este ordenador, no."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Hace meses apunté a mano el servidor de fotos en la lista de esta máquina para que fuera más rápido. No pensé que el router pudiera cambiarle la dirección algún día. Lo apuntado a mano no se actualiza solo."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Una imprenta sigue enviando el catálogo a la dirección vieja de un cliente que se mudó. El cartero no falla y el cliente existe; lo que está mal es la ficha de la imprenta. Cuando un nombre «no funciona» solo desde un sitio, mira la libreta de ese sitio."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Compara dos respuestas: la dirección que aparece junto a fotos en /etc/hosts y la que te da nslookup para fotos.tienda.lan. Comprueba con ping cuál de las dos responde y pide la página a esa, escribiendo la dirección en lugar del nombre."
+        }
+      ],
+      "debrief": "El servidor estaba bien y el servidor de nombres también. Fallaba una línea apuntada a mano en esta máquina, que mandaba sobre todo lo demás y se había quedado vieja.",
+      "everyday": "«A mí me funciona y a ti no» suele ser esto: cada aparato recuerda direcciones por su cuenta. Por eso a veces una web abre en el móvil y no en el ordenador hasta que se reinicia.",
+      "red": "Quien puede escribir en la lista de nombres de una máquina puede mandarla a donde quiera: escribes el nombre de tu banco y acabas en otro sitio. Por eso ese archivo es un objetivo.",
+      "blue": "Los nombres se gestionan en un solo sitio, el servidor de nombres, y se evita apuntarlos a mano en cada máquina. Los aparatos importantes llevan dirección fija para que un reinicio no los mueva.",
+      "closing": "Vera (viendo cargar las botellas al instante): ¡Ya abre! Nico ha borrado esa línea vieja y le ha fijado la dirección al servidor.\nLara (mirando hacia el cuarto de etiquetas): Antes de celebrar, quiero que mires con calma el ordenador del almacén."
+    },
+    {
+      "id": 16,
+      "title": "Llamar a todas las puertas",
+      "sender": "Lara",
+      "brief": "Lara (desplegando el esquema de red): Ya sabes qué máquinas hay; ahora toca saber qué ofrece cada una empezando por almacen. Ojo: si no se lo pides entero, la herramienta solo mira los puertos habituales y hay más de sesenta y cinco mil.\nSam (señalando el lector de códigos): Ese lector nos lo vendió Arturo, el de ServiBarrio Digital, y lo dejó montado Dani cuando trabajaba con él.\nArturo (pasando por la puerta con aire de prisa): Eso está sellado, hombre. Ese lector no tiene nada abierto en red.\nLara (esperando a que salga Arturo): Encuéntralo, mira todos los puertos y comprueba qué responde al conectar.",
+      "mission": "Localiza el diagnóstico que no aparecía en el escaneo habitual y comprueba si pide contraseña.",
+      "concept": {
+        "title": "Escanear puertos",
+        "text": "Escanear es llamar a las puertas de una máquina para ver cuáles abren. Detrás de cada puerto abierto hay un programa atendiendo. Algunos números son costumbre: 22 para administrar a distancia (SSH), 80 para web, 21 para archivos (FTP), 445 para carpetas compartidas. Lo que escucha en un número raro merece una segunda mirada.",
+        "analogy": "Es recorrer el pasillo de un hotel llamando a cada puerta. La mayoría no contesta. Las que contestan te dicen qué hay dentro."
+      },
+      "anatomy": {
+        "caption": "Así se lee una línea del escaneo",
+        "parts": [
+          [
+            "22",
+            "número de puerto"
+          ],
+          [
+            "tcp",
+            "tipo de conexión"
+          ],
+          [
+            "open",
+            "hay un programa atendiendo"
+          ],
+          [
+            "ssh",
+            "servicio que suele vivir en ese número"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "nmap máquina",
+          "does": "mira los puertos más habituales de esa máquina"
+        },
+        {
+          "cmd": "nmap -p- máquina",
+          "does": "mira todos los puertos, del 1 al 65535"
+        },
+        {
+          "cmd": "nc máquina puerto",
+          "does": "se conecta a un puerto y enseña lo primero que dice el servicio"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "Dani vino en verano a instalarlo. Dijo algo de «así os lo miro desde la oficina sin tener que venir». Desde entonces el lector da guerra igual, y él no ha vuelto."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Ese servicio no lo puse yo y no está en ningún número de los de siempre. Los instaladores suelen elegir un puerto alto, de cinco cifras, pensando que ahí nadie mira."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Un vigilante que solo comprueba la puerta principal y la del garaje deja sin mirar la del cuarto de contadores. Revisar «lo habitual» y revisar «todo» son dos trabajos distintos, y hay que saber cuál de los dos has hecho."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Haz primero el escaneo normal y cuenta los puertos abiertos. Repítelo pidiendo todos: saldrá uno más, con un número muy alto. Para ver qué dice ese servicio, abre una conexión con nc, el nombre de la máquina y ese número."
+        }
+      ],
+      "debrief": "El escaneo por defecto no enseñaba el servicio que buscabas. Al pedir todos los puertos ha aparecido un acceso de diagnóstico que dejó el instalador y que nadie de la tienda conocía. Arturo dijo que no había nada abierto; el escaneo dice otra cosa, y el escaneo se puede repetir.",
+      "everyday": "Los aparatos que instala un tercero (alarmas, datáfonos, cámaras, lectores) suelen traer un acceso «para mantenimiento». Preguntar por él el día de la instalación ahorra sorpresas.",
+      "red": "Esconder un servicio en un puerto alto no lo protege: un escaneo completo tarda minutos. Los atacantes pacientes siempre lo hacen, y ahí encuentran lo que el dueño olvidó.",
+      "blue": "La defensa escanea sus propias máquinas con todos los puertos y compara el resultado con lo esperado. Lo que no esté justificado se cierra, y los accesos de terceros se piden por escrito.",
+      "closing": "Lara (leyendo la salida sin quitar ojo): Cuatrocientos errores por minuto por un cable doblado. Apunta ese dato.\nNico (anotándolo aparte): Algún día alguien va a tener que distinguir este ruido cotidiano de un ataque de verdad."
+    },
+    {
+      "id": 17,
+      "title": "¿Quién vive detrás de la puerta?",
+      "sender": "Mara",
+      "brief": "Mara (sujetando la impresora de etiquetas): El fabricante me pide el número de serie para la garantía porque se atasca cada dos por tres.\nArturo (sacando un catálogo del maletín): Mara, eso ya no tiene arreglo. Con el plan nuevo te pongo el modelo moderno y te olvidas de atascos.\nMara (mirando a Sam, cuya pegatina tapó la etiqueta de fábrica): Antes de firmar una cuota, quiero oír al fabricante. Nico dice que etiquetas tiene un panel web con puerto movido tras el corte de luz. Sácame ese número de serie.",
+      "mission": "Averigua en qué puerto está el panel web de la impresora y copia el número de serie que envía en sus cabeceras.",
+      "concept": {
+        "title": "Servicios que se presentan solos",
+        "text": "Saber que un puerto está abierto es la mitad del trabajo. La otra mitad es saber qué programa atiende y en qué versión. Muchos servicios lo dicen al saludar: con un cartel de bienvenida al conectar, o con unas cabeceras que acompañan a cada respuesta web y que el navegador no enseña.",
+        "analogy": "Es la placa del portal: antes de que nadie abra ya sabes si es una gestoría o un dentista, y a veces hasta el año en que se colegió."
+      },
+      "anatomy": {
+        "caption": "Así se lee una cabecera",
+        "parts": [
+          [
+            "Server",
+            "nombre de la cabecera"
+          ],
+          [
+            "nginx",
+            "programa que atiende"
+          ],
+          [
+            "1.24.0",
+            "versión exacta"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "nmap -sV máquina",
+          "does": "además de los puertos, pregunta qué programa y versión atiende cada uno"
+        },
+        {
+          "cmd": "curl -I http://máquina:puerto/",
+          "does": "pide solo las cabeceras de la respuesta"
+        },
+        {
+          "cmd": "nc máquina puerto",
+          "does": "enseña el cartel de bienvenida de un servicio"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "La pegatina la tapé sin querer con una de «frágil». Lo que sí recuerdo es que en la caja ponía EtiquetaJet en letras grandes."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El panel viene activado de fábrica y manda sus datos en cada respuesta, también el número de serie. No van en la página que se ve, sino en las cabeceras. Nunca lo desactivé porque no sabía ni que lo hacía."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Una carta lleva remite y matasellos aunque nadie los lea: quién la envía, desde dónde y cuándo. Las respuestas web llevan lo mismo por fuera del contenido. En cualquier web conviene mirar el sobre además de la carta."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Primero localiza el puerto: escanea la impresora pidiendo versiones y busca la línea cuyo servicio es http. Después pide solo las cabeceras de ese puerto con curl y la opción de la i mayúscula. Lee todas las líneas: el dato va en una de ellas."
+        }
+      ],
+      "debrief": "La impresora decía su fabricante, su modelo, la versión de su programa y su número de serie a cualquiera de la red que preguntase. Tú lo has usado para una garantía. Es la misma información que usaría alguien para buscar fallos conocidos de ese modelo.",
+      "everyday": "Tu router, tu tele y tu impresora se presentan igual. Y muchas webs anuncian en sus cabeceras qué programa y versión usan. En la Temporada 1 lo viste de pasada en la pestaña Red; aquí está sin navegador.",
+      "red": "Con el programa y la versión exactos, un atacante busca en catálogos públicos qué fallos conocidos tiene esa versión. Un aparato sin actualizar desde hace tres años casi siempre tiene alguno.",
+      "blue": "Se reduce lo que los servicios cuentan de sí mismos y, sobre todo, se actualizan. Ocultar la versión de un programa viejo retrasa al atacante unos minutos; actualizarlo le cierra la puerta.",
+      "closing": "Mara (colgando el teléfono con el fabricante): Serie dictada. Dice que hay una actualización pendiente desde 2023 y con eso deja de atascarse. No había que comprar máquina nueva. Lo apunto para Arturo.\nLara (girando la hoja del cuaderno): Ya tenemos mapa de puertas. Ahora toca lo incómodo: comprobar cuáles se abren sin llave."
+    }
+  ],
+  "actEnding": {
+    "title": "Acto III completado · El mapa de la red",
+    "scene": [
+      "Lara ha pegado un folio en la pared del obrador con cinco cajas dibujadas a boli: router, web, almacén, etiquetas, fotos. Al lado de cada una, sus puertos.",
+      "Mara: ¿Y esto antes no lo teníamos?",
+      "Nico: Lo tenía yo en la cabeza.",
+      "Mara: Pues tu cabeza no estaba aquí cuando se fue la luz.",
+      "Esa tarde llama Arturo. No sabe nada de la actualización, pero se ofrece a traer una impresora de sustitución mientras se instala.",
+      "Mara: Tráela. Eso sí me sirve, y te lo agradezco."
+    ],
+    "learned": [
+      "Saber tu dirección y tu puerta de enlace",
+      "Descubrir qué máquinas responden y compararlas con el inventario",
+      "Entender quién traduce los nombres a direcciones",
+      "Escanear todos los puertos, no solo los habituales",
+      "Preguntar a un servicio quién es y en qué versión"
+    ],
+    "next": "El mapa dice qué puertas existen. El último acto comprueba cuáles se abren sin llave, o con la llave que venía en la caja."
+  }
+}

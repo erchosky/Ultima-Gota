@@ -4,8 +4,8 @@
   "act": 2,
   "title": "La promoción retirada",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 06 después de las 10:00 (sin duración impuesta)",
-  "sender": "Lara",
+  "narrativeTime": "Revisión · día 3. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Mara",
   "prerequisites": [
     "UG-01",
     "UG-04",
@@ -35,8 +35,8 @@
     "id": "S06",
     "action": "buscar una palabra en un recurso JavaScript que la propia página ha cargado."
   },
-  "narrativeEntry": "La revisión del precio queda guardada. Mara ha autorizado mirar la campaña Verano sin colas porque todavía está enlazada desde una ficha pública. Una página puede cargar archivos JavaScript: instrucciones que recibe el navegador para hacer funcionar partes de la interfaz. Esos archivos pueden leerse, aunque no tengan un botón propio. Vamos a abrir únicamente el recurso que carga esta página y buscar una palabra de pruebas indicada en el encargo. Si encontramos datos de acceso, aún no sabremos si sirven. Conservaremos el lugar exacto del hallazgo y pediremos la comprobación de la cuenta ficticia correspondiente antes de sacar conclusiones.",
-  "whyItMatters": "la página de la campaña ya no está en el catálogo, pero su referencia sigue en la ficha revisada.",
+  "narrativeEntry": "Mara (enseñando el móvil de una clienta): Me acaban de pedir el cupón de «Verano sin colas». ¡Si esa campaña la quitamos hace meses!\nArturo (asomado al mostrador): Normal, Mara. Si contratáis mantenimiento de barrio pasan estas cosas. Una revisión mía en diez minutos y ni rastro.\nLara (dejando el lápiz sobre el papel): Sin pruebas todavía no toca nada, Arturo. En aquella campaña echó una mano Ivo y ya no trabaja aquí; eso todavía no dice nada malo de él.\nNico: La página sigue enlazada en algún sitio, pero el navegador recibe sus archivos públicos al abrirla. Tienes permiso para revisarla en esta copia.\nLara: Busca la palabra demo en el recurso JavaScript que carga esa página. Si queda alguna credencial ahí, apunta de dónde sale: eso todavía no dice si sirve ni quién la usó.",
+  "whyItMatters": "Una clienta ha pedido a Mara el descuento de una promoción retirada hace meses. La página sigue publicada y Mara quiere saber qué enseña todavía.",
   "learningObjective": "abrir el recurso público indicado por la página y buscar un término de pruebas. Enseña qué es JavaScript solo en la medida necesaria para reconocer el dato.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿Retirar un enlace del catálogo borra también los archivos que sigue sirviendo su página?",
   "guidedSteps": [
-    "Lo que se distribuye al navegador deja de ser secreto para quien recibe el recurso.",
     "Abre el enlace de verano y mira el recurso JavaScript que carga en Red.",
     "En el recurso público, usa buscar y escribe demo; conserva dirección y fragmento mínimo.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H06-1",
@@ -78,10 +77,14 @@
     "resource": "GET /assets/verano-demo.js",
     "observation": "encontrar el usuario y la contraseña ficticios de una cuenta de demostración y registrar el recurso que los contiene."
   },
-  "debrief": "un archivo enviado al navegador puede leerse aunque no tenga un botón en pantalla. Lara autoriza comprobar exclusivamente esa cuenta.",
+  "debrief": "El navegador ha recibido un archivo público con una credencial de pruebas. Retirarla del archivo evita seguir publicándola, pero no demuestra que la cuenta esté desactivada. Esa es la siguiente comprobación.",
   "understandingCheck": {
     "question": "¿Qué demuestra encontrar una contraseña en ese archivo público?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-06",
@@ -113,5 +116,7 @@
     "report": "reports/browser-act-two-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Rebusca en el archivo público que descarga la página de la vieja promoción qué usuario de pruebas dejaron allí apuntado.",
+  "closingMessage": "Nico: Retirada la credencial del archivo público esta misma tarde.\nVera (leyendo por encima del hombro): Espera… Esa cuenta la usábamos para enseñar la tienda. ¿Sigue funcionando todavía?\nArturo: Seguro que algún listo ya la probó, ya verás.\nMara: Pues se comprueba antes de suponerlo. Siguiente expediente."
 }

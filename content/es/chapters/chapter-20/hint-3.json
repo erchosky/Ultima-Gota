@@ -2,5 +2,6 @@
   "id": "H20-3",
   "level": 3,
   "type": "action",
-  "text": "Guarda la muestra y carga el producto como el segundo usuario."
+  "text": "Cierra sesión de Alba, entra como Bruno en «Reseñas» y abre el listado/ficha donde aparece esa reseña.",
+  "who": "Nico"
 }

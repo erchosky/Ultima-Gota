@@ -4,7 +4,7 @@
   "act": 1,
   "title": "La ficha equivocada",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 01 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 1. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Sam",
   "prerequisites": [],
   "reusedSkills": [],
@@ -12,7 +12,7 @@
     "id": "S01",
     "action": "reconocer y modificar un parámetro `id` en una dirección."
   },
-  "narrativeEntry": "Hola. Tengo que mandar a una clienta la ficha de Pera del huerto, pero mi enlace abre Naranja de barrio. Antes de tocar nada, mira la parte superior del navegador: allí está la dirección de la página. Lara me ha explicado que el número que sigue a id identifica el producto que pedimos. Trabajamos en una copia de la tienda y estas fichas son públicas. No hace falta entrar en una cuenta. Quiero que encuentres la pera conservando el resto de la dirección y me cuentes qué producto había antes y cuál aparece después. Te dejo las referencias conocidas: naranja, 1; pera, 2.",
+  "narrativeEntry": "Sam (con el teléfono contra el pecho): ¿Alguien que entienda la web? Tengo una clienta esperando la ficha de Pera del huerto y mi enlace abre Naranja de barrio.\nMara: Pues mándale la de la pera.\nSam: Qué buena idea, jefa. No se me había ocurrido. En mi lista, naranja es el 1 y pera el 2, pero el enlace bueno no lo tengo.\nLara: Ahí tienes tu primer encargo. Te acompaño a mirar la dirección; son fichas públicas, no necesitas una cuenta.",
   "whyItMatters": "Sam ha recibido un enlace al zumo de pera que abre el de naranja. Necesita enviar a un cliente la ficha correcta.",
   "learningObjective": "abrir una ficha, localizar el identificador y cambiarlo por el de otro producto conocido. Enseña dónde escribir la dirección y qué parte conservar.",
   "scenarioVersion": 1,
@@ -25,10 +25,9 @@
   ],
   "predictionQuestion": "Si cambias solo id=1 por id=2, ¿qué ficha esperas recibir?",
   "guidedSteps": [
-    "Una dirección puede contener un número que selecciona un producto. Cambiarlo no altera el producto guardado.",
     "Mira la barra de direcciones de la pestaña de la tienda, después de producto?.",
     "Localiza id=1 y compara ese número con la lista de Sam.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y el equipo para confirmar lo que acabas de probar con un clic."
   ],
   "hintIds": [
     "H01-1",
@@ -55,10 +54,14 @@
     "resource": "GET /api/products?id=2",
     "observation": "la petición solicita el segundo producto y la ficha muestra su identidad. Cambiar únicamente un texto visible no cuenta."
   },
-  "debrief": "identificar productos por número es un funcionamiento normal. Sam entrega una lista de referencias; una presenta un precio extraño.",
+  "debrief": "Has comprobado que el identificador de la dirección selecciona una ficha pública. Eso no demuestra un fallo de permisos.",
   "understandingCheck": {
     "question": "¿Consultar otra ficha pública demuestra por sí solo un fallo de permisos?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "El parámetro no es solo decorativo. Compara qué ficha devolvió el servidor después de cambiarlo.",
+      "Consultar otra ficha pública no permite deducir quién es su propietario ni que hubiera un acceso privado."
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-01",
@@ -88,5 +91,7 @@
     "report": "reports/browser-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "closingMessage": "Sam (levantando una botella de pera hacia la luz): «Pera del huerto». Ese era. Ya le mando la ficha a la clienta antes de que compre en otro sitio y vuelvo con mis cajas.\nArturo (asomando con un maletín y una caja de tarjetas): ¿Ya tenéis líos con la web? Por noventa euros de alta os paso el Pack Comercio Seguro y os la dejo niquelada.\nMara (cerrando el cajón del mostrador): Ya tenemos quien nos la revise, Arturo. Gracias.\nVera (mirando otra vez el móvil): ¡Mara! Que la clienta del segundo vuelve a preguntar si la pera cuesta 2,10 € o 2,40 €.",
+  "studentObjective": "Ayuda a Sam a encontrar la ficha correcta de «Pera del huerto» para la clienta que espera."
 }

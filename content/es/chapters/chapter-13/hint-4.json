@@ -2,5 +2,6 @@
   "id": "H13-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "En la copia vulnerable, registra soporte denegado a demo.pera. Añade supportAccess:true a PATCH /api/profile y vuelve a /api/support/summary. Comprueba permiso persistido y acceso real."
+  "text": "Guía paso a paso: como demo.pera comprueba /api/support/summary (denegado), envía PATCH /api/profile añadiendo \"supportAccess\":true, y repite /api/support/summary y /api/me (permitido).",
+  "who": "Lara"
 }

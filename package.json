@@ -1,15 +1,15 @@
 {
   "name": "ultima-gota",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18 <23"
+    "node": ">=24"
   },
   "scripts": {
-    "build": "vite build --config vite.classroom.config.ts && vite build --config vite.storefront.config.ts",
+    "build": "npm run check:content && vite build --config vite.classroom.config.ts && vite build --config vite.storefront.config.ts",
     "typecheck": "tsc --noEmit",
-    "start": "tsx scripts/start.ts",
+    "start": "node scripts/start-local.mjs",
     "dev": "npm run build && npm start",
     "test:integration": "tsx --test tests/scenario-validation/*.test.ts",
     "test:browser": "tsx tests/learning-flows/act-one.ts",
@@ -17,22 +17,33 @@
     "test:browser:act-two": "tsx tests/learning-flows/act-two.ts",
     "test:browser:all": "npm run test:browser && npm run test:browser:act-two && npm run test:browser:act-three && npm run test:browser:act-four",
     "test:browser:act-three": "tsx tests/learning-flows/act-three.ts",
-    "test:browser:act-four": "tsx tests/learning-flows/act-four.ts"
+    "test:browser:act-four": "tsx tests/learning-flows/act-four.ts",
+    "jugar": "node scripts/jugar.mjs",
+    "test:experience": "tsx tests/learning-flows/experience.ts",
+    "test:revision": "tsx tests/learning-flows/revision-actos.ts",
+    "check:content": "tsx scripts/check-student-content.ts",
+    "test:professor": "tsx tests/learning-flows/professor.ts",
+    "test:performance": "tsx tests/learning-flows/performance.ts",
+    "measure:performance": "tsx scripts/measure-performance.ts",
+    "test:consolidation": "tsx tests/learning-flows/consolidation.ts",
+    "test:barrio": "tsx tests/learning-flows/barrio.ts",
+    "test:seasons": "tsx tests/learning-flows/seasons.ts && tsx tests/learning-flows/portal-effects.ts && tsx tests/learning-flows/season-five.ts && tsx tests/learning-flows/season-six.ts",
+    "prepare:docker": "node scripts/preparar-docker.mjs"
   },
   "dependencies": {
     "express": "5.3.0",
-    "playwright": "1.64.1",
+    "playwright": "1.65.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsx": "4.23.15"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.11.1",
+    "@axe-core/playwright": "4.14.0",
     "@types/express": "5.0.6",
-    "@types/node": "22.20.5",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "typescript": "5.9.3",
-    "vite": "8.3.5"
+    "vite": "8.3.8"
   }
 }

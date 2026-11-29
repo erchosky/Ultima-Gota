@@ -2,5 +2,6 @@
   "id": "H03-3",
   "level": 3,
   "type": "action",
-  "text": "Compara id, name y priceCents con el título y el precio de la ficha."
+  "text": "Compara tres cifras de la pera: los 210 céntimos de mi hoja escrita a mano, el priceCents que responde el servidor y lo que sale en grande en la ficha.",
+  "who": "Sam"
 }

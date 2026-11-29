@@ -2,5 +2,6 @@
   "id": "H13-1",
   "level": 1,
   "type": "concept",
-  "text": "El servidor debe distinguir preferencias y capacidades internas."
+  "text": "El servidor tiene que separar qué puede editar un cliente (su aviso) de qué permisos internos le pertenecen solo al equipo.",
+  "who": "Mara"
 }

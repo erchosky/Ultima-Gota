@@ -4,7 +4,7 @@
   "act": 3,
   "title": "Repetir sin volver a empezar",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 11 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 5. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Nico",
   "prerequisites": [
     "UG-02",
@@ -28,7 +28,7 @@
     "id": "S11",
     "action": "reenviar una petición real sin cambios desde la mesa del navegador."
   },
-  "narrativeEntry": "Tu prueba del pedido ajeno permite localizar el control que falta. Para comparar versiones necesito repetir la misma petición sin volver a navegar por todas las pantallas. Hemos preparado una mesa que envía consultas reales desde el navegador y permite reenviar la última sin cambios. Conserva la sesión de Alba y comprueba que la dirección y el método siguen iguales. Cada ejecución tendrá una referencia nueva, aunque consulte el mismo objeto. Esa diferencia nos ayuda a distinguir una prueba repetida de una captura antigua. También puedes observar las dos filas en Red. La respuesta puede parecer idéntica; lo importante es que el servidor reciba otra consulta equivalente.",
+  "narrativeEntry": "Nico (con dos cafés fríos en la mesa): Llevo veinte minutos abriendo pestañas y volviendo a entrar cada vez que toco el permiso de pedidos. Me voy a volver loco.\nSam: ¿Y no tienes un botón de «repite lo de antes» como en la radio del almacén?\nNico (señalando la Mesa de peticiones): Justo eso vamos a usar ahora. Entra como Alba, lanza GET /api/orders?id=204 desde la Mesa y reenvíala sin cambiar método ni dirección.\nLara: Necesitamos dos referencias nuevas de dos envíos equivalentes, aunque la respuesta parezca igual, para repetir observaciones en un segundo.",
   "whyItMatters": "Nico necesita una reproducción exacta del acceso indebido para localizar el fallo.",
   "learningObjective": "Repetir una consulta con la misma sesión y contrastar dos referencias nuevas; la mesa es el mecanismo probado sin consola.",
   "scenarioVersion": 1,
@@ -41,10 +41,9 @@
   ],
   "predictionQuestion": "¿Reenviar sin cambios produce otra petición o solo vuelve a enseñar la respuesta guardada?",
   "guidedSteps": [
-    "Mismo contenido no significa mismo evento.",
     "Abre la Mesa de peticiones como Alba y selecciona GET /api/orders?id=204.",
     "Envía la consulta y pulsa Reenviar última sin cambios. Compara referencias, método y dirección.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y el equipo para confirmar lo que acabas de probar con un clic."
   ],
   "hintIds": [
     "H11-1",
@@ -71,10 +70,14 @@
     "resource": "GET /api/orders?id=204",
     "observation": "el servidor recibe una segunda petición equivalente, con un identificador de prueba distinto y la misma sesión."
   },
-  "debrief": "una petición puede repetirse fuera del botón que la originó. Nico entrega un caso autorizado de actualización de perfil.",
+  "debrief": "Las dos referencias corresponden a envíos distintos con el mismo recurso y la misma sesión. Reenviar una petición no demuestra por sí solo una vulnerabilidad; permite repetir una observación y aislar qué cambia.",
   "understandingCheck": {
     "question": "¿Por qué conservamos dos referencias distintas?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-11",
@@ -106,5 +109,7 @@
     "report": "reports/browser-act-three-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Reenvía dos veces seguidas la consulta del pedido desde la Mesa de peticiones para darle a Nico una reproducción rápida en un segundo.",
+  "closingMessage": "Nico (levantando los brazos): ¡Dos consultas, dos referencias sin dar veinte rodeos! Esto sí me ahorra media mañana.\nArturo: Bueno, reenviar cualquiera… lo difícil es tocar luego el servidor.\nNico: Y ahora veremos qué pasa cuando le cambias solo un campo por dentro al sobre."
 }

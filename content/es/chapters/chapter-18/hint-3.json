@@ -2,5 +2,6 @@
   "id": "H18-3",
   "level": 3,
   "type": "action",
-  "text": "Cambia la marca y localiza el elemento cuyo contenido varía."
+  "text": "Abre también el archivo de código público que acompaña a esa página y mira qué función lee la URL y en qué propiedad del DOM lo mete.",
+  "who": "Nico"
 }
