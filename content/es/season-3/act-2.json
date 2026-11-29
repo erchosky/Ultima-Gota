@@ -1,0 +1,469 @@
+{
+  "act": {
+    "number": 2,
+    "title": "El cupón del grupo del cole",
+    "intro": "Vera pasó el cupón PRIMERBRINDIS a un grupo de WhatsApp de madres y padres «para animar». Esta mañana hay pedidos que no cuadran. Aquí no hay comillas ni consultas rotas: el portal hace exactamente lo que se le pide. El problema es lo que se deja pedir."
+  },
+  "levels": [
+    {
+      "id": 6,
+      "title": "Un cupón de un solo uso",
+      "sender": "Vera",
+      "start": "/catalogo",
+      "brief": "Vera (enseñando el mensaje de WhatsApp): Pasé el código PRIMERBRINDIS al grupo del cole para animar el primer pedido: diez por ciento de descuento, una vez por cuenta y mínimo de veinte euros.\nMara (mirando la lista de cobros): Pues están entrando pedidos con más descuento del prometido.\nVera (preocupada): Mara no quiere quitar la promoción; necesita saber qué acepta el portal y conservar el uso real que prometimos.",
+      "mission": "Comprueba el cupón repetido en un pedido y conserva un único descuento legítimo.",
+      "concept": {
+        "title": "Fallos de lógica de negocio",
+        "text": "No todos los fallos son técnicos. A veces el programa funciona sin errores y aun así permite algo que el negocio nunca quiso: usar dos veces un descuento, pedir cantidades absurdas, saltarse un paso. Ninguna herramienta los encuentra sola, porque para verlos hay que saber cuál era la regla.",
+        "analogy": "Es el vale de «un café gratis» que el camarero no se queda al cobrarte. El vale es auténtico y la caja funciona; lo que falla es que nadie comprueba que ya se usó."
+      },
+      "tools": [
+        {
+          "cmd": "Catálogo y Cesta",
+          "does": "añade zumos, mira el total y aplica el cupón"
+        },
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "Reiniciar el portal",
+          "does": "vacía la cesta y deja el portal como al principio"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Vera · lo que pasó",
+          "text": "La regla la escribí yo en el mensaje: «un uso por bar, pedidos de más de veinte euros». El portal sí comprueba lo de los veinte euros, que lo probé. Lo de «un uso» no sé quién lo comprueba."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Al aplicar el cupón, el portal mira que el código exista y que el pedido llegue a veinte euros, y resta el diez por ciento. No apunté en ningún sitio que ese pedido ya lo llevaba aplicado. Si llega otra vez la misma petición, vuelve a restar."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En el aparcamiento de un hospital, el tique de «primera hora gratis» se valida en una máquina. Si la máquina no marca el tique como usado, cada pasada regala otra hora. La regla existía; no estaba escrita donde se aplica."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Llena la cesta hasta pasar de veinte euros y aplica el cupón una vez: fíjate en el total. Sin tocar nada más, vuelve a aplicar el mismo cupón y mira si el total cambia otra vez. Luego termina el pedido entero, pago incluido, hasta la confirmación."
+        }
+      ],
+      "debrief": "El cupón se aplicaba cada vez que llegaba la petición. La regla «un solo uso» estaba en el mensaje de Vera y en la cabeza de todos, pero no en el programa. Quien pulsó varias veces por impaciencia lo descubrió sin querer.",
+      "everyday": "Códigos de descuento que se acumulan, puntos que se canjean dos veces, «primer mes gratis» repetido con el mismo correo: las tiendas online pierden dinero así todas las semanas, casi siempre con clientes normales.",
+      "red": "Un atacante lee las condiciones de una promoción como una lista de cosas que comprobar: ¿de verdad es un solo uso?, ¿de verdad hay un mínimo?, ¿de verdad caduca? Cada regla sin comprobación es dinero.",
+      "blue": "Cada regla de negocio se comprueba en el servidor, en el mismo momento en que se aplica, y deja apuntado que se aplicó. Y contabilidad necesita alarmas para lo que no cuadra, como la que te ha dado el código.",
+      "closing": "Vera (mirando el informe): O sea, que no era el móvil lento. Bueno, el móvil iba lento, pero además el cupón se dejaba repetir.\nMara (contando líneas): ¿Cuántos pedidos así tenemos?\nVera (leyendo): Once. Uno del bar de la plaza; su dueño dice que el truco se lo comentó Arturo, el comercial que pasa por allí.\nLara (subrayando en la libreta): Eso es lo que dice el dueño. Lo apunto como dicho, no como probado.\nMara (cerrando la caja): Los once se respetan, que el error era nuestro. Y se arregla hoy.",
+      "fix": {
+        "question": "¿Dónde tiene que estar la regla «un solo uso»?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para los cupones.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "En el servidor: al aplicar el cupón, comprobar y apuntar que ese pedido y esa cuenta ya lo han usado.",
+            "ok": true,
+            "why": "La regla se aplica donde se decide el precio, y deja rastro. Así vale igual para el impaciente, para el curioso y para el que va a pillar."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Cajas en negativo",
+      "sender": "Sam",
+      "start": "/catalogo",
+      "brief": "Me acaba de llegar un pedido de menos cinco botellas. No sé preparar menos cinco de nada. En el formulario solo salen cantidades normales. Comprueba qué queda guardado cuando la petición llega con otra cantidad y deja que podamos seguir preparando un pedido corriente.",
+      "mission": "Prueba una cantidad fuera del desplegable y protege el pedido sin impedir una cantidad normal.",
+      "concept": {
+        "title": "Lo que el formulario limita y lo que el servidor acepta",
+        "text": "Un desplegable, un campo numérico o un botón desactivado son ayudas para quien usa la web con normalidad. No son un control: el navegador es de quien lo maneja, y la petición que sale de él se puede escribir a mano con cualquier valor. El único sitio donde un límite es de verdad un límite es el servidor.",
+        "analogy": "El cartel de «máximo dos unidades por cliente» en una estantería no impide nada. Lo impide la cajera cuando cuenta lo que llevas en el carro."
+      },
+      "anatomy": {
+        "caption": "Así es la petición que envía el formulario",
+        "parts": [
+          [
+            "POST /cesta/anadir",
+            "qué se pide y a dónde"
+          ],
+          [
+            "producto=5",
+            "qué zumo"
+          ],
+          [
+            "cantidad=2",
+            "cuántas botellas: el campo que el servidor no revisa"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Catálogo",
+          "does": "el formulario normal: solo deja elegir cantidades de la lista"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "Pestaña Mesa",
+          "does": "escribe o retoca una petición a mano y envíala"
+        },
+        {
+          "cmd": "Reiniciar el portal",
+          "does": "vacía la cesta"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que ve",
+          "text": "En el catálogo, donde pone «Botellas», a mí solo me deja elegir 1, 2, 5, 10, 12 o 20. No hay manera de poner otro número. Y aun así el pedido llegó con menos cinco."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La lista de cantidades la puse en la página y me pareció suficiente. Cuando llega la petición de añadir a la cesta, el servidor comprueba que el producto exista y multiplica cantidad por precio. No comprueba que la cantidad sea de las de la lista."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un formulario de papel, las casillas dicen «marque una». Nada impide marcar dos, o escribir al margen. Quien recibe el papel decide si lo acepta. En cualquier web, el formulario es el papel, y el que decide es el servidor."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Añade un zumo de forma normal y abre la pestaña Red: verás la petición que envió el formulario, con sus campos. Llévala a la Mesa, cambia solo el valor de la cantidad por un número negativo y envíala. Después añade lo que haga falta para poder terminar el pedido y confírmalo."
+        }
+      ],
+      "debrief": "Has enviado una cantidad que el formulario no ofrecía y el servidor la ha aceptado sin rechistar. El pedido salió en negativo: la tienda, en vez de cobrar, debía dinero. El desplegable nunca fue un control; era una comodidad.",
+      "everyday": "Cantidades negativas, de cero o con decimales han servido para vaciar monederos virtuales, conseguir reembolsos de compras que no existieron y bajar el total de una cesta mezclando líneas positivas y negativas.",
+      "red": "Ante cualquier formulario, quien ataca ignora la página y mira la petición. Prueba valores que la interfaz no deja: negativos, cero, enormes, textos donde va un número.",
+      "blue": "El servidor valida cada dato como si no existiera la página: tipo, rango y sentido. La validación del navegador se mantiene, pero solo como ayuda al usuario.",
+      "closing": "Sam (respirando hondo): Entonces no tengo que mandarle menos cinco cajas a nadie ni esperar que me traigan fruta.\nMara (seca): No, pero casi les pagamos por pedir.\nNico (abriendo el editor): Valido cantidades en el servidor ahora mismo.\nTere (levantando la ceja desde la puerta): Pregunta inocente de clienta: ¿el precio también viaja en esa petición?",
+      "fix": {
+        "question": "¿Qué comprobación faltaba?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para añadir botellas a la cesta.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Que el servidor rechace cualquier cantidad que no sea un entero entre 1 y 20.",
+            "ok": true,
+            "why": "Es el mismo límite que anunciaba la página, puesto donde de verdad se aplica. Si la petición no lo cumple, no hay línea de pedido."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "El precio lo pone el cliente",
+      "sender": "Tere",
+      "start": "/catalogo",
+      "brief": "Tere (señalando la red en el navegador): Le pregunté a Nico quién manda el precio y se quedó blanco: el navegador está enviando también el importe al añadir cada zumo.\nNico (admitiéndolo): Pensé en ahorrar una consulta a la base de datos.\nTere (divertida y seria a la vez): Hoy me habéis dado permiso para probarlo en esta copia; mi bar seguirá pagando su pedido de verdad. Comprueba si el portal se lo cree.",
+      "mission": "Contrasta el precio enviado con el que se cobra y consigue que mande el catálogo.",
+      "concept": {
+        "title": "Campos ocultos y datos que no debería enviar el cliente",
+        "text": "Un formulario puede llevar campos que la página no enseña. Están en el código, viajan en la petición y se pueden cambiar como cualquier otro. Si el servidor los usa para decidir algo importante, como un precio, lo está decidiendo el cliente. El servidor debe coger esos datos de su propia base de datos, nunca de lo que le envían.",
+        "analogy": "Es un restaurante donde el cliente lleva a la caja un papel con lo que ha tomado y lo que cuesta, escrito por él mismo. El camarero solo suma."
+      },
+      "anatomy": {
+        "caption": "Así es el formulario por dentro",
+        "parts": [
+          [
+            "producto=4",
+            "se ve en la página: qué zumo"
+          ],
+          [
+            "cantidad=1",
+            "se ve: cuántas botellas"
+          ],
+          [
+            "precio=290",
+            "campo oculto: céntimos que el servidor se cree"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Código",
+          "does": "el HTML que ha enviado el portal, incluido lo que la página no enseña"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "Pestaña Mesa",
+          "does": "escribe o retoca una petición a mano y envíala"
+        },
+        {
+          "cmd": "Catálogo",
+          "does": "cada zumo tiene su formulario de añadir"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que ve",
+          "text": "En el catálogo yo veo el nombre, el precio escrito al lado y el botón de añadir. No hay ninguna casilla de precio. Pero Nico dice que «va por debajo»."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Puse el precio en el formulario para no tener que volver a consultarlo al añadir a la cesta: así me ahorraba una consulta. El servidor coge ese número y lo usa tal cual. El precio bueno está en la base de datos, pero ahí no miro."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En el mercado, la etiqueta del peso la imprime la báscula del frutero, no el cliente. Si el cliente pudiera traer su propia etiqueta, la báscula sobraría. Cuando un dato decide dinero, hay que preguntarse quién lo escribe y quién lo comprueba."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Abre el catálogo y mira la pestaña Código: en cada formulario hay campos que no se ven, y uno de ellos lleva un importe en céntimos. Añade un zumo, busca esa petición en Red, llévala a la Mesa y cambia solo ese importe por uno más bajo. Mira la cesta y termina el pedido."
+        }
+      ],
+      "debrief": "El portal cobraba el precio que venía en la petición. Estaba en un campo oculto, y oculto solo significa que la página no lo pinta. El precio real estaba en la base de datos, pero el servidor no lo consultaba.",
+      "everyday": "Con este mismo fallo se han comprado billetes, entradas y electrónica por un céntimo en tiendas reales. Aparece mucho en webs hechas con prisa, donde se guarda en el formulario lo que da pereza volver a calcular.",
+      "red": "Quien revisa una tienda lee el código de cada formulario buscando campos ocultos: precios, descuentos, identificadores de usuario, roles. Todo lo que el servidor manda al cliente para que se lo devuelva es candidato.",
+      "blue": "El servidor calcula los importes con sus propios datos y usa de la petición solo lo que el cliente puede decidir de verdad: qué producto y cuántos. Lo demás, si llega, se ignora.",
+      "closing": "Tere (enseñando el recibo de prueba): Pues ya está: he comprado zumo de mango a un céntimo. Quiero mi céntimo de vuelta, que yo no quiero líos.\nNico (tecleando): Precio leído solo desde el servidor desde ya.\nJavi (asomándose con la PDA en la mano): Una cosita… hoy me ha salido para repartir un pedido que pone «sin pagar».",
+      "fix": {
+        "question": "¿Qué debe hacer el servidor con el precio que llega en la petición?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para añadir productos con precio a la cesta.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          },
+          {
+            "text": "Ignorarlo y tomar el precio de su base de datos a partir del producto.",
+            "ok": true,
+            "why": "El cliente dice qué quiere y cuánto. Lo que cuesta lo sabe la tienda. Así no hay nada que manipular."
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Sin pasar por caja",
+      "sender": "Javi",
+      "start": "/catalogo",
+      "brief": "Javi (señalando la PDA): Me salta un pedido listo para cargar, pero abajo pone pago pendiente. Yo no reparto zumo gratis sin orden.\nArturo (bromeando junto a la caja): ¡Hombre, promoción de barrio! Si no queréis líos con pasarelas, os instalo mi terminal con cuota fija mañana mismo.\nMara (mirándote firme): Primero averigua qué paso del portal aceptó confirmar sin pago de prueba; después corrígelo y comprueba que un pedido pagado sí pasa.",
+      "mission": "Comprueba si un pedido puede quedar confirmado para Javi sin haberse cobrado y corrígelo dejando pasar un pedido bien pagado.",
+      "concept": {
+        "title": "Pasos que se pueden saltar",
+        "text": "Comprar es una secuencia: hacer el pedido, pagar, confirmar. La página te lleva de la mano por ese orden, pero cada paso es una dirección distinta que el servidor atiende por separado. Si el último paso no comprueba que el anterior se completó, basta con pedirlo directamente.",
+        "analogy": "Es un edificio con la caja en la planta baja y el almacén en la primera. Si en el almacén nadie pide el tique, se puede subir por la escalera sin pasar por caja."
+      },
+      "anatomy": {
+        "caption": "Así son los pasos del pedido",
+        "parts": [
+          [
+            "POST /pedido/crear",
+            "paso 1: hacer el pedido"
+          ],
+          [
+            "POST /pedido/pagar",
+            "paso 2: pagar (hoy falla)"
+          ],
+          [
+            "POST /pedido/…",
+            "paso 3: sigue el mismo patrón"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Cesta",
+          "does": "haz el pedido y sigue hasta el pago"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "Pestaña Mesa",
+          "does": "escribe o retoca una petición a mano y envíala"
+        },
+        {
+          "cmd": "Pestaña Código",
+          "does": "el HTML que ha enviado el portal, incluido lo que la página no enseña"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Javi · lo que ve",
+          "text": "A mí en la PDA me llega lo que el portal marca como confirmado. El paso de pagar no lo veo. Hoy el pago estaba roto para todo el mundo, me lo dijo Vera, y aun así llegó uno."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El portal tiene tres pasos, cada uno con su dirección. La página de pago, cuando el pago sale bien, enseña el botón de confirmar. Di por hecho que nadie llegaría a «confirmar» sin haber visto ese botón, así que ahí no vuelvo a mirar si está pagado."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En algunas mutuas, la ventanilla 3 sella el papel que la ventanilla 2 debía haber revisado. Si en la 3 no miran si pasaste por la 2, la cola de la 2 es voluntaria. Un trámite por pasos solo es tan firme como el paso que menos pregunta."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Haz un pedido y llega hasta el pago: fallará. Fíjate en cómo se llaman las direcciones de cada paso; siguen un patrón, y la del último paso se puede deducir. Envía esa petición desde la Mesa, con el mismo método que usan los otros pasos."
+        }
+      ],
+      "debrief": "Has confirmado un pedido sin pagarlo pidiendo directamente el último paso. El portal enseñaba el botón de confirmar solo tras el pago, pero la dirección de confirmar atendía a cualquiera que la conociera.",
+      "everyday": "Trámites online donde se llega al justificante final sin haber adjuntado nada, reservas confirmadas sin señal, cursos «completados» abriendo el último tema: el mismo fallo en sitios muy distintos.",
+      "red": "Quien ataca dibuja el recorrido completo de una compra y prueba cada paso suelto, fuera de orden y repetido. Lo que la interfaz no ofrece es justo lo que más le interesa pedir.",
+      "blue": "Cada paso comprueba en el servidor el estado real del pedido antes de hacer nada: confirmar exige «pagado». El orden lo garantiza el servidor, no la navegación.",
+      "closing": "Javi (más tranquilo cargando la furgoneta): Al menos ya sé que quien paga sale a reparto y quien no, se queda en espera.\nMara (cerrando el cajón delante de Arturo): Ni pasarela nueva ni cuota fija: era validar el pago antes de confirmar.\nSam (llegando con dos albaranes idénticos): Oye, otro marrón: la última caja de Mezcla de verano se la he prometido a dos bares a la vez.",
+      "fix": {
+        "question": "¿Cómo se arregla el salto de pasos?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la confirmación de pedidos.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Haciendo que «confirmar» compruebe en el servidor que el pedido está pagado.",
+            "ok": true,
+            "why": "Cada paso verifica el estado del que depende. Da igual por dónde llegue la petición."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "title": "La última caja, dos veces",
+      "sender": "Sam",
+      "start": "/lote",
+      "brief": "Sam (con cara de apuro): Quedaba una caja de Mezcla de verano. Una sola. Se la prometimos a Tere y al bar nuevo casi en el mismo segundo.\nTere (sin enfadarse): Yo la pedí como siempre.\nSam (abriendo la prueba): Compruébame qué pasa primero cuando las reservas van de una en una y después cuando llegan juntas. Tengo que prometer esa caja a una sola persona.",
+      "mission": "Contrasta las reservas simultáneas y conserva una sola para la última caja.",
+      "concept": {
+        "title": "Condiciones de carrera",
+        "text": "Un servidor atiende a muchas personas a la vez. Si una operación se hace en dos pasos, «mirar si queda» y «descontar», entre el primero y el segundo puede colarse otra petición que también mira y también ve que queda. Las dos pasan. A eso se le llama condición de carrera, y no aparece nunca cuando se prueba de uno en uno.",
+        "analogy": "Es la última barra de pan y dos dependientes. Cada uno mira la cesta, ve una barra y le dice a su cliente «sí, queda». Los dos han dicho la verdad y falta un pan."
+      },
+      "anatomy": {
+        "caption": "Así se pisan dos peticiones",
+        "parts": [
+          [
+            "A: ¿queda caja? sí",
+            "la primera mira"
+          ],
+          [
+            "B: ¿queda caja? sí",
+            "la segunda mira antes de que la primera descuente"
+          ],
+          [
+            "A: resto una",
+            "quedan 0"
+          ],
+          [
+            "B: resto una",
+            "quedan −1: dos reservas, una caja"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Último lote",
+          "does": "la página de la reserva"
+        },
+        {
+          "cmd": "Pestaña Mesa",
+          "does": "escribe o retoca una petición a mano y envíala"
+        },
+        {
+          "cmd": "Enviar a la vez",
+          "does": "en la Mesa: manda la misma petición de 2 a 5 veces en el mismo instante"
+        },
+        {
+          "cmd": "Reiniciar el portal",
+          "does": "devuelve la caja al almacén para repetir la prueba"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que vio",
+          "text": "Las dos reservas tienen la misma hora, minuto y segundo. Ninguno de los dos bares hizo nada raro: los dos le dieron al botón cuando Vera avisó por el grupo de que quedaba una."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El portal hace dos cosas seguidas: lee cuántas cajas quedan y, si hay alguna, resta una. Lo probé reservando dos veces seguidas y la segunda fallaba, así que lo di por bueno. No se me ocurrió que dos peticiones pudieran estar a medias a la vez."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un teatro con dos taquillas y un solo plano en papel, cada taquillero mira el plano, ve la butaca libre y la vende. La tachan los dos, uno detrás de otro. Pasa en cualquier sitio donde «comprobar» y «apuntar» no son un solo gesto."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Primero hazlo despacio: reserva una vez desde la página y vuelve a intentarlo; la segunda debe fallar. Reinicia el portal para recuperar la caja. Ahora lleva la petición de reservar a la Mesa, elige enviarla dos veces a la vez y vuelve a mirar la página del lote."
+        }
+      ],
+      "debrief": "De una en una, el portal se comportaba bien. Con dos peticiones a la vez, las dos vieron que quedaba una caja antes de que ninguna la descontara. No es un fallo que se encuentre mirando una pantalla: hay que provocar la simultaneidad. En este portal de práctica, «a la vez» significa que todas las peticiones del envío se comprueban antes de que ninguna descuente: es el mismo orden de pasos que produce el fallo en un servidor real, repetido aquí siempre igual para que puedas estudiarlo.",
+      "everyday": "Entradas vendidas dos veces, la misma habitación reservada por dos familias, un saldo gastado dos veces pulsando «pagar» desde dos pestañas. Suele salir en campañas y rebajas, justo cuando hay más gente a la vez.",
+      "red": "Un atacante lanza muchas peticiones idénticas en el mismo instante contra cualquier cosa con un límite: un cupón, un saldo, existencias, un voto. Busca la ventana entre comprobar y apuntar.",
+      "blue": "Comprobar y descontar deben ser una sola operación indivisible: una actualización que solo resta si queda, una transacción o un bloqueo. Y se prueba con peticiones simultáneas, no solo de una en una.",
+      "closing": "Sam (respirando por fin): Entonces no fue despiste mío. Pero sigo teniendo una caja y dos bares esperando.\nTere (haciendo un gesto con la mano): Dásela al de la plaza, que lleva menos tiempo y hay que cuidarlo. A mí apúntame la primera del año que viene.\nMara (sonriendo): Tere, eres mejor clienta de lo que nos merecemos.",
+      "fix": {
+        "question": "¿Cómo se evita aceptar dos reservas de una sola caja?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la reserva del último lote.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Haciendo que comprobar y descontar sean una única operación que solo tiene éxito si aún queda.",
+            "ok": true,
+            "why": "Por ejemplo, «resta una caja donde las cajas sean más de cero»: la base de datos garantiza que solo una petición lo consigue."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Acto II completado · El cupón del grupo del cole",
+    "scene": [
+      "Mara ha hecho cuentas en una servilleta: once pedidos con el cupón repetido, uno en negativo, un mango a un céntimo, un reparto sin cobrar y una caja prometida dos veces.",
+      "Mara: Ciento cuarenta euros. Barato para lo que hemos aprendido.",
+      "Vera: Lo del grupo del cole fue idea mía.",
+      "Mara: Y gracias a eso lo hemos visto con once pedidos y no con mil. No se te ocurra dejar de tener ideas.",
+      "Nico: Ningún fallo de estos daba error. El portal hacía lo que yo le escribí. Lo que no escribí fueron las reglas."
+    ],
+    "learned": [
+      "Buscar reglas de negocio que nadie comprueba",
+      "Distinguir lo que limita la página de lo que valida el servidor",
+      "Encontrar campos ocultos y datos que no debería decidir el cliente",
+      "Pedir un paso fuera de orden",
+      "Provocar una condición de carrera enviando peticiones a la vez"
+    ],
+    "next": "Las cuentas de la tienda ya cuadran. Faltan las otras cuentas: las de usuario. Tere ha olvidado su contraseña por tercera vez este mes y el enlace para recuperarla tiene un número que le suena demasiado."
+  }
+}

@@ -4,7 +4,7 @@
   "act": 4,
   "title": "El botón no es la regla",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 16 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 6. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Sam",
   "prerequisites": [
     "UG-11",
@@ -35,7 +35,7 @@
     "id": "S16",
     "action": "comprobar si una regla de entrada se valida también en el servidor."
   },
-  "narrativeEntry": "El formulario de pedido no me deja bajar de una unidad. Pensé que eso garantizaba la regla, pero ahora sé que el navegador envía una petición que puede modificarse. Necesito comprobar dónde se decide de verdad. Usaremos un pedido de práctica sin cobros y una cantidad que el formulario no admite. Después consultaremos lo guardado en el servidor. No cambies precio, producto ni cuenta; así podremos atribuir la diferencia al único campo que estamos investigando. Compara también una cantidad válida en la versión corregida. La regla que hemos acordado es sencilla: cantidades enteras entre una y veinte unidades.",
+  "narrativeEntry": "Sam (rascándose la gorra junto a las cajas): A ver si alguien me explica esto: el formulario solo deja pedir de una a veinte botellas. ¿Cómo narices me ha llegado un pedido de cero?\nArturo: Eso habrá sido que algún gracioso cerró el móvil a medias. Si el desplegable no deja poner cero, no se puede.\nNico: Salvo si alguien repite la petición por fuera cambiando la cantidad del cuerpo JSON…\nSam: Pues pruébamelo en la copia sin cobros: envía otra cantidad en quantity, consulta lo guardado y comprueba que la corregida sigue aceptando un pedido normal.",
   "whyItMatters": "Sam cree que la cantidad mínima está protegida porque el formulario no permite ciertos valores.",
   "learningObjective": "enviar en un pedido ficticio un valor que el formulario limita y verificar el resultado persistido. El escenario no realiza cobros.",
   "scenarioVersion": 1,
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿El mínimo del formulario obliga por sí solo al servidor a rechazar cero?",
   "guidedSteps": [
-    "Un control de pantalla puede evitarse reenviando la petición.",
     "Mira quantity en el cuerpo del pedido de práctica.",
     "Conserva producto y cuenta; varía únicamente la cantidad.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H16-1",
@@ -78,10 +77,14 @@
     "resource": "POST /api/practice/orders",
     "observation": "identificar aceptación indebida en la versión vulnerable y rechazo en la corregida, preservando una cantidad válida."
   },
-  "debrief": "los controles del formulario ayudan al usuario; la regla de negocio debe verificarse al recibir la petición. Un campo de descripción presenta un comportamiento distinto.",
+  "debrief": "El servidor guardó una cantidad fuera de la regla aunque el formulario la limitaba. La corrección valida enteros entre 1 y 20 al recibir la petición y conserva el último pedido válido cuando rechaza una entrada.",
   "understandingCheck": {
     "question": "¿Dónde debe aplicarse la regla de cantidad?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-16",
@@ -113,5 +116,7 @@
     "report": "reports/browser-act-four-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Envía un pedido de prueba de cero botellas saltándote el desplegable para demostrarle a Sam y a Arturo que el servidor se fía del formulario.",
+  "closingMessage": "Sam (asintiendo lento): Vamos, que el desplegable era un cartelito amable… y detrás del mostrador tragaban igual.\nNico: Ya hay alguien validando también detrás del mostrador, sin molestar a quien pide normal."
 }

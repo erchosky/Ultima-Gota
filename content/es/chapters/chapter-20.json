@@ -4,7 +4,7 @@
   "act": 4,
   "title": "La reseña que permaneció",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 20 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 6. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Vera",
   "prerequisites": [
     "UG-12",
@@ -42,7 +42,7 @@
     "id": "S20",
     "action": "comprobar si una entrada peligrosa se almacena y afecta a otra sesión de laboratorio."
   },
-  "narrativeEntry": "La reseña de pruebas sigue apareciendo después de recargar. Quiero saber si otra persona recibiría también su contenido, no solo quien la escribió. Disponemos de dos usuarios ficticios y una copia separada de la tienda. Guarda la muestra inocua que ya entiendes y abre la reseña desde la segunda sesión. El efecto seguirá limitado a la marca local de demostración. La mesa reproducirá la carga desde lo almacenado, sin reutilizar el navegador que envió el texto. Después probaremos la presentación corregida. Nada de esto demuestra que una reseña se utilizara durante el incidente; es una revisión nueva de una función relacionada.",
+  "narrativeEntry": "Vera: La broma de antes viajaba en un enlace. Pero las reseñas se quedan guardadas en el servidor… Si yo publico una con algo raro, ¿le salta mañana a otro cliente cuando abra la ficha?\nMara: Quiero comprobar eso hoy mismo antes de cerrar la primera semana.\nLara: Usa las dos cuentas ficticias: guarda la muestra como Alba y abre el producto como Bruno dentro del recuadro aislado. Comprueba también que en la versión corregida una reseña normal se ve intacta.",
   "whyItMatters": "Vera recibe una reseña de pruebas con contenido que se conserva al recargar.",
   "learningObjective": "guardar la reseña y abrirla con un segundo usuario ficticio. El efecto se limita a la marca de demostración.",
   "scenarioVersion": 1,
@@ -56,10 +56,9 @@
   ],
   "predictionQuestion": "¿Podría una entrada guardada afectar a una sesión que nunca la envió?",
   "guidedSteps": [
-    "Comprueba persistencia y recepción desde otra sesión.",
     "Revisa la reseña almacenada en la ficha del producto 2.",
     "Guarda la muestra y carga el producto como el segundo usuario.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H20-1",
@@ -86,10 +85,14 @@
     "resource": "POST /api/reviews; GET /api/reviews?productId=2",
     "observation": "la ejecución se reproduce al cargar el contenido almacenado en la otra sesión y desaparece con la corrección adecuada."
   },
-  "debrief": "comparar el origen del dato en los dos tipos de XSS, sin atribuirlos al incidente histórico. El equipo amplía la revisión al buscador del catálogo.",
+  "debrief": "Alba guardó una entrada y Bruno la recibió del servidor con otra sesión. La representación produjo la marca local; la propuesta conserva el texto sin ejecutarlo. Aquí el dato persiste, a diferencia del mensaje de la dirección. Ninguna de estas pruebas demuestra su uso durante el incidente.",
   "understandingCheck": {
     "question": "¿Qué cambia respecto al caso del mensaje de dirección?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-20",
@@ -121,5 +124,8 @@
     "report": "reports/browser-act-four-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Publica una reseña de prueba desde la cuenta de Alba y ábrela con la cuenta de Bruno para confirmar si el texto se queda guardado y afecta a otros clientes.",
+  "closingMessage": "Vera (cerrando el recuadro de pruebas): Con la versión corregida nuestra reseña normal se lee perfecta y no dispara nada al cliente siguiente.\nMara (mirando la entrada mientras apunta en la servilleta): Una semana entera de pruebas reales y un cuaderno lleno de datos y límites.\nArturo (pasando por la puerta con una caja bajo el brazo): Ya que acabáis hoy… os dejo arriba en la puerta este contapasos en depósito, sin cables raros ni compromiso, ¡nos vemos el lunes!\nLara (negando con una media sonrisa mientras cierra el turno): «Sin compromiso» dice… La semana que viene abrimos la trastienda y echamos un vistazo a todo lo que conectó por ahí dentro.",
+  "completionArtifactLabel": "Informe final de la Temporada 1"
 }

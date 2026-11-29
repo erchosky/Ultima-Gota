@@ -2,5 +2,6 @@
   "id": "H16-3",
   "level": 3,
   "type": "action",
-  "text": "Conserva producto y cuenta; varía únicamente la cantidad."
+  "text": "Manda en Mesa de peticiones un pedido con una cantidad fuera de lo normal (por ejemplo 0 o un negativo) y vuelve a leer el pedido 901.",
+  "who": "Nico"
 }

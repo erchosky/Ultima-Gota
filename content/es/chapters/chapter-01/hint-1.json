@@ -2,5 +2,6 @@
   "id": "H01-1",
   "level": 1,
   "type": "concept",
-  "text": "Una dirección puede contener un número que selecciona un producto. Cambiarlo no altera el producto guardado."
+  "text": "Cuando abres una ficha, la barra de arriba lleva un número que dice qué producto enseñar. Cambiarlo no toca lo guardado, solo cambia lo que pides.",
+  "who": "Lara"
 }

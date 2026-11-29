@@ -2,5 +2,6 @@
   "id": "H06-1",
   "level": 1,
   "type": "concept",
-  "text": "Lo que se distribuye al navegador deja de ser secreto para quien recibe el recurso."
+  "text": "Todo archivo JavaScript que la página descarga en tu navegador deja de ser privado: cualquiera que abra la web recibe esa copia.",
+  "who": "Lara"
 }

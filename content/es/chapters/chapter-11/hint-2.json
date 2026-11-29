@@ -2,5 +2,6 @@
   "id": "H11-2",
   "level": 2,
   "type": "zone",
-  "text": "Abre Mesa de peticiones como Alba; selecciona GET /api/orders?id=204."
+  "text": "Entra en «Mesa de peticiones» con la cuenta de Alba y elige la plantilla GET /api/orders?id=204.",
+  "who": "Alba"
 }

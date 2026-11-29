@@ -1,0 +1,6 @@
+[
+ {"id":"evidence","title":"Prueba concreta","anchors":["Sin referencia comprobable","Prueba relevante incompleta","Relaciona petición, identidad y resultado"]},
+ {"id":"reasoning","title":"Razonamiento","anchors":["Conclusión sin apoyo","Relación parcial con la prueba","Explica por qué la prueba sostiene la conclusión"]},
+ {"id":"limits","title":"Límites","anchors":["Confunde posibilidad e incidente","Reconoce algún límite","Distingue observación, hipótesis y lo que falta"]},
+ {"id":"transfer","title":"Aplicación independiente","anchors":["No aplica a otra situación","Necesita ayuda para el control nuevo","Elige y justifica un control nuevo pertinente"]}
+]

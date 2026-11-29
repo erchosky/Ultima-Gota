@@ -2,5 +2,6 @@
   "id": "H02-2",
   "level": 2,
   "type": "zone",
-  "text": "Abre Red en las herramientas de Firefox antes de recargar la ficha."
+  "text": "La clienta me vuelve a escribir ya. Abre F12 (o clic derecho → Inspeccionar), entra en Red y pulsa el botón de recargar la ficha de la pera.",
+  "who": "Vera"
 }

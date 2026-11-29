@@ -4,7 +4,7 @@
   "act": 1,
   "title": "Lo que llegó de verdad",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 03 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 1. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Nico",
   "prerequisites": [
     "UG-01",
@@ -28,7 +28,7 @@
     "id": "S03",
     "action": "localizar un campo concreto dentro de una respuesta JSON."
   },
-  "narrativeEntry": "Gracias por localizar la petición. Ahora necesito separar lo que envió la tienda de lo que dibujó la página. Al seleccionar esa fila verás una sección llamada Respuesta. Su contenido usa JSON: una forma de ordenar datos con nombres y valores. Por ejemplo, id identifica el producto y priceCents indica su precio en céntimos. Cien céntimos son un euro. No tienes que escribir código ni modificar nada. Busca el nombre, el identificador y el precio del producto 2. Después compara ese precio con la hoja de Sam y con la cifra que sigue apareciendo en la ficha. Conserva los tres valores con sus fuentes.",
+  "narrativeEntry": "Nico (con el casco de la bici en la mano): Antes de que nadie me culpe: yo guardé la pera a 210 céntimos, o sea 2,10 €.\nSam (enseñando su papel): Y mi hoja del lunes dice 2,10 €. Pero en pantalla sigue saliendo 2,40 €.\nArturo (dejando caer desde la puerta): A mí no me miréis… pero esto huele a que lo tocó aquel chico, Ivo, cuando se fue.\nMara (cortándole seca): Sin pruebas no acusas a nadie en mi tienda, Arturo. Compara lo que responde de verdad el servidor con la hoja de Sam y con lo que ves en pantalla.",
   "whyItMatters": "Nico necesita saber si el servidor envió el precio incorrecto o si la página está mostrando mal el dato.",
   "learningObjective": "leer la respuesta y encontrar `id`, nombre y precio. Presenta JSON como datos organizados, con un ejemplo pequeño y un glosario contextual.",
   "scenarioVersion": 1,
@@ -41,10 +41,9 @@
   ],
   "predictionQuestion": "¿El precio que ves en la ficha tiene que coincidir necesariamente con el recibido?",
   "guidedSteps": [
-    "Distingue el dato recibido de la forma de presentarlo; los céntimos necesitan conversión.",
     "En la petición del producto 2, abre Respuesta y localiza priceCents.",
     "Compara id, name y priceCents con el título y el precio de la ficha.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H03-1",
@@ -71,10 +70,14 @@
     "resource": "GET /api/products?id=2",
     "observation": "comparar el precio recibido con el visible y adjuntar la diferencia concreta. No basta con abrir cualquier respuesta."
   },
-  "debrief": "distinguir datos recibidos y presentación. La respuesta menciona una antigua campaña de verano.",
+  "debrief": "La respuesta coincide con la hoja de Sam y difiere de lo que muestra la página. La diferencia está en cómo se presenta el precio, no en el dato guardado.",
   "understandingCheck": {
-    "question": "¿En qué capa apunta la diferencia observada de 210 frente a 240 céntimos?",
-    "responseType": "structured-choice-with-explanation"
+    "question": "Si la respuesta del servidor coincide con la hoja y la pantalla muestra otro precio, ¿dónde apunta la diferencia?",
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Contrasta el dato recibido con la hoja antes de atribuir la diferencia al servidor.",
+      "Una diferencia de precio no identifica a quien la causó. Esa atribución necesitaría otras pruebas."
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-03",
@@ -106,5 +109,7 @@
     "report": "reports/browser-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "closingMessage": "Nico (respirando aliviado): ¡El servidor sí manda 210 céntimos! El error es solo cómo lo enseña la página.\nArturo (encogiéndose de hombros): Ya, ya… pues cambiadlo ahí encima en pantalla y arreando.\nSam (pensando en voz alta frente al teclado): Espera… ¿si edito el número ahí mismo con el botón derecho no se arregla ya?",
+  "studentObjective": "Compara el precio de la hoja de Sam, lo que envía de verdad el servidor y lo que pinta la web para demostrar dónde está el fallo de los 2,40 €."
 }

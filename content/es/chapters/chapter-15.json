@@ -4,7 +4,7 @@
   "act": 3,
   "title": "Corregido, pero comprobado",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 15 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 5. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Nico",
   "prerequisites": [
     "UG-10",
@@ -35,7 +35,7 @@
     "id": "S15",
     "action": "diseñar una pareja de pruebas: uso legítimo permitido y abuso denegado."
   },
-  "narrativeEntry": "He preparado dos cambios: limitar los campos del perfil y comprobar la propiedad de cada pedido. Que una prueba indebida deje de funcionar no basta si también rompemos lo que sí debe permitirse. Necesitamos parejas de comprobaciones. Alba debe seguir viendo el 203 y no el 204; demo.pera debe guardar una preferencia, pero no concederse soporte. La mesa mostrará claramente la versión de cada copia. Registra tanto el resultado permitido como el denegado, mirando contenido y estado. Si ambas parejas se comportan como esperamos, conservaremos estas correcciones en la continuidad de la tienda y practicaremos los fallos antiguos en copias identificadas.",
+  "narrativeEntry": "Nico (sacudiéndose las manos): He limitado los campos del perfil y puesto comprobación de dueño en los pedidos. ¿Cantamos victoria ya?\nArturo: Si compila y bloquea, firma el parte y seguimos con otra cosa.\nLara (negando con la cabeza): En esta tienda no firmamos «ya está» sin probar las dos caras.\nNico: Tiene razón. Compruébame en la copia corregida dos parejas: Alba ve el 203 y no el 204; la cuenta de pruebas cambia avisos y no se da soporte. Si esas cuatro cuadran, me quedo los arreglos.",
   "whyItMatters": "Nico limita los campos de perfil y aplica la comprobación de propiedad a los pedidos.",
   "learningObjective": "activar la versión corregida en la copia del caso y repetir ambas parejas de pruebas.",
   "scenarioVersion": 1,
@@ -50,10 +50,9 @@
   ],
   "predictionQuestion": "¿Bastaría con bloquear todas las consultas para considerar corregido el control de pedidos?",
   "guidedSteps": [
-    "Una corrección debe conservar el uso legítimo.",
     "Compara pedidos y perfil en las dos versiones de la mesa.",
     "Forma una pareja permitida/denegada por cada control.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y el equipo para confirmar lo que acabas de probar con un clic."
   ],
   "hintIds": [
     "H15-1",
@@ -80,10 +79,14 @@
     "resource": "GET /api/orders; PATCH /api/profile",
     "observation": "la cuenta conserva su función normal, no cambia capacidades internas y no consulta pedidos ajenos. Se verifican estado y contenido."
   },
-  "debrief": "la corrección entra en la continuidad del mundo. Un informe de productos trae una descripción con formato extraño.",
+  "debrief": "La propuesta conserva el pedido propio y la preferencia permitida, y rechaza el pedido ajeno y el cambio de capacidad interna. Las comprobaciones independientes han confirmado esas parejas y los controles quedan conservados para los siguientes casos.",
   "understandingCheck": {
     "question": "¿Por qué necesitamos la prueba positiva?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-15",
@@ -115,5 +118,7 @@
     "report": "reports/browser-act-three-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Comprueba por los dos lados la corrección de Nico: Alba abre su pedido sin colarse en el de Bruno, y el perfil guarda avisos sin conceder permisos internos.",
+  "closingMessage": "Mara: Alba ve lo suyo sin problemas y nadie lee lo ajeno. Esto sí es un arreglo comprobado.\nNico (guardando las actas en la carpeta): Quedan conservadas las cuatro pruebas: lo normal pasa y lo que sobra se frena.\nArturo (murmurando): Muy meticulosos todos, sí… ya veremos cuando apriete un pedido grande."
 }

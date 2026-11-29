@@ -4,7 +4,7 @@
   "act": 2,
   "title": "Cómo recuerda la tienda quién eres",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 08 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 3. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Lara",
   "prerequisites": [
     "UG-02",
@@ -28,8 +28,8 @@
     "id": "S08",
     "action": "localizar la cookie o mecanismo de sesión que usa esta implementación."
   },
-  "narrativeEntry": "Has abierto otra ficha y la tienda sigue recordando demo.pera. No has escrito la contraseña otra vez. La aplicación ha creado una sesión: una relación temporal que permite reconocer peticiones posteriores. En esta copia se identifica mediante una cookie, un pequeño dato que el navegador conserva y envía al host correspondiente. La cookie de sesión no es la contraseña. Vamos a observar cuándo aparece y cómo acompaña una consulta de perfil. Como está marcada HttpOnly, no intentaremos leerla desde código de la página. Usaremos Almacenamiento y las cabeceras de Red, sin copiar su valor completo a las notas.",
-  "whyItMatters": "el jugador abre otra ficha y la tienda continúa reconociendo la cuenta de pruebas.",
+  "narrativeEntry": "Sam (cargando cajas): A ver si lo entiendo: pongo la contraseña una vez por la mañana y luego abro pedidos toda la tarde. ¿El ordenador hace magia?\nArturo (de paso en el mostrador): Si funciona, ¿qué más da cómo lo recuerde? Menos preguntar y más vender zumos.\nLara (negando con la cabeza): No es magia ni capricho: al entrar te dan una pulsera y el navegador la enseña en cada pedido.\nNico (abriendo Almacenamiento): Mira qué cookie nueva aparece al entrar como usuario normal y si lleva el candado HttpOnly para que ningún script la lea.",
+  "whyItMatters": "Vera necesita distinguir el contexto de la copia de la sesión que reconoce una cuenta.",
   "learningObjective": "identificar su nombre, cuándo aparece y en qué peticiones se utiliza. Explica que una sesión no es la contraseña. Si se eligen cookies HttpOnly, enséñalas en la herramienta correcta; no prometas leerlas con JavaScript.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -41,10 +41,9 @@
   ],
   "predictionQuestion": "¿Tendrá el navegador la cookie de esta sesión antes de iniciar el acceso?",
   "guidedSteps": [
-    "Compara el estado anterior y posterior al acceso, sin confundir sesión y contraseña.",
     "Mira Cookies en Almacenamiento para el host de la tienda y Cabeceras en la petición de perfil.",
     "Anota nombre y atributos de la cookie y vincula la petición al usuario devuelto.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H08-1",
@@ -71,10 +70,14 @@
     "resource": "POST /api/login; GET /api/me",
     "observation": "comparar el estado anterior y posterior al acceso y vincularlo con la identidad del servidor."
   },
-  "debrief": "la sesión explica la continuidad entre páginas y prepara una comprobación de cierre de sesión.",
+  "debrief": "Has comparado el acceso antes y después de entrar y registrado el nombre y el atributo de la cookie que observaste. La sesión permite reconocer peticiones posteriores; no es la contraseña. Lo relevante es relacionar la aparición de esa cookie con el cambio de acceso, conservando la identidad de la consulta.",
   "understandingCheck": {
     "question": "¿Para qué sirve la cookie de sesión en este flujo?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-08",
@@ -106,5 +109,7 @@
     "report": "reports/browser-act-two-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Compara qué cambia antes y después de iniciar sesión y comprueba el nombre y la protección HttpOnly de la pulsera que recuerda tu cuenta.",
+  "closingMessage": "Sam (sonriendo): ¡Ah! La contraseña es para que te den la pulsera en la puerta.\nLara: Exacto. Y en cuanto te la dan, el navegador la enseña solo.\nNico: Ahora toca comprobar si al cerrar sesión rompen esa pulsera de verdad o solo esconden el cartel."
 }

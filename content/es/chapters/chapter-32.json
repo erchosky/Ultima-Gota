@@ -50,7 +50,7 @@
   "guidedSteps": [
     "El cliente puede proponer datos, pero el servidor decide el precio autorizado.",
     "Mira unitPriceCents en el pedido de práctica.",
-    "Conserva producto2 y cantidad2 al variar el precio.",
+    "Conserva producto 2 y cantidad 2 al variar el precio.",
     "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
   ],
   "hintIds": [

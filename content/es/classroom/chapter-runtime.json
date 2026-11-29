@@ -1,0 +1,600 @@
+{
+  "1": {
+    "validator": "act-one",
+    "evidenceSchema": "1",
+    "correction": null,
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "2": {
+    "validator": "act-one",
+    "evidenceSchema": "2",
+    "correction": null,
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": true,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "3": {
+    "validator": "act-one",
+    "evidenceSchema": "3",
+    "correction": null,
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": true,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "4": {
+    "validator": "act-one",
+    "evidenceSchema": "4",
+    "correction": null,
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": true,
+      "localEditNotice": true,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "5": {
+    "validator": "act-one",
+    "evidenceSchema": "5",
+    "correction": "act-one",
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": "product-scope",
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": true,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "6": {
+    "validator": "act-two",
+    "evidenceSchema": "6",
+    "correction": "act-two",
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "7": {
+    "validator": "act-two",
+    "evidenceSchema": "7",
+    "correction": "act-two",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": []
+  },
+  "8": {
+    "validator": "act-two",
+    "evidenceSchema": "8",
+    "correction": null,
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": []
+  },
+  "9": {
+    "validator": "act-two",
+    "evidenceSchema": "9",
+    "correction": null,
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": []
+  },
+  "10": {
+    "validator": "act-two",
+    "evidenceSchema": "10",
+    "correction": "act-two",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": "reverse-ownership",
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": true,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "Alba",
+      "Bruno"
+    ],
+    "aidedAccounts": []
+  },
+  "11": {
+    "validator": "act-three",
+    "evidenceSchema": "11",
+    "correction": null,
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "GET",
+        "path": "/api/orders?id=204",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders?id=203",
+        "body": ""
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": "Elige dos consultas reales para comparar sus referencias."
+    },
+    "accountNames": [
+      "Alba",
+      "Bruno"
+    ],
+    "aidedAccounts": [
+      "Alba",
+      "Bruno"
+    ]
+  },
+  "12": {
+    "validator": "act-three",
+    "evidenceSchema": "12",
+    "correction": null,
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "body": ""
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/profile",
+        "body": "{\"notificationPreference\":\"none\"}"
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": [
+      "demo.pera"
+    ]
+  },
+  "13": {
+    "validator": "act-three",
+    "evidenceSchema": "13",
+    "correction": "act-three",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "body": ""
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/profile",
+        "body": "{\"notificationPreference\":\"none\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/support/summary",
+        "body": ""
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": [
+      "demo.pera"
+    ]
+  },
+  "14": {
+    "validator": "act-three",
+    "evidenceSchema": "14",
+    "correction": "act-three",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "body": ""
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/profile",
+        "body": "{\"notificationPreference\":\"none\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/support/summary",
+        "body": ""
+      },
+      {
+        "method": "POST",
+        "path": "/api/integration/preview",
+        "body": "{\"reference\":\"CAT-6\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/products?id=999",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/support",
+        "body": ""
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "evidenceGroups": [
+      {
+        "id": "access",
+        "title": "Bloque 1 · Identidad y acceso",
+        "fields": [
+          "allowedStatus",
+          "anonymousStatus",
+          "forbiddenStatus"
+        ]
+      },
+      {
+        "id": "responses",
+        "title": "Bloque 2 · Recurso, formato y contenido",
+        "fields": [
+          "invalidStatus",
+          "missingStatus",
+          "legacyStatus",
+          "legacyMeaning",
+          "internalDetail"
+        ]
+      }
+    ],
+    "accountNames": [
+      "demo.pera",
+      "soporte.vera"
+    ],
+    "aidedAccounts": [
+      "demo.pera",
+      "soporte.vera"
+    ]
+  },
+  "15": {
+    "validator": "act-three",
+    "evidenceSchema": "15",
+    "correction": "act-three",
+    "accounts": true,
+    "comparison": true,
+    "requestTemplates": [
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "body": ""
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/profile",
+        "body": "{\"notificationPreference\":\"none\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/support/summary",
+        "body": ""
+      },
+      {
+        "method": "POST",
+        "path": "/api/integration/preview",
+        "body": "{\"reference\":\"CAT-6\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/products?id=999",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/api/legacy/support",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders?id=203",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders?id=204",
+        "body": ""
+      }
+    ],
+    "review": "preference-transfer",
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "Alba",
+      "Bruno",
+      "demo.pera",
+      "soporte.vera"
+    ],
+    "aidedAccounts": [
+      "Alba",
+      "Bruno",
+      "demo.pera",
+      "soporte.vera"
+    ]
+  },
+  "16": {
+    "validator": "act-four",
+    "evidenceSchema": "16",
+    "correction": "act-four",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "POST",
+        "path": "/api/practice/orders",
+        "body": "{\"productId\":2,\"quantity\":1}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/practice/orders?id=901",
+        "body": ""
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": [
+      "demo.pera"
+    ]
+  },
+  "17": {
+    "validator": "act-four",
+    "evidenceSchema": "17",
+    "correction": "act-four",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "PATCH",
+        "path": "/api/practice/descriptions",
+        "body": "{\"productId\":2,\"value\":\"<strong>PERA</strong>\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/practice/descriptions",
+        "body": ""
+      }
+    ],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "demo.pera"
+    ],
+    "aidedAccounts": [
+      "demo.pera"
+    ]
+  },
+  "18": {
+    "validator": "act-four",
+    "evidenceSchema": "18",
+    "correction": "act-four",
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": "javascript-bridge",
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "19": {
+    "validator": "act-four",
+    "evidenceSchema": "19",
+    "correction": "act-four",
+    "accounts": false,
+    "comparison": false,
+    "requestTemplates": [],
+    "review": null,
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": "Elige la petición que cargó tu muestra; no necesitas copiar su código."
+    },
+    "accountNames": [],
+    "aidedAccounts": []
+  },
+  "20": {
+    "validator": "act-four",
+    "evidenceSchema": "20",
+    "correction": "act-four",
+    "accounts": true,
+    "comparison": false,
+    "requestTemplates": [
+      {
+        "method": "POST",
+        "path": "/api/reviews",
+        "body": "{\"productId\":2,\"text\":\"Una reseña de prueba.\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/reviews?productId=2",
+        "body": ""
+      }
+    ],
+    "review": "plain-review",
+    "preparation": null,
+    "layout": {
+      "browserHelp": false,
+      "localEditNotice": false,
+      "pageApiGuide": false,
+      "priceDiff": false,
+      "evidenceIntro": ""
+    },
+    "accountNames": [
+      "Alba",
+      "Bruno"
+    ],
+    "aidedAccounts": [
+      "Alba",
+      "Bruno"
+    ]
+  }
+}

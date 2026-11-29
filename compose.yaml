@@ -9,6 +9,7 @@ services:
     environment:
       UG_BIND: 0.0.0.0
       UG_STORE_DATA: /data/store/store.sqlite
+      UG_EVALUATOR_STORE_ORIGIN: http://store:4311
     env_file: [.runtime/compose.env]
     volumes:
       - store_data:/data/store

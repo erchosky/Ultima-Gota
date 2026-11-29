@@ -3,7 +3,7 @@
   "solution": "En la copia vulnerable usa la muestra de imagen con onerror que establece data-demo en #marca. Pide reproducción aislada desde la URL; compara con textContent corregido. La muestra exacta y su explicación están en demonstrationPayload y payloadExplanation; sustituir el nonce por el del run.",
   "expectedTechnicalResult": "Evaluador limpio carga la entrada del run, observa ejecución de la marca ligada al nonce y la bloquea en corregida.",
   "understandingAnswer": "Aquí una entrada provoca ejecución de JavaScript y el navegador aislado reproduce ese recorrido.",
-  "feedbackOnIncorrect": "Aquí una entrada provoca ejecución de JavaScript y el navegador aislado reproduce ese recorrido. Vuelve a comparar las fuentes y repite la observación: Completa la muestra inocua explicada y conserva su URL de entrada.",
+  "feedbackOnIncorrect": "Revisa lo que demuestra la prueba y qué conclusión necesitaría otra comprobación. Puedes consultar una pista y volver a intentarlo.",
   "patch": "Destino textContent para mensaje; mantener entrada como texto.",
   "positiveTest": "Mensaje inocuo legible.",
   "negativeTest": "Muestra de ejecución no produce marca en corregida.",

@@ -2,5 +2,6 @@
   "id": "H17-3",
   "level": 3,
   "type": "action",
-  "text": "Envía el mismo marcador de formato a ambos."
+  "text": "Envía la marca de formato <strong>PERA</strong> en la ficha y compara el primer cuadro con el segundo usando el Inspector o la vista.",
+  "who": "Nico"
 }

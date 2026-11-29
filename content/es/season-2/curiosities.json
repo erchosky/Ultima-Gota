@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pendientes",
+    "title": "La lista de Nico",
+    "clue": "En una carpeta que se llama «publico» hay algo que no se ve a simple vista.",
+    "story": "Nico apunta sus pendientes donde le pilla. Entre ellos, quitar la cuenta demo.pera. Las prisas dejan rastro, y los rastros se leen."
+  },
+  {
+    "id": "botella",
+    "title": "Mensaje en una botella",
+    "clue": "En un archivo de configuración hay un comentario que parece ruido. Lo que aprendiste sobre codificar sirve dos veces seguidas.",
+    "story": "La primera botella se la vendieron a la vecina del tercero. Alguien quiso guardar el recuerdo y lo codificó dos veces. Dos capas de base64 protegen lo mismo que una: nada."
+  },
+  {
+    "id": "radio",
+    "title": "La radio de Sam",
+    "clue": "No todos los procesos del almacén son trabajo. Uno de ellos lee una lista.",
+    "story": "La línea de un proceso enseña con qué archivos trabaja. Seguir esas rutas es una forma muy real de descubrir cosas en una máquina."
+  },
+  {
+    "id": "cafetera",
+    "title": "Error 418",
+    "clue": "En el inventario de la red hay un aparato que no parece un servidor. Pídele su página igualmente, con cabeceras.",
+    "story": "El código 418, «soy una tetera», existe de verdad: nació como broma del 1 de abril de 1998 y se quedó en la lista de códigos HTTP."
+  },
+  {
+    "id": "cumple",
+    "title": "Lo que la impresora prefiere que no mires",
+    "clue": "Muchas webs tienen un archivo llamado robots.txt con las direcciones que piden a los buscadores no visitar. La impresora también.",
+    "story": "robots.txt no protege nada: es una lista pública de lo que el dueño preferiría que no miraras. Por eso quien explora una web empieza por ahí."
+  },
+  {
+    "id": "cancion",
+    "title": "El historial de Sam",
+    "clue": "Las terminales recuerdan lo que su dueño escribió. Cuando estés en la carpeta de otro usuario, mira también lo oculto.",
+    "story": "El archivo .bash_history guarda las órdenes escritas. A veces delata una contraseña tecleada por error en el sitio equivocado. Esta vez, solo una canción."
+  }
+]

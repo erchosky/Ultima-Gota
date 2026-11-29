@@ -11,3 +11,7 @@ playwright-report/
 test-results/
 .runtime/
 output/
+
+/.claude/launch.json
+/.playwright-cli/
+/reports/

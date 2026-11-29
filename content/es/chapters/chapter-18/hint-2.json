@@ -2,5 +2,6 @@
   "id": "H18-2",
   "level": 2,
   "type": "zone",
-  "text": "Mira el parámetro mensaje y el fragmento público del mensaje de campaña."
+  "text": "Abre «Mensaje de campaña» y sustituye MARCA-INICIAL en ?mensaje=... por la marca única de tu copia.",
+  "who": "Nico"
 }

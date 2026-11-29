@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tablon",
+    "title": "El tablón del barrio",
+    "clue": "Las webs suelen tener un archivo robots.txt con las direcciones que prefieren que los buscadores no visiten. El portal también.",
+    "story": "Nico montó un tablón de anuncios para los bares y luego se olvidó de enlazarlo. Tere vende un futbolín. robots.txt no esconde nada: es una lista pública de lo que el dueño preferiría que no miraras."
+  },
+  {
+    "id": "comentario",
+    "title": "Lo que Nico se dejó escrito",
+    "clue": "La portada dice una cosa en la página y algo más en su código. Los comentarios del HTML no se pintan, pero viajan.",
+    "story": "Los comentarios del código se envían a todos los visitantes. En webs reales han aparecido ahí contraseñas, direcciones internas y tareas pendientes como la de Nico."
+  },
+  {
+    "id": "cabecera",
+    "title": "Hecho con prisas",
+    "clue": "Cada respuesta del portal lleva cabeceras que la página no enseña. Una de ellas no es de las habituales.",
+    "story": "Las cabeceras de respuesta cuentan con qué está hecha una web. Casi nadie las mira, y por eso a veces alguien deja en ellas más de lo que debería."
+  },
+  {
+    "id": "humanos",
+    "title": "Quién hizo esto",
+    "clue": "Igual que existe robots.txt para las máquinas, hay webs que tienen un archivo hermano para las personas.",
+    "story": "humans.txt es una costumbre real: un archivo donde quienes hicieron una web dicen quiénes son. Once noches tardó Nico. Tere lo probó con la pantalla rota."
+  }
+]

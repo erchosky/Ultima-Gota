@@ -1,0 +1,229 @@
+{
+  "act": {
+    "number": 3,
+    "title": "Lo que llega de fuera",
+    "intro": "Miércoles y jueves. Un correo, una entrega y una copia pueden parecer buenos. Hay que comprobar quién los mandó y qué cambió."
+  },
+  "levels": [
+    {
+      "id": 11,
+      "title": "El correo de la gestoría",
+      "sender": "Doña Carmen",
+      "brief": "Doña Carmen: «Esto dice que es de la mercería. El IVA está mal: Pili va en recargo de equivalencia. No he abierto el adjunto. Mire usted de dónde viene de verdad, y luego la llamo al número de mi libreta».",
+      "mission": "Revisa el supuesto correo de la mercería de Pili con doña Carmen, marca tres pistas de suplantación y confirma llamándola a su teléfono real.",
+      "concept": {
+        "title": "Un nombre visible no autentica un correo",
+        "text": "El nombre, la dirección real, Responder a y el destino del enlace son campos distintos. Las discrepancias son señales, no una prueba de qué contiene el adjunto.",
+        "analogy": "Una carta puede llevar el nombre de tu banco y una dirección de respuesta ajena."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        }
+      ],
+      "steps": [
+        "Abre las cabeceras del correo de la mercería, compara sus campos y lo que sabe Carmen de la factura. No se ejecutan enlaces ni adjuntos."
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "No hace falta saber informática para reconocer que la factura no corresponde a esa clienta."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La bandeja muestra texto y cabeceras. No descarga adjuntos ni abre los enlaces; el destino aparece como dato."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El nombre del sobre puede escribirlo cualquiera. Carmen reconoce la factura; las cabeceras y el otro canal completan la comprobación."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lee cada campo antes de marcarlo: algunas variantes no cambian la respuesta o el enlace. La urgencia es una señal; un adjunto no analizado sigue sin analizar."
+        }
+      ],
+      "debrief": "Has reunido señales visibles y confirmado por otro canal que Pili no había enviado esa factura.",
+      "everyday": "Ante un cambio de pago, usa el teléfono o contacto que ya conocías, no el que traiga el mensaje.",
+      "red": "El remitente visible se puede imitar; la prisa busca que se omitan comprobaciones.",
+      "blue": "Contrasta dirección, respuesta, enlaces y contexto de negocio; un dominio por sí solo no garantiza autenticidad.",
+      "closing": "Doña Carmen (anotando en la esquina del papel): Yo de cabeceras técnicas no sé nada. Pero de tipos de IVA y de facturas, un rato largo.\nIrene (asintiendo con respeto): Y eso también es defender, doña Carmen."
+    },
+    {
+      "id": 12,
+      "title": "¿Quién puede confirmar una entrega?",
+      "sender": "Javi",
+      "brief": "Javi (señalando su PDA): Si mi cacharro dice entregado, el sistema lo da por bueno. ¿Y si el aviso lo manda otro aparato cualquiera?\nLara (preparando la copia autorizada): Justo lo que pasó a las 09:10 del Día 0. Comprueba qué acepta el portal antes de ponerle nombre a nadie.",
+      "mission": "Comprueba si el portal acepta un aviso de entrega sin firma como en el incidente de Día 0 y exige firma válida sin frenar la PDA de Javi.",
+      "concept": {
+        "title": "Autenticidad con clave compartida",
+        "text": "Una firma HMAC se calcula con una clave y el contenido del mensaje. Permite verificar que lo creó alguien con esa clave y que el contenido no cambió; no identifica por sí sola a una persona.",
+        "analogy": "Un sello que solo pueden fabricar quienes guardan la misma herramienta."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [
+        "Envía un aviso de práctica sin firma y abre los avisos en el visor. Tras comparar lo aceptado, aplica una medida y ejecuta las dos comprobaciones."
+      ],
+      "hints": [
+        {
+          "who": "Javi · lo que vivió",
+          "text": "Mi PDA tiene que seguir cerrando entregas. Apagar los avisos me dejaría todo el reparto pendiente."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Esta copia calcula firmas con una clave compartida. Decir «soy la PDA» no equivale a demostrar que se conoce la clave."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El lacre autentica la carta con una clave, pero no convierte su contenido en verdad. Comprueba quién puede producir ese sello."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Prueba antes de exigir nada. Después comprueba tanto la firma ausente o incorrecta como un aviso nuevo de la PDA."
+        }
+      ],
+      "debrief": "El portal aceptaba avisos sin autenticar. Exigir una firma válida rechaza las falsificaciones del ensayo y conserva la PDA autorizada.",
+      "everyday": "Una integración que cambia estados debe autenticar el mensaje y verificar su contenido.",
+      "red": "Un origen declarado se puede imitar. Conocer el formato no debe bastar para confirmar entregas.",
+      "blue": "Verifica la firma y conserva las entregas legítimas; una firma no resuelve por sí sola los reenvíos.",
+      "closing": "Javi (asombrado): O sea, que el aviso de aquel día pudo mandarlo cualquiera que conociera el formato.\nLara (cerrando la carpeta): Por eso seguimos sin ponerle nombre sin más pruebas."
+    },
+    {
+      "id": 13,
+      "title": "El mismo mensaje, dos veces",
+      "sender": "Nico",
+      "brief": "Nico (sonriendo satisfecho): Ya he puesto firma criptográfica a los avisos de entrega. ¿Lo damos por cerrado?\nIrene (dejando un registro de ayer sobre la mesa): Antes dime qué hace el portal si recibe dos veces seguidas el mismo mensaje bueno, con su firma buena.\nNico (borrando la sonrisa): Vale… lo pruebo antes de cantar victoria.",
+      "mission": "Comprueba si el portal de Nico acepta repetir dos veces un aviso firmado de ayer y bloquea las repeticiones sin frenar entregas nuevas.",
+      "concept": {
+        "title": "Auténtico no significa nuevo",
+        "text": "Una firma válida no caduca sola ni demuestra que el mensaje no se usó antes. El receptor necesita recordar identificadores y comprobar la antigüedad.",
+        "analogy": "Un tique auténtico de aparcamiento no vale para entrar dos veces."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Nico · lo que vivió",
+          "text": "Lo de Mercurio no era un ladrón: un reintento legítimo se aplicó dos veces. Aquí también hay que reconocer algo ya visto."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El modelo verifica la firma pero, hasta aplicar la medida, no rechaza un número ya usado ni un aviso antiguo."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "El tique del aparcamiento era auténtico ayer. Hoy hace falta distinguirlo de una entrada nueva, aunque la firma siga siendo válida."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Cambiar la clave también deja fuera a la PDA que la conserva. Compara los efectos de cada medida en las dos baterías."
+        }
+      ],
+      "debrief": "Has rechazado un aviso auténtico repetido y mantenido el flujo de avisos nuevos.",
+      "everyday": "Los cobros, cupones y notificaciones necesitan una política para reintentos y mensajes antiguos.",
+      "red": "Copiar un mensaje auténtico puede repetir su efecto si el receptor no conserva memoria.",
+      "blue": "Usa identificadores únicos y una ventana temporal; comprueba que los reintentos no duplican operaciones.",
+      "closing": "Nico (admitiéndolo): Lo arreglé a la primera y lo dejé a medias sin pensar en el reenvío.\nIrene (cerrando la libreta): Has vuelto a probarlo antes de darlo por bueno. Eso es lo que cuenta."
+    },
+    {
+      "id": 14,
+      "title": "La copia de anoche, ¿es la de anoche?",
+      "sender": "Mara",
+      "brief": "Mara (mirando las cuatro copias de la noche): Antes de seguir tocando cosas quiero saber si estas copias son de verdad las que dejó Sam.\nArturo (asomando por el escaparate con un folleto nuevo): Si contratáis mi bóveda en la nube os olvidáis de hojas plastificadas de Sam y cuentas raras.\nIrene (abriendo la mesa de comprobación): Vamos a calcular primero los resúmenes y compararlos con la hoja en papel de Sam antes de comprar bóvedas.",
+      "mission": "Comprueba los resúmenes de las cuatro copias de seguridad frente a la hoja plastificada de Sam para localizar cuál ha cambiado.",
+      "concept": {
+        "title": "Integridad y referencia fiable",
+        "text": "Un hash cambia si cambia el contenido. Compararlo solo sirve cuando la referencia es fiable: quien cambia el archivo puede cambiar también el resumen vecino.",
+        "analogy": "La huella sirve para comparar si la foto de referencia no la ha cambiado la misma mano."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        }
+      ],
+      "steps": [
+        "Calcula cada resumen. Abre el parte de Sam y las referencias vecinas; compara por nombre de copia, sin dar por fiable la más reciente."
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que vivió",
+          "text": "El parte lo colgué yo al terminar las copias. Desde el ordenador no se cambia mi hoja."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El laboratorio calcula el resumen del contenido actual. El papel conserva el que se obtuvo al hacer la copia."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una foto del candado guardada dentro del mismo cajón no es una referencia independiente. El parte de Sam está en otro sitio."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Compara cada archivo con su línea del papel. Un acuerdo con el resumen de la misma carpeta no descarta una modificación conjunta."
+        }
+      ],
+      "debrief": "Has contrastado las copias con una referencia independiente. La de anoche coincide; otra cambió después de hacerse.",
+      "everyday": "Guarda referencias de integridad en un lugar independiente y prueba también la restauración.",
+      "red": "Cambiar archivo y referencia juntos oculta la alteración a una comparación poco exigente.",
+      "blue": "Protege la referencia; un hash concordante no garantiza por sí solo que una copia se pueda restaurar.",
+      "closing": "Sam (levantando orgulloso su hoja plastificada): ¡Mi papel acaba de pillar la copia cambiada a la primera!\nIrene (sonriendo frente a Arturo): Por eso una referencia independiente en papel gana a fiarse de la misma carpeta."
+    }
+  ],
+  "actEnding": {
+    "title": "El turno sigue",
+    "scene": [
+      "Sam cuelga el parte plastificado junto al mapa de la red.",
+      "Mara hace una lista en la servilleta: el origen lento, la cuenta antigua, la impresora que llama por las noches.",
+      "Mara: Ya sabemos mirar. Ahora vamos a tocar lo justo."
+    ],
+    "learned": [
+      "Comparar correos y confirmar por otro canal.",
+      "Comprobar autenticidad y repetición.",
+      "Comparar integridad con una referencia independiente."
+    ],
+    "next": "La primera medida puede dejar a Tere sin conexión. Habrá que probarla."
+  }
+}

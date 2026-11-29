@@ -1,0 +1,305 @@
+{
+  "act": {
+    "number": 2,
+    "title": "El despacho de doña Carmen",
+    "intro": "Sábado por la tarde. Cuatro aparatos y varias llaves que llevaban demasiado tiempo juntas."
+  },
+  "levels": [
+    {
+      "id": 5,
+      "title": "Pasar lista en la otra calle",
+      "sender": "Doña Carmen",
+      "brief": "En el despacho hay cuatro aparatos. Tres los reconozco. El cuarto será la impresora, que hace de todo. Necesito saber cuál es cuál antes de decidir quién entra. Lo apuntaré en mi libreta; usted compruébelo, que una dirección sola no me dice nada",
+      "mission": "Haz inventario para doña Carmen de los cuatro equipos de su despacho y de qué servicio ofrece cada uno pasando por el obrador.",
+      "concept": {
+        "title": "Reconocer qué ofrece cada equipo",
+        "text": "Una dirección identifica un equipo; sus servicios explican para qué sirve. Comprueba cada respuesta antes de ponerle una etiqueta.",
+        "analogy": "Cuatro portales iguales pueden ser una casa, una tienda, un taller y una gestoría."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "Tengo un ordenador, el programa de facturas, el disco y la multifunción. La libreta tiene cuatro huecos: anota el servicio que reconoces en cada uno."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "En el despacho nadie apuntó qué es cada aparato. Cada uno lo dice si se le pregunta con `-sV`: unas carpetas compartidas, una web, un disco con dos puertas y el panel de una impresora."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cuatro portales iguales pueden ser una casa, una tienda, un taller y una gestoría."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Enumera servicios en cada dirección descubierta y asigna un aparato a cada una en el tablero."
+        }
+      ],
+      "steps": [],
+      "debrief": "Has unido cada dirección con su aparato y servicio observados. El inventario ya se puede discutir con Carmen sin hablar de una lista de números.",
+      "everyday": "Haz inventario de servicios, no solo de direcciones encendidas.",
+      "red": "La enumeración distingue qué servicios ofrecen los equipos descubiertos.",
+      "blue": "Mantén un inventario contrastado con los servicios que realmente escuchan.",
+      "closing": "Doña Carmen (escribiendo en su libreta de espiral con caligrafía firme): Apuntados los cuatro equipos del despacho.\nMara (mirando el cuarto nombre): ¿Y ese disco de copias que aparece al final?\nDoña Carmen (sorprendida): Se me había olvidado hasta que estaba ahí encendido.",
+      "start": "/"
+    },
+    {
+      "id": 6,
+      "title": "El programa de facturas",
+      "sender": "Doña Carmen",
+      "brief": "Doña Carmen (ajustándose las gafas): El programa me pide contraseña nada más abrirlo, pero quiero saber si eso protege de verdad cada factura.\nArturo (pasando por allí a recoger un recibo): Si pide clave al arrancar ya viene blindado de fábrica, doña Carmen. No gaste horas en mirarlo.\nDoña Carmen (sacando la copia autorizada): Pues yo prefiero verlo con mis ojos. Pruebe con la factura de Última Gota y déjelo protegido sin trabarme mi trabajo.",
+      "mission": "Comprueba si alguien puede abrir la factura autorizada de Última Gota sin poner la clave de entrada del programa, y protégela para que Carmen facture igual.",
+      "concept": {
+        "title": "El documento también necesita permiso",
+        "text": "El formulario de entrada no basta si el servidor entrega documentos por otra ruta sin comprobar quién los pide. Una versión da una pista; la lectura demuestra el problema.",
+        "analogy": "Cerrar la recepción no protege el archivo si la puerta lateral sigue abierta."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "Que la portada pida contraseña no me dice qué hace al pedir una factura directamente. Use solo la muestra de la tienda."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El programa de facturas se instaló hace años y no se ha actualizado. Sus páginas `/version` y `/ayuda` dicen qué versión es y qué documento de prueba hay. La pantalla de entrada pide sesión; no todas sus direcciones lo comprueban."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Cerrar la recepción no protege el archivo si la puerta lateral sigue abierta."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Contrasta versión con los avisos locales y prueba el documento marcado sin la cuenta de Carmen. Después repite con y sin su sesión."
+        }
+      ],
+      "steps": [],
+      "debrief": "La factura autorizada se pudo leer sin la sesión de Carmen. Tras corregir la autorización, ese camino se rechaza y Carmen conserva su consulta.",
+      "everyday": "Un inicio de sesión no protege un documento si su ruta no comprueba permisos.",
+      "red": "Prueba la autorización de la ruta del documento, no solo de la portada.",
+      "blue": "Autoriza cada documento en el servidor y conserva el acceso de Carmen.",
+      "closing": "Doña Carmen (mirando la factura impresa del 14 de marzo): Esta factura la hice yo. Y usted la acaba de sacar desde el obrador de una tienda de zumos sin mi clave.\nArturo (cambiando de tema con rapidez): Claro, porque alguien tocaría los puertos después.\nLara (mirando tranquila a Carmen): Ya está cerrada cada ruta por dentro para que usted siga facturando como siempre.",
+      "start": "/",
+      "fix": {
+        "question": "¿Qué cambio conserva el trabajo y cierra el acceso indebido?",
+        "options": [
+          {
+            "text": "Ocultar los enlaces de facturas",
+            "why": "El documento seguiría respondiendo a quien conozca su ruta.",
+            "ok": false
+          },
+          {
+            "text": "Controlar sesión y permiso en cada documento",
+            "why": "La lectura indebida debe fallar y Carmen conservar su factura.",
+            "ok": true
+          },
+          {
+            "text": "Cerrar el programa para todos",
+            "why": "Carmen no podría facturar.",
+            "ok": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "La hoja de las claves",
+      "sender": "Doña Carmen",
+      "brief": "En la carpeta de intercambio hay una hoja llamada claves. Sí, es mía. Tengo cuarenta clientes y cuarenta programas. No me sirve que me diga que está mal: mire quién la abre y deje funcionando las facturas de Mara. En esta copia las claves de los demás están tapadas; no tenemos su permiso",
+      "mission": "Revisa quién puede abrir la hoja de claves de la carpeta común y qué acceso abre su contenido, conservando las facturas de Mara.",
+      "concept": {
+        "title": "Compartir una carpeta es repartir llaves",
+        "text": "La cuenta que entra en una carpeta recibe los permisos de esa cuenta. Un secreto compartido allí deja de estar limitado a la tarea para la que se guardó.",
+        "analogy": "Dejar todos los llaveros en el buzón comunitario los pone al alcance de cualquiera que abra ese buzón."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "La hoja está donde Mara deja las facturas. Compruebe con qué cuenta la está viendo; no abra claves de otro cliente."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La carpeta de intercambio se creó para que la tienda dejara sus facturas. Se compartió entera, con una sola cuenta para todos, y dentro acabó una hoja que no era para compartir."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Dejar todos los llaveros en el buzón comunitario los pone al alcance de cualquiera que abra ese buzón."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Lista el intercambio con la cuenta de la tienda. La hoja cambia de nombre por partida; léela y vuelve a intentarlo después de separar permisos."
+        }
+      ],
+      "steps": [],
+      "debrief": "La cuenta de intercambio leía la hoja de claves. Se protegió ese recurso y se conservó el intercambio de facturas. Las claves ajenas permanecieron tapadas; no hacía falta abrirlas para demostrarlo.",
+      "everyday": "Una carpeta común también comparte los secretos que alguien deja dentro.",
+      "red": "Una cuenta de intercambio puede encontrar secretos de tareas distintas.",
+      "blue": "Separa carpetas y cuentas por cliente; conserva el intercambio de facturas y guarda claves en un gestor.",
+      "closing": "Doña Carmen (tras un silencio largo mirando la hoja): Enséñeme eso del gestor de contraseñas. Pero despacio.\nSam (acercándole una silla): A mí me lo enseñó Lara en una tarde. Se aprende rápido, ya verá.",
+      "start": "/",
+      "fix": {
+        "question": "¿Qué cambio conserva el trabajo y cierra el acceso indebido?",
+        "options": [
+          {
+            "text": "Separar carpetas por cliente y trasladar las claves a un gestor",
+            "why": "La cuenta de tienda mantiene su carpeta y pierde la hoja de claves.",
+            "ok": true
+          },
+          {
+            "text": "Cambiar el nombre de la hoja",
+            "why": "Quien lista el intercambio la encontraría otra vez.",
+            "ok": false
+          },
+          {
+            "text": "Quitar la carpeta de intercambio",
+            "why": "Mara y Carmen se quedarían sin el envío legítimo.",
+            "ok": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "La copia que viaja sola",
+      "sender": "Nico",
+      "brief": "Las facturas viajan de noche al disco de Carmen desde hace dos años. Yo no monté esa tarea. Necesito encontrarla, ver con qué llave entra y hasta dónde sirve. Basta con listar nombres; no abras copias de otros comercios. Después comprobaremos la copia con los permisos justos.",
+      "mission": "Sigue la tarea nocturna que manda las facturas al despacho para ver qué credencial usa y hasta qué carpetas llega.",
+      "concept": {
+        "title": "Una tarea no necesita todas las puertas",
+        "text": "Una credencial guardada en una tarea sirve para todo lo que permita su cuenta. Hay que comprobar los permisos reales, no el nombre de la tarea.",
+        "analogy": "La llave del repartidor puede abrir más puertas que la del cuarto de paquetes."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Nico · lo que vivió",
+          "text": "Una tarea automática tiene que recibir una credencial de algún sitio. Sigue la tarea hasta el programa antes de probarla."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La copia nocturna la dejó programada Dani: una tarea a las tres que llama a un guion. El guion tiene que entrar en el disco, así que lleva escrito con qué cuenta y con qué clave; y esa cuenta sirve para más que copiar."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "La llave del repartidor puede abrir más puertas que la del cuarto de paquetes."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Sigue la tarea hasta el guion. Usa su cuenta desde el obrador y demuestra solo el listado; tras corregir, contrasta el acceso y la copia."
+        }
+      ],
+      "steps": [],
+      "debrief": "La credencial de la tarea permitía una sesión y el listado de carpetas ajenas. La cuenta limitada conserva la copia de la tienda y rechaza ese uso más amplio.",
+      "everyday": "Las tareas automáticas deben tener una cuenta con el mínimo permiso.",
+      "red": "Una credencial automática con terminal facilita el movimiento entre equipos.",
+      "blue": "Usa una cuenta de copia sin terminal, limitada a escribir en la carpeta de la tienda, y verifica la copia.",
+      "closing": "Nico (señalando una línea comentada en el guion): Pone «# D. — provisional, cambiar cuando haya tiempo». Fecha de hace dos años.\nSam (encogiéndose de hombros): Todos tenemos algún «provisional» olvidado por ahí.\nNico (callado frente a la pantalla): …",
+      "start": "/",
+      "fix": {
+        "question": "¿Qué cambio conserva el trabajo y cierra el acceso indebido?",
+        "options": [
+          {
+            "text": "Poner una contraseña más larga a la misma cuenta",
+            "why": "La tarea seguiría dando acceso a todos los clientes y una terminal.",
+            "ok": false
+          },
+          {
+            "text": "Dejar la copia sin ninguna autenticación",
+            "why": "Abriría otro acceso en vez de limitarlo.",
+            "ok": false
+          },
+          {
+            "text": "Cuenta de copia limitada a la tienda, sin terminal y con secreto en gestor",
+            "why": "El salto por SSH debe fallar y la copia de la tienda debe continuar.",
+            "ok": true
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Las llaves de Carmen",
+    "scene": [
+      "Doña Carmen se pone el abrigo. En la libreta ya hay cuatro aparatos y sus servicios.",
+      "Doña Carmen: Yo creía que esto era cosa de máquinas. Y resulta que es cosa de quién tiene llave de qué.",
+      "Sam: Eso ya lo entiende usted.",
+      "Doña Carmen: Llevo treinta años guardando llaves."
+    ],
+    "learned": [
+      "Reconocer qué ofrece cada equipo",
+      "El documento también necesita permiso",
+      "Compartir una carpeta es repartir llaves",
+      "Una tarea no necesita todas las puertas"
+    ],
+    "next": "Quedan tres hilos por contrastar antes de cerrar la revisión del sábado."
+  }
+}

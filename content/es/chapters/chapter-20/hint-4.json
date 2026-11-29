@@ -2,5 +2,6 @@
   "id": "H20-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Como Alba guarda la muestra explicada en reseña de pruebas. Carga esa reseña como Bruno en contexto limpio. Verifica marca y almacenamiento; en corregida no debe ejecutarse."
+  "text": "Guía paso a paso: publica como Alba la muestra explicada del nonce en /resenas, entra después como Bruno en una sesión distinta para ver la marca local y anota su referencia.",
+  "who": "Lara"
 }

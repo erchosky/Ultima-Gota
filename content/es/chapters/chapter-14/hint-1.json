@@ -2,5 +2,6 @@
   "id": "H14-1",
   "level": 1,
   "type": "concept",
-  "text": "Código y contenido son observaciones distintas."
+  "text": "El número HTTP (200, 401, 403, 404...) y el texto del cuerpo pueden contar cosas distintas; hay que leer ambos.",
+  "who": "Lara"
 }

@@ -4,8 +4,8 @@
   "act": 4,
   "title": "¿Texto o formato?",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 17 después de las 10:00 (sin duración impuesta)",
-  "sender": "Nico",
+  "narrativeTime": "Revisión · día 6. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Vera",
   "prerequisites": [
     "UG-04",
     "UG-12",
@@ -35,8 +35,8 @@
     "id": "S17",
     "action": "distinguir texto mostrado literalmente de HTML interpretado."
   },
-  "narrativeEntry": "Hay dos campos de descripción en nuestra ficha de pruebas. Uno muestra lo escrito tal cual; el otro interpreta unas etiquetas como formato. Vamos a comparar ambos con el mismo marcador inocuo. Una etiqueta HTML organiza o presenta contenido de la página; por ejemplo, puede hacer que una palabra se vea destacada. Eso no significa necesariamente ejecutar instrucciones JavaScript. Conserva el texto enviado y observa cómo lo representa cada campo. Puedes recargar para comprobar que no estás mirando una edición local del inspector. Antes de probar consecuencias mayores necesitamos describir con precisión si vemos texto literal o una estructura de página interpretada.",
-  "whyItMatters": "una descripción de producto altera su aspecto al incluir caracteres de marcado.",
+  "narrativeEntry": "Vera (señalando la ficha de la pera): Quería «PERA» en negrita y me dijeron que se ponen unos símbolos alrededor. En un sitio sale en negrita, tan bonito, y en otro salen los símbolos tal cual, como si me hubiera dormido en el teclado.\nNico: Lo raro es que las dos pantallas recibieron exactamente el mismo dato.\nLara: Guarda la misma marca inocua de formato en los dos campos de prueba y compara cómo la presenta cada uno. Una negrita todavía no ejecuta código, pero enseña quién interpreta marcas.",
+  "whyItMatters": "Vera ha escrito una descripción con símbolos de negrita y cada pantalla la enseña de una manera. Necesita saber cuál de las dos se comporta mal.",
   "learningObjective": "usar un marcador de formato inocuo y comparar dos campos: uno que lo trata como texto y otro como marcado.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿Ver una palabra en negrita demuestra que se ejecutó JavaScript?",
   "guidedSteps": [
-    "Formato interpretado y ejecución son efectos distintos.",
     "Compara los dos campos de la ficha de pruebas.",
     "Envía el mismo marcador de formato a ambos.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H17-1",
@@ -78,10 +77,14 @@
     "resource": "PATCH /api/practice/descriptions",
     "observation": "documentar el efecto y el dato recibido, sin afirmar ejecución de JavaScript."
   },
-  "debrief": "interpretar HTML no demuestra automáticamente XSS. Lara pide seguir el recorrido del dato antes de probar más.",
+  "debrief": "El mismo texto guardado aparece tal cual en un campo y convertido en negrita en el otro. Has demostrado que esa página interpreta HTML; una negrita todavía no demuestra que ejecute JavaScript.",
   "understandingCheck": {
     "question": "¿Qué demuestra la etiqueta interpretada?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-17",
@@ -113,5 +116,7 @@
     "report": "reports/browser-act-four-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Escribe la marca de negrita de Vera en los dos campos de prueba para averiguar cuál la enseña tal cual y cuál la interpreta como HTML.",
+  "closingMessage": "Nico (haciendo una mueca): Tu texto no estaba mal en ningún sitio, Vera. Lo mío estaba mal en uno de los dos campos.\nLara: Una negrita sola no es peligrosa. Pero si la página obedece una negrita, toca mirar qué más obedece."
 }

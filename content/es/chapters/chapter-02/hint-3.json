@@ -2,5 +2,6 @@
   "id": "H02-3",
   "level": 3,
   "type": "action",
-  "text": "Busca la fila cuya dirección incluye /api/products e id=2; no el archivo de imagen."
+  "text": "En Red verás muchas filas: busca la que lleva /api/products e id=2 en la dirección; pasa de largo las imágenes (.jpg/.svg) y las hojas de estilo.",
+  "who": "Nico"
 }

@@ -4,7 +4,7 @@
   "act": 2,
   "title": "Cerrar la puerta",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 09 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 3. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Vera",
   "prerequisites": [
     "UG-02",
@@ -42,7 +42,7 @@
     "id": "S09",
     "action": "comparar el acceso a un mismo recurso antes y después de cerrar sesión."
   },
-  "narrativeEntry": "En soporte compartimos un equipo de pruebas y necesitamos saber qué deja de estar accesible al salir. Ya has visto cómo la sesión mantiene una identidad entre páginas. Ahora consulta el perfil, cierra sesión con el botón de la tienda y vuelve a pedir el mismo perfil desde la interfaz. No hace falta editar ni reenviar nada manualmente. Observa una petición nueva en Red, porque una pantalla que quedó abierta puede conservar texto antiguo. En este caso esperamos que el cierre funcione. Encontrar un comportamiento correcto también es una conclusión útil, siempre que conservemos la identidad anterior y la respuesta posterior.",
+  "narrativeEntry": "Vera: Por la mañana llevo yo el ordenador de soporte y por la tarde se sienta Sam con las facturas. Siempre doy a «Cerrar sesión», pero ya no me fío de nada.\nSam: Oye, que yo no toco tus pestañas… salvo que me dejes la tienda abierta y pase algo urgente.\nMara: Precisamente por eso hay que probarlo. No quiero actos de fe.\nLara: Entra con la cuenta de prueba, pide el perfil, pulsa «Cerrar sesión» y vuelve a pedirlo. No te fíes de una pantalla antigua congelada: comprueba la petición nueva.",
   "whyItMatters": "Vera comparte un equipo de atención y quiere saber qué ocurre al cerrar sesión.",
   "learningObjective": "consultar el perfil autenticado, cerrar sesión y volver a abrir el mismo recurso desde la interfaz, observando la nueva petición en Red. Todavía no exijas editar ni reenviar peticiones manualmente.",
   "scenarioVersion": 1,
@@ -55,10 +55,9 @@
   ],
   "predictionQuestion": "¿Una página antigua con tu nombre significa que el servidor sigue aceptando la sesión?",
   "guidedSteps": [
-    "Contrasta acceso privado mediante una petición nueva, no con una pantalla antigua.",
     "Usa Mi cuenta antes de salir y vuelve a ella después del botón Cerrar sesión.",
     "Compara las dos peticiones de perfil y la identidad de la primera.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y el equipo para confirmar lo que acabas de probar con un clic."
   ],
   "hintIds": [
     "H09-1",
@@ -85,10 +84,14 @@
     "resource": "GET /api/me; POST /api/logout",
     "observation": "registrar identidad válida antes del cierre y ausencia de acceso privado después. Clasificar todavía con lenguaje sencillo: acceso permitido o denegado."
   },
-  "debrief": "el escenario base de cierre funciona; no lo declares vulnerable por obligación. Lara prepara dos cuentas para la queja original.",
+  "debrief": "La consulta posterior al cierre pierde el acceso privado. En esta copia, el cierre funciona: la sesión anterior queda revocada. Es un resultado que debe conservarse con la misma claridad que un fallo.",
   "understandingCheck": {
     "question": "¿Tenemos que encontrar una vulnerabilidad en este cierre?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-09",
@@ -120,5 +123,7 @@
     "report": "reports/browser-act-two-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Comprueba si pulsar «Cerrar sesión» corta de verdad tu permiso cuando Vera y Sam comparten el mismo ordenador del mostrador.",
+  "closingMessage": "Vera (aliviada): Aquí responde que no. En cuanto cierras, esa sesión deja de valer.\nSam: Ves, para que luego digas que mis cierres de tarde fallan.\nLara: Anótalo igual: comprobar que algo sí funciona cierra una duda entera y evita parches inútiles."
 }

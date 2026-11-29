@@ -4,8 +4,8 @@
   "act": 3,
   "title": "Un permiso que nadie te dio",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 13 después de las 10:00 (sin duración impuesta)",
-  "sender": "Lara",
+  "narrativeTime": "Revisión · día 5. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Mara",
   "prerequisites": [
     "UG-03",
     "UG-10",
@@ -35,8 +35,8 @@
     "id": "S13",
     "action": "comprobar si el servidor acepta un campo interno que el cliente no debe controlar."
   },
-  "narrativeEntry": "El perfil devuelve también capacidades internas. No son preferencias personales: deciden qué funciones puede usar una cuenta. En una copia histórica aparece un cambio de capacidades a las 08:54, pero todavía debemos entender el mecanismo. Nico ha preparado una actualización de perfil vulnerable y un recurso ficticio reservado a soporte. Vamos a comprobar si enviar un campo adicional puede cambiar una autorización que el cliente no debería decidir. La cuenta comenzará como cliente, igual que antes. Primero registra la denegación inicial y después contrasta el efecto de la actualización. No confundas el nombre que muestra el perfil con un permiso realmente utilizado por el servidor.",
-  "whyItMatters": "el historial de la cuenta de pruebas muestra un cambio inesperado en sus capacidades de soporte.",
+  "narrativeEntry": "Mara (dejando una hoja impresa encima de la barra): Nico me ha enseñado una línea rara del registro de aquel día, a las 08:54: una cuenta cliente aparece con permiso de soporte. Yo no se lo di y Vera tampoco.\nArturo (carraspeando): A ver, Mara… esas cosas en sistemas de barrio a veces las toca «alguien de paso».\nLara (mirándole en silencio, luego dirigiéndose a ti): Antes de inventar historias, probemos si una cuenta cliente podía dárselo sola. En soporte empieza diciendo que no; prueba añadir al perfil el campo interno explicado y vuelve a pedir soporte.\nMara: Que el perfil lo diga y que el permiso funcione son cosas distintas: comprueba las dos.",
+  "whyItMatters": "Un registro antiguo muestra una cuenta de cliente con acceso de soporte que ni Mara ni Vera concedieron. Mara quiere saber si un cliente podía dárselo solo.",
   "learningObjective": "en la copia del escenario, añadir a la actualización de perfil un campo interno de capacidad de soporte y comprobar su efecto en un recurso ficticio restringido.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿Una cuenta cliente debería poder concederse una capacidad interna editando su perfil?",
   "guidedSteps": [
-    "El servidor debe distinguir preferencias y capacidades internas.",
     "Compara la actualización del perfil con la comprobación del recurso de soporte.",
     "Prueba el campo de capacidad explicado por Nico y vuelve al recurso restringido.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H13-1",
@@ -78,10 +77,14 @@
     "resource": "PATCH /api/profile; GET /api/support/summary",
     "observation": "se demuestra un cambio real de autorización causado por ese campo, sin acceso al sistema anfitrión."
   },
-  "debrief": "explicar asignación masiva y listas explícitas de campos permitidos. La capacidad obtenida aparece en los registros históricos de las 08:54. Extracto histórico entregado por Nico: a las 08:54 una sesión obtuvo supportAccess mediante una actualización de perfil. Este registro no identifica a una persona ni convierte tu reproducción actual en aquel evento.",
+  "debrief": "La cuenta cliente pasó de no poder consultar soporte a poder hacerlo tras enviar un campo interno. Aceptar campos sin distinguir cuáles puede decidir el cliente permite modificar una autorización. La propuesta limita los campos editables y conserva la preferencia legítima.",
   "understandingCheck": {
     "question": "¿Por qué una lista de campos permitidos evita este cambio?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-13",
@@ -113,5 +116,13 @@
     "report": "reports/browser-act-three-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
+  },
+  "studentObjective": "Comprueba en esta copia si un cliente cualquiera puede concederse permisos de soporte colando un campo interno al guardar su perfil.",
+  "closingMessage": "Lara (despacio): Esto prueba que era posible. El registro antiguo prueba que ocurrió en una fecha. Son dos papeles distintos, y no se grapan juntos.\nMara: Yo lo que quiero saber ahora es quién tocó aquel permiso a las 08:54.\nArturo (incómodo): Bueno, lo importante es taparlo deprisa antes de que vengan a preguntar, ¿no?",
+  "historicalFinding": {
+    "time": "08:54",
+    "title": "Cambio de capacidad registrado",
+    "detail": "Un registro histórico recoge que una sesión obtuvo supportAccess mediante una actualización de perfil.",
+    "limitation": "El registro no identifica a una persona. La reproducción actual no demuestra por sí sola que sea la misma sesión ni el mismo evento."
   }
 }

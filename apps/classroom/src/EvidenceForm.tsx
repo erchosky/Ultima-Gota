@@ -1,35 +1,491 @@
-import { useState } from 'react';
-const definitions:Record<number,[string,string,(boolean|'secret'|'choice')?,string[]?][]>={
-  1:[['productId','Identificador recibido',true],['name','Nombre recibido']],
-  2:[['productId','Producto solicitado',true],['method','Método de la petición'],['resource','Dirección completa de la petición de datos']],
-  3:[['productId','Producto solicitado',true],['priceCents','Precio recibido en céntimos',true],['visibleCents','Precio visible en céntimos',true],['expectedCents','Precio de la hoja en céntimos',true]],
-  4:[['editedText','Texto que editaste localmente'],['restoredName','Nombre tras recargar'],['serverName','Nombre de la respuesta de datos']],
-  5:[['productId','Producto solicitado',true],['expectedCents','Precio esperado según la hoja, en céntimos',true],['priceCents','Precio recibido en céntimos',true],['visibleCents','Precio visible antes de corregir, en céntimos',true],['steps','Pasos para reproducir el resultado']],
-  6:[['username','Usuario descubierto'],['password','Contraseña ficticia descubierta','secret'],['resource','Dirección completa del recurso público']],
-  7:[['userId','Identificador recibido del perfil'],['name','Nombre recibido del perfil']],
-  8:[['cookieName','Nombre de la cookie de acceso'],['cookieHttpOnly','¿Tiene el atributo HttpOnly?','choice',['yes|Sí','no|No']],['accessBefore','Acceso privado antes de iniciar sesión','choice',['denied|Denegado','allowed|Permitido']],['accessAfter','Acceso privado después de iniciar sesión','choice',['denied|Denegado','allowed|Permitido']],['name','Nombre del perfil después del acceso']],
-  9:[['name','Identidad antes de cerrar sesión'],['accessBefore','Acceso privado antes del cierre','choice',['allowed|Permitido','denied|Denegado']],['accessAfter','Acceso en la nueva petición después del cierre','choice',['allowed|Permitido','denied|Denegado']]],
-  11:[['actorName','Identidad de las dos consultas'],['method','Método conservado'],['resource','Dirección completa del recurso repetido'],['requestOne','Primera referencia X-Lab-Request'],['requestTwo','Segunda referencia X-Lab-Request']],
-  12:[['name','Identidad del perfil'],['preference','Preferencia devuelta después de guardar']],
-  13:[['name','Cuenta de pruebas'],['fieldName','Campo interno modificado'],['accessBefore','Soporte antes de la actualización','choice',['denied|Denegado','allowed|Permitido']],['accessAfter','Soporte después de la actualización','choice',['denied|Denegado','allowed|Permitido']],['persistedCapability','¿La consulta posterior de perfil conserva la capacidad?','choice',['yes|Sí','no|No']]],
-  14:[['allowedStatus','Código del soporte permitido con Vera',true],['anonymousStatus','Código de soporte sin sesión',true],['forbiddenStatus','Código de soporte con cuenta cliente',true],['invalidStatus','Código de referencia mal formada',true],['missingStatus','Código del producto inexistente',true],['legacyStatus','Código de la ruta heredada',true],['legacyMeaning','¿Qué significa el cuerpo de la ruta heredada?','choice',['denied|Acceso denegado','allowed|Acceso permitido']],['internalDetail','Detalle interno innecesario observado']],
-  15:[['ownAccess','Pedido propio en la copia corregida','choice',['allowed|Permitido','denied|Denegado']],['foreignAccess','Pedido ajeno en la copia corregida','choice',['allowed|Permitido','denied|Denegado']],['preferenceResult','Preferencia después de nueva consulta','choice',['saved|Guardada','lost|No guardada']],['permissionResult','Cambio de capacidad interna','choice',['blocked|Bloqueado sin cambiar capacidad','allowed|Permitido']]],
-  16:[['productId','Producto de práctica',true],['name','Cuenta que envía'],['quantity','Cantidad persistida',true],['persisted','¿Se conserva al consultar901?','choice',['yes|Sí','no|No']]],
-  17:[['input','Mismo marcador enviado a ambos campos'],['literal','Primer campo','choice',['literal|Texto literal','strong|Formato interpretado']],['formatted','Segundo campo','choice',['literal|Texto literal','strong|Elemento strong']],['execution','¿Qué has demostrado?','choice',['not-demonstrated|Formato, sin demostrar ejecución','executed|Ejecución de JavaScript']]],
-  18:[['marker','Marca única de esta ejecución'],['entry','Nombre del parámetro de entrada'],['transform','Función que decodifica el parámetro'],['destination','Selector del destino'],['sink','Propiedad de inserción del fragmento']],
-  19:[['input','Entrada de la muestra explicada'],['effect','Efecto observado','choice',['local-mark|Marca local desde el mensaje','manual|Marca escrita manualmente']]],
-  20:[['reviewId','Referencia de reseña guardada'],['authorName','Cuenta que guardó la reseña'],['readerName','Segunda cuenta que la recibió'],['effect','Efecto en la segunda sesión','choice',['local-mark|Marca local desde lo almacenado','manual|Cambio local manual']]],
-  10:[['actorName','Cuenta que consulta el pedido ajeno'],['ownOrderId','Pedido propio de esa cuenta',true],['foreignOrderId','Pedido ajeno consultado',true],['ownerName','Propietario del pedido ajeno'],['controlName','Cuenta del propietario usada para contrastar'],['resource','Dirección completa de la petición de pedido ajeno']]
+import {useDraft} from "./useDraft";
+import { useEffect, useRef, useState } from "react";
+import { api } from "./api";
+import type { ChapterLayout, ChapterObservation } from "../../../shared/types";
+const INTRO_BY_ACT: Record<number, { title: string; text: string }> = {
+  1: {
+    title: "Cuéntale al equipo lo que viste",
+    text: "Anota el dato real que encontraste en tu copia para que Sam, Vera o Mara puedan comprobar el caso sin adivinar.",
+  },
+  2: {
+    title: "Trae números y pruebas del mostrador",
+    text: "Guarda los importes, cupones o respuestas reales que devolvió la copia: no valen suposiciones ni datos copiados de memoria.",
+  },
+  3: {
+    title: "Acota qué dejó pasar la tienda",
+    text: "Escribe qué enlace, cuenta o ruta respondió de verdad en esta prueba; puedes equivocarte y reintentar las veces que haga falta.",
+  },
+  4: {
+    title: "Deja el parte listo antes de la campaña",
+    text: "Documenta el comportamiento exacto que devolvió el servidor en esta copia para contrastar la solución sin romper el reparto.",
+  },
 };
-export function EvidenceForm({number,busy,error,demonstrated,onSubmit}:{number:number;busy:boolean;error:string;demonstrated:boolean;onSubmit:(body:unknown)=>void}){
-  const [fields,setFields]=useState<Record<string,string|number>>({});
-  return <form onSubmit={event=>{event.preventDefault();const data=new FormData(event.currentTarget);onSubmit({fields,expected:data.get('expected'),observed:data.get('observed')});}}>
-    <div className="form-grid">{definitions[number].map(([key,label,kind,options])=><label key={key}>{label}{kind==='choice'?<select name={key} data-field={key} required value={fields[key]??''} onChange={event=>setFields(old=>({...old,[key]:event.target.value}))}><option value="">Selecciona lo observado…</option>{options!.map(option=>{const [value,text]=option.split('|');return <option key={value} value={value}>{text}</option>;})}</select>:<input name={key} data-field={key} type={kind===true?'number':kind==='secret'?'password':'text'} autoComplete={kind==='secret'?'off':undefined} required maxLength={key==='steps'?1000:300} value={fields[key]??''} onChange={event=>setFields(old=>({...old,[key]:kind===true&&event.target.value!==''?Number(event.target.value):event.target.value}))}/>}{number===1&&key==='name'&&<small>Escribe el nombre completo tal como aparece en la ficha.</small>}</label>)}</div>
-    <label>Esperaba…<textarea name="expected" required maxLength={4000} placeholder="Qué pensabas que iba a ocurrir y por qué."/></label>
-    <label>He observado…<textarea name="observed" required maxLength={4000} placeholder="Qué cambió, qué se recibió y de dónde sale el dato."/></label>
-    <p className="muted">La petición, la identidad y la ejecución se contrastan en el servidor. Abrir una pista o pulsar este botón no completa el expediente.</p>
-    <button disabled={busy} type="submit">Contrastar evidencia <span aria-hidden="true">↗</span></button>
-    {error&&<p role="alert" className="error evidence-feedback">{error}</p>}
-    {!error&&demonstrated&&<p role="status" className="success evidence-feedback">Evidencia contrastada. Puedes repetir la prueba o pasar a la comprensión.</p>}
-  </form>;
+export function EvidenceForm({
+  number,
+  draftScope,
+  active,
+  layout,
+  help,
+  observedExample,
+  checkpoint,
+  onCheckpoint,
+  prediction,
+  busy,
+  error,
+  fieldErrors,
+  demonstrated,
+  needsPatch,
+  hideIntro,
+  submitLabel,
+  compactNotes,
+  observation,
+  onSubmit,
+}: {
+  number: number;
+  draftScope:string;
+  active: boolean;
+  layout: ChapterLayout;
+  help?: Record<string, string>;
+  observedExample?: string;
+  checkpoint?: {
+    runId: string;
+    at: string;
+    values: Record<string, string | number>;
+  };
+  onCheckpoint: (fields: Record<string, string | number>) => Promise<any>;
+  prediction: string;
+  busy: boolean;
+  error: string;
+  fieldErrors: Record<string, string>;
+  demonstrated: boolean;
+  needsPatch: boolean;
+  hideIntro?: boolean;
+  submitLabel?: string;
+  compactNotes?: boolean;
+  observation?: ChapterObservation | null;
+  onSubmit: (body: unknown) => Promise<void>;
+}) {
+  const isAuto = !!layout.autoDetect;
+  const definitions = layout.evidenceFields,
+    groups = layout.evidenceGroups;
+  const [group, setGroup] = useState(checkpoint ? 1 : 0);
+  const requestKind = definitions.find(
+    (field) => field[2] === "request",
+  )?.[3]?.[0];
+  const [showSecret, setShowSecret] = useState(false);
+  const [fields, setFields] = useDraft<Record<string,string|number>>(draftScope+"/fields",checkpoint?.values??{},value=>value&&typeof value==='object'&&!Array.isArray(value));
+  const [expected, setExpected] = useDraft(draftScope+"/expected",prediction,value=>typeof value==='string'),
+    [observed, setObserved] = useDraft(draftScope+"/observed","",value=>typeof value==='string');
+  const [requests, setRequests] = useState<
+      {
+        id: string;
+        method: string;
+        resource: string;
+        status: number;
+        identity: string;
+        at: string;
+        kind: string;
+      }[]
+    >([]),
+    [requestsError, setRequestsError] = useState("");
+  useEffect(() => {
+    if (!requestKind || !active) return;
+    let live = true,
+      inFlight = false,
+      timer: ReturnType<typeof setTimeout> | undefined;
+    async function refresh() {
+      if (!live || document.hidden || inFlight) return;
+      inFlight = true;
+      try {
+        const result = await api<any[]>(`/api/chapters/${number}/requests`);
+        if (live) {
+          setRequests(result);
+          setRequestsError("");
+        }
+      } catch {
+        if (live)
+          setRequestsError(
+            "Aún no podemos consultar las referencias. Comprueba que la copia está preparada.",
+          );
+      } finally {
+        inFlight = false;
+        if (live && !document.hidden) timer = setTimeout(refresh, 3000);
+      }
+    }
+    function wake() {
+      clearTimeout(timer);
+      void refresh();
+    }
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("focus", wake);
+    void refresh();
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("focus", wake);
+    };
+  }, [number, requestKind, active]);
+  const canPeekRequests =
+    !requestKind &&
+    definitions.some(([key]) => ["resource", "method"].includes(key));
+  const [peeked, setPeeked] = useState<
+    { id: string; method: string; resource: string; status: number; identity: string }[]
+  >([]);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!Object.keys(fieldErrors).length) return;
+    const field = form.current?.querySelector<HTMLElement>(
+      '[aria-invalid="true"]',
+    );
+    field?.focus();
+    field?.scrollIntoView({ block: "nearest" });
+  }, [fieldErrors]);
+  return (
+    <form
+      ref={form}
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (isAuto) {
+          await onSubmit({ autoDetected: true, expected, observed });
+          return;
+        }
+        await onSubmit({ fields, expected, observed });
+      }}
+    >
+      {!hideIntro && !isAuto && (
+        <div className="evidence-intro">
+          <h3>{(INTRO_BY_ACT[Math.ceil(number / 5)] ?? INTRO_BY_ACT[1]).title}</h3>
+          <p>{(INTRO_BY_ACT[Math.ceil(number / 5)] ?? INTRO_BY_ACT[1]).text}</p>
+        </div>
+      )}
+      {!isAuto && layout.evidenceIntro && <p className="notice">{layout.evidenceIntro}</p>}
+      {!isAuto && requestKind && requestsError && <p className="muted">{requestsError}</p>}
+      {!isAuto && canPeekRequests && (
+        <div className="peek-requests">
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={async () => {
+              try {
+                const list = await api<any[]>(`/api/chapters/${number}/requests`);
+                setPeeked(list.slice(-6).reverse());
+                setRequestsError("");
+              } catch {
+                setRequestsError("Abre y usa primero tu copia de la tienda.");
+              }
+            }}
+          >
+            Ver qué peticiones acaba de hacer la tienda
+          </button>
+          {peeked.length > 0 && (
+            <ul className="peek-list">
+              {peeked.map((req) => (
+                <li key={req.id}>
+                  <code>{req.method} {req.resource}</code> · {req.status} ({req.identity})
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() =>
+                      setFields((old) => ({
+                        ...old,
+                        ...(definitions.some(([k]) => k === "method") ? { method: req.method } : {}),
+                        ...(definitions.some(([k]) => k === "resource") ? { resource: req.resource } : {}),
+                      }))
+                    }
+                  >
+                    Rellenar con esta
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+      {!isAuto && groups && (
+        <>
+          <h3>{groups[group].title}</h3>
+          <p className="muted">
+            Bloque {group + 1} de {groups.length}.{" "}
+            {group === 0
+              ? "Comprueba estas tres situaciones antes de pasar al siguiente bloque."
+              : "Conservamos los resultados del bloque anterior."}
+          </p>
+        </>
+      )}
+      {!isAuto && (
+        <div className="form-grid">
+          {definitions
+            .filter((field) => !groups || groups[group].fields.includes(field[0]))
+            .map(([key, label, kind, options]) => {
+            const money = key.endsWith("Cents"),
+              fieldError = fieldErrors[key];
+            const id = `evidence-${key}`,
+              description = id + "-description";
+            return (
+              <div className="evidence-field" key={key}>
+                <label htmlFor={id}>
+                  {label}
+                  {(number === 11 &&
+                    ["requestOne", "requestTwo"].includes(key)) ||
+                  (number === 19 && key === "requestRef") ? (
+                    <select
+                      id={id}
+                      name={key}
+                      data-field={key}
+                      required
+                      value={fields[key] ?? ""}
+                      aria-invalid={!!fieldError}
+                      aria-describedby={fieldError ? description : undefined}
+                      onChange={(event) =>
+                        setFields((old) => ({
+                          ...old,
+                          [key]: event.target.value,
+                        }))
+                      }
+                    >
+                      <option value="">
+                        Selecciona una consulta registrada…
+                      </option>
+                      {requests
+                        .filter((request) => request.kind === options?.[0])
+                        .map((request, index) => (
+                          <option key={request.id} value={request.id}>
+                            {index + 1} · {request.method} {request.resource} ·{" "}
+                            {request.identity} ·{" "}
+                            {new Date(request.at).toLocaleTimeString("es-ES")}
+                          </option>
+                        ))}
+                    </select>
+                  ) : kind === "choice" ? (
+                    <select
+                      id={id}
+                      name={key}
+                      data-field={key}
+                      required
+                      value={fields[key] ?? ""}
+                      aria-invalid={!!fieldError}
+                      aria-describedby={fieldError ? description : undefined}
+                      onChange={(event) =>
+                        setFields((old) => ({
+                          ...old,
+                          [key]: event.target.value,
+                        }))
+                      }
+                    >
+                      <option value="">Selecciona lo observado…</option>
+                      {options!.map((option) => {
+                        const [value, text] = option.split("|");
+                        return (
+                          <option key={value} value={value}>
+                            {text}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  ) : (
+                    <input
+                      id={id}
+                      name={key}
+                      aria-label={kind === "secret" ? label : undefined}
+                      data-field={key}
+                      type={
+                        money
+                          ? "text"
+                          : kind === true
+                            ? "number"
+                            : kind === "secret"
+                              ? showSecret
+                                ? "text"
+                                : "password"
+                              : "text"
+                      }
+                      inputMode={money ? "decimal" : undefined}
+                      step={key === "quantity" ? "any" : undefined}
+                      autoComplete={kind === "secret" ? "off" : undefined}
+                      required
+                      maxLength={key === "steps" ? 1000 : 300}
+                      placeholder={
+                        money
+                          ? "p. ej. 180 o 1,80 €"
+                          : key === "method"
+                            ? "p. ej. GET"
+                            : undefined
+                      }
+                      value={fields[key] ?? ""}
+                      aria-invalid={!!fieldError}
+                      aria-describedby={
+                        fieldError
+                          ? description
+                          : money
+                            ? description
+                            : undefined
+                      }
+                      onChange={(event) =>
+                        setFields((old) => ({
+                          ...old,
+                          [key]:
+                            kind === true && !money && event.target.value !== ""
+                              ? Number(event.target.value)
+                              : event.target.value,
+                        }))
+                      }
+                    />
+                  )}
+                  {fieldError ? (
+                    <small id={description} className="field-error">
+                      {fieldError}
+                    </small>
+                  ) : money ? (
+                    <small id={description}>
+                      Entero sin símbolo = céntimos; decimal o € = euros.
+                    </small>
+                  ) : number === 1 && key === "name" ? (
+                    <small>
+                      Anota el nombre completo; puedes usar mayúsculas o
+                      minúsculas.
+                    </small>
+                  ) : null}
+                </label>
+                {help?.[key] && (
+                  <p className="field-help">
+                    <span>¿Dónde lo encuentro?</span> {help[key]}
+                  </p>
+                )}
+                {kind === "secret" && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    aria-pressed={showSecret}
+                    onClick={() => setShowSecret((value) => !value)}
+                  >
+                    {showSecret
+                      ? "Ocultar contraseña ficticia"
+                      : "Mostrar contraseña ficticia"}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {!isAuto && groups && group === 0 ? (
+        <>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              if (await onCheckpoint(fields)) setGroup(1);
+            }}
+          >
+            Comprobar bloque de acceso
+          </button>
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          {compactNotes ? (
+            <details className="caso-restart-details">
+              <summary>Añadir una nota personal en mi cuaderno (opcional)</summary>
+              <div className="form-grid optional-notes-grid compact-notes">
+                <label>
+                  <span>Qué viste o apuntaste</span>
+                  <textarea
+                    name="observed"
+                    rows={1}
+                    maxLength={4000}
+                    value={observed}
+                    onChange={(event) => setObserved(event.target.value)}
+                    placeholder={
+                      observedExample
+                        ? `Ej.: «${observedExample}» (opcional)`
+                        : "Anota lo que quieras conservar en el cuaderno (opcional)."
+                    }
+                  />
+                </label>
+                <label className="optional-prediction">
+                  <span>Idea previa (opcional)</span>
+                  <textarea
+                    name="expected"
+                    rows={1}
+                    maxLength={4000}
+                    value={expected}
+                    onChange={(event) => setExpected(event.target.value)}
+                    placeholder="Lo que esperabas encontrar (opcional)"
+                  />
+                </label>
+              </div>
+            </details>
+          ) : (
+            <div className="form-grid optional-notes-grid">
+              <label>
+                <span>
+                  He observado… <span className="muted">(opcional · para tu cuaderno)</span>
+                </span>
+                <textarea
+                  name="observed"
+                  rows={2}
+                  maxLength={4000}
+                  value={observed}
+                  onChange={(event) => setObserved(event.target.value)}
+                  placeholder={
+                    observedExample
+                      ? `Ej.: «${observedExample}» (opcional)`
+                      : "Anota qué viste si quieres recordarlo (opcional)."
+                  }
+                />
+              </label>
+              <label className="optional-prediction">
+                <span>
+                  Esperaba… <span className="muted">(opcional{prediction.trim() ? " · ya trae tu nota" : ""})</span>
+                </span>
+                <textarea
+                  name="expected"
+                  rows={2}
+                  maxLength={4000}
+                  value={expected}
+                  onChange={(event) => setExpected(event.target.value)}
+                  placeholder="Idea previa antes de abrir (opcional)"
+                />
+              </label>
+            </div>
+          )}
+          <div className="evidence-actions-row">
+            {isAuto && !observation?.ready ? (
+              <p className="muted">
+                Completa primero lo que te pide el equipo arriba en la tienda; en cuanto se registre, aquí aparecerá el botón para confirmarlo.
+              </p>
+            ) : (
+              <button
+                className={isAuto ? "primary-cta-btn" : undefined}
+                disabled={busy}
+                type="submit"
+              >
+                {busy
+                  ? "Comprobando con la tienda…"
+                  : (submitLabel ?? (isAuto ? "Confirmar hallazgo con el equipo" : "Comprobar mi prueba"))}
+              </button>
+            )}
+          </div>
+          {error && (
+            <p role="alert" className="error evidence-feedback">
+              {error}
+            </p>
+          )}
+          {!error && demonstrated && (
+            <p role="status" className="success evidence-feedback">
+              {needsPatch
+                ? "Evidencia contrastada. Toca el repaso y el arreglo."
+                : "Contrastado con la tienda. Mira la respuesta del equipo arriba o abajo."}
+            </p>
+          )}
+        </>
+      )}
+    </form>
+  );
 }

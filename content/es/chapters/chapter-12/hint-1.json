@@ -2,5 +2,6 @@
   "id": "H12-1",
   "level": 1,
   "type": "concept",
-  "text": "Distingue datos enviados y estado persistido."
+  "text": "Cuando mandas un cambio en una petición PATCH, no basta con que responda bien: vuelve a leer el perfil para verificar qué quedó guardado.",
+  "who": "Nico"
 }

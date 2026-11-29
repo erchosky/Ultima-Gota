@@ -1,0 +1,195 @@
+{
+  "act": {
+    "number": 5,
+    "title": "La guardia",
+    "intro": "Una semana después. El trabajo sigue. Hay peticiones de proveedores, un ensayo autorizado y dos hechos que parecen tirar en direcciones distintas."
+  },
+  "levels": [
+    {
+      "id": 20,
+      "title": "La excepción de mantenimiento",
+      "sender": "Mara",
+      "brief": "Mara (colocando dos notas impresas encima del mostrador): Tengo aquí dos peticiones distintas sobre la mesa.\nArturo (hablando rápido): Quitar la alerta pesada de mi impresora y mantener el acceso tal como viene de contrato, que si no no trabajo.\nDani (más callado junto a la esquina): Y yo pido mantener abierto el lector desde casa para diagnosticar sin desplazarme.\nMara (dándote las dos hojas): Compara cada petición con el riesgo real y con lo contratado. Quiero seguir imprimiendo, no entregarles la llave del obrador.",
+      "mission": "Contrasta las peticiones de Arturo y Dani con el contrato y los registros reales, y dales solo el acceso mínimo que necesitan para trabajar.",
+      "concept": {
+        "title": "Una excepción se mide por lo que abre",
+        "text": "Detectar una conexión real no demuestra un robo. Un contrato tampoco justifica todos los permisos. Hay que medir datos enviados y alcance de cada acceso.",
+        "analogy": "Dar una llave depende de la puerta que abre, aunque el solicitante caiga bien."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Dani · lo que vivió",
+          "text": "Mi petición pone toda la red. Para el lector no necesito entrar al ordenador de las etiquetas. Prefiero que lo comprobemos."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El original muestra los campos enviados. Contrato y petición detallan permisos; no son equivalentes al nombre del proveedor."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Dar una llave no es un favor abstracto. Mide qué abre cada permiso y qué trabajo justifica conservarlo."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Separa tres decisiones: la alerta, el soporte contratado y la excepción desde casa. Cerrar todo tampoco conserva los trabajos autorizados."
+        }
+      ],
+      "debrief": "La impresora envía recuentos de etiquetas; no se ha demostrado una extracción de clientes. Los accesos quedan limitados al mantenimiento necesario.",
+      "everyday": "Revisa las excepciones con pruebas, alcance, responsable y condiciones, también para proveedores habituales.",
+      "red": "Un permiso amplio puede abrir caminos ajenos a la tarea solicitada.",
+      "blue": "Mantén trazabilidad del envío, pide explicación y restringe permisos sin impedir el contrato legítimo.",
+      "closing": "Arturo (indignado viendo los límites): ¡Esto os lo ha chivado Dani!\nDani (mirando la hoja suya): Si a mí me habéis dejado la mitad de permisos también…\nMara (recogiendo las firmas): A los dos lo que hace falta para trabajar, ni una puerta más."
+    },
+    {
+      "id": 21,
+      "title": "Guardia ensayada",
+      "sender": "Mara",
+      "brief": "Mara (bajando la voz mientras abre la persiana): Esto es un simulacro autorizado montado por Lara. La tienda atiende pedidos reales; tú, ella, Nico y yo lo sabemos.\nLara (preparando el visor de guardia): Arturo y Dani no lo saben. Vas a ver intentos parecidos a los conocidos mezclados con compras normales: distingue qué rebota, qué exige alerta y qué pide una medida.",
+      "mission": "Atiende el ensayo de guardia mientras la tienda despacha pedidos reales, protegiendo la cuenta de Vera sin bloquear a los clientes.",
+      "concept": {
+        "title": "Una guardia completa",
+        "text": "No toda señal necesita la misma acción. El ensayo conserva los arreglos anteriores: hay que comprobar sus efectos y atender la vía que seguía abierta, sin detener el trabajo legítimo.",
+        "analogy": "Un simulacro de incendio también comprueba que las salidas no estén bloqueadas por la propia respuesta."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "La tienda está abierta. Los pedidos de esta mañana son parte de lo que tienes que proteger, no ruido para apartar."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El ensayo deja líneas por intento. El correo se inspecciona como texto. Las medidas recalculan los accesos y las cuatro luces."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "En un ensayo también cuentan las defensas heredadas. Separa lo que ya estaba bloqueado de lo que has contenido hoy."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Abre las pruebas de cada intento y compara sus resultados. Avisa a Vera por el correo. Al revisar la cuenta antigua, comprueba su estado actual antes de atribuirte el cierre."
+        }
+      ],
+      "debrief": "Has identificado los intentos del ensayo, atendido el correo y comprobado que la cuenta antigua ya estaba desactivada por otra acción.",
+      "everyday": "Practica respuesta con un ensayo anunciado y verifica también la continuidad del servicio.",
+      "red": "Un conjunto de intentos bloqueados puede ocultar una vía antigua distinta; no implica una caída completa.",
+      "blue": "Clasifica por efectos y evita contenciones que dejen sin trabajar a toda la tienda.",
+      "closing": "Sam (mirando la hora de la llamada): Un momento… ¿quién avisó a Arturo de que tocábamos la red?\nNico (frunciendo el ceño ante la auditoría): ¿Y quién cerró la cuenta técnica justo antes?\nLara (abriendo el visor de eventos otra vez): No supongas. Vamos a mirarlo en los registros."
+    },
+    {
+      "id": 22,
+      "title": "El turno puede continuar",
+      "sender": "Lara",
+      "brief": "Lara (dejando la lista de aparatos y los registros sobre la mesa): El ensayo ha terminado. Arturo le escribió a Mara hace un rato y dejó hora exacta de recepción.\nMara (observando en silencio): También tenemos el registro del cierre de la cuenta y el inventario local.\nLara (señalando el turno del lunes): Reconstruye los dos hechos con pruebas y decide qué accesos quedan para el lunes. No te pido que juzgues quién es bueno o malo.",
+      "mission": "Contrasta el aviso de Arturo y el cierre de la cuenta con pruebas independientes para decidir qué accesos quedan abiertos el lunes.",
+      "concept": {
+        "title": "Las pruebas dicen qué hizo alguien",
+        "text": "Una cuenta sola no identifica a una persona. Aquí se contrastan aparato, registro, hora y declaración del destinatario. Dos hechos pueden ser ciertos sin que uno borre el otro.",
+        "analogy": "Dos columnas del mismo cuaderno no se anulan por llevar el mismo nombre."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Horas y grupos",
+          "does": "Iguala relojes o agrupa fallos para comparar patrones; el original se conserva."
+        },
+        {
+          "cmd": "Documentos y correo",
+          "does": "Abre fuentes de práctica. Los enlaces y adjuntos se leen como texto; no se ejecutan."
+        },
+        {
+          "cmd": "Mesa y doble comprobación",
+          "does": "Aplica o deshaz una medida. Repite «Comprobar lo indebido» y «Comprobar el trabajo legítimo» después de cada cambio."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Lara · lo que vivió",
+          "text": "No te quedes solo con el aviso ni solo con el cierre. Queremos las dos líneas y la prueba de a quién corresponde el aparato."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La lista wifi distingue aparatos, no solo cuentas. El correo de Arturo aporta la hora y atribución del aviso; el registro aporta la conexión y el cierre."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Puedo apuntar dos hechos de una persona sin hacer que uno borre el otro. Cada uno necesita su fuente, y después decidimos los accesos."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Iguala las horas, contrasta el correo y la lista de aparatos, y abre ambos sucesos. Puedes dejar a Dani solo el lector o retirárselo: comprueba quién se encarga el lunes."
+        }
+      ],
+      "debrief": "Has reunido las pruebas de ambos hechos y aplicado límites. Mantener a Dani en el lector o asignarlo a Sam son decisiones aceptadas con consecuencias distintas.",
+      "everyday": "Decide permisos por la tarea y las pruebas; no hace falta declarar a alguien aliado o enemigo.",
+      "red": "El acceso a información del turno puede servir para avisar a un tercero aunque no permita modificar pedidos.",
+      "blue": "Retira visibilidad innecesaria, conserva el contrato acotado y acuerda quién mantiene cada equipo.",
+      "closing": "Dani (mirando primero el suelo y luego a Mara): Le avisé del simulacro porque me debe tres meses de nómina y solo me paga cuando le sirvo de algo. Y cerré la cuenta técnica porque era lo que había que hacer, y porque la había dejado yo. Las dos cosas son verdad.\nMara (sacando la servilleta junto a un contrato limpio): Te adelanto ese trabajo con contrato directo de la tienda y con los accesos acordados. Y no me cuentas cómo van tus otros clientes.\nSam (sonriendo): Sabía que era de los nuestros.\nNico (negando despacio): No lo sabías.\nLara (cerrando la libreta de campaña): No lo sabía nadie. Por eso lo hemos mirado con pruebas."
+    }
+  ],
+  "actEnding": {
+    "title": "Porque seguimos abiertos",
+    "scene": [
+      "Arturo viene a recoger su impresora de sustitución. Mara le entrega un sobre con el contrato, su fecha de fin y cómo pedir el mantenimiento que falta.",
+      "Mara: Hasta ese día, cumplimos los dos. Después, gracias.",
+      "Arturo: Ya me llamaréis.",
+      "Javi, desde la furgoneta: ¡Adiós, Arturito!",
+      "Viernes, ocho de la tarde. Sam reparte zumo de pera. Tere, Javi, Carmen y Alba se han quedado. En la pared, junto al mapa, están la norma de Mara, la frase de Irene, el parte de Sam y la hoja de Lara: «Lo que has probado, probado está. Lo que no has mirado, sigue sin saberse. Y la gente es lo que hace».",
+      "Tere: ¿Por qué brindamos?",
+      "Mara, mirando las cuatro luces: Porque seguimos abiertos.",
+      "Lara, al aprendiz: El lunes entra una persona nueva. Le enseñas tú.",
+      "En el mostrador está la ficha del primer día, marcada «copia de práctica». Lara la ha preparado para enseñar a quien llegue. El catálogo de la tienda sigue corregido."
+    ],
+    "learned": [
+      "Comprobar excepciones por su alcance.",
+      "Responder al ensayo sin cerrar la tienda.",
+      "Sostener dos hechos y decidir accesos con sus consecuencias."
+    ],
+    "next": "El turno puede continuar. La identidad de visitante-17 sigue sin saberse."
+  }
+}

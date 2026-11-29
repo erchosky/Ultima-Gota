@@ -2,5 +2,6 @@
   "id": "H04-2",
   "level": 2,
   "type": "zone",
-  "text": "Haz clic derecho sobre Pera del huerto y elige Inspeccionar. Busca el elemento del nombre."
+  "text": "Haz clic derecho encima del título «Pera del huerto», elige Inspeccionar y busca esa misma frase dentro del código HTML.",
+  "who": "Sam"
 }

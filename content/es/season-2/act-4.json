@@ -1,0 +1,286 @@
+{
+  "act": {
+    "number": 4,
+    "title": "Puertas abiertas",
+    "intro": "Ya hay un mapa pegado en la pared del obrador. Lara, con permiso de Mara, quiere comprobar qué puertas de ese mapa se abren sin llave. Todo ocurre en la maqueta de práctica de la red."
+  },
+  "levels": [
+    {
+      "id": 18,
+      "title": "El buzón sin llave",
+      "sender": "Sam",
+      "brief": "El fotógrafo que nos hace las fotos de las botellas las sube él mismo al servidor de fotos por algo que se llama FTP. Para no tener que darle un usuario, Nico lo dejó de forma que entra cualquiera: se pone «anonymous» de nombre y ya. Yo pensaba que ahí solo había fotos de zumos. Ayer, buscando un sitio rápido donde dejar un archivo para pasárselo a Javi, lo subí ahí. Ahora no me acuerdo de si lo borré. Entra como entraría el fotógrafo y dime qué hay. Si sigue ahí la hoja de reparto, descárgala y ábrela para comprobar qué datos expone. El servidor se llama fotos.",
+      "mission": "Entra al buzón de fotos como entraría el fotógrafo, comprueba si Sam dejó dentro una hoja de reparto y mira qué datos deja leer.",
+      "concept": {
+        "title": "Acceso anónimo",
+        "text": "Algunos servicios permiten entrar sin identificarse, con un usuario genérico. FTP, un sistema veterano para dejar y recoger archivos, lo llama anonymous. Sirve para repartir cosas públicas. El problema llega cuando en ese mismo sitio acaba algo que no lo es.",
+        "analogy": "Es la mesa de la entrada donde se dejan los folletos. Cualquiera puede coger uno. Nadie debería dejar ahí la carpeta con las fichas de los clientes."
+      },
+      "tools": [
+        {
+          "cmd": "ftp máquina",
+          "does": "se conecta; te pedirá nombre (anonymous) y contraseña (vacía)"
+        },
+        {
+          "cmd": "ls",
+          "does": "dentro de ftp: lista los archivos del servidor"
+        },
+        {
+          "cmd": "get archivo",
+          "does": "dentro de ftp: copia ese archivo a tu máquina"
+        },
+        {
+          "cmd": "bye",
+          "does": "cierra la conexión; después lee el archivo con cat"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "Lo que subí era la hoja de reparto de Javi, la de las direcciones. Era para que la tuviera en la PDA. Fue el primer sitio que se me ocurrió porque ahí «se puede subir sin clave»."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Lo del usuario anonymous lo activé para no gestionar una cuenta más. No limité qué se puede dejar ni quién lo puede leer: todo lo que cae en esa carpeta lo ve cualquiera de la red."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En el portal de mi casa hay un tablón donde se cuelgan avisos. Un vecino colgó una vez la factura de la luz entera para protestar por la subida. Sitio público, documento privado. Cualquier lugar «para compartir rápido» acaba teniendo algo que no debía estar."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Al conectarte te pedirá nombre: escribe anonymous. En la contraseña, pulsa Intro sin escribir nada. Dentro, lista los archivos, fíjate en el que no termina en .jpg y cópialo a tu máquina con get. Sal con bye y léelo con cat."
+        }
+      ],
+      "debrief": "Has entrado sin contraseña en un servicio de archivos y has encontrado, entre fotos de botellas, una hoja con nombres, calles y teléfonos de clientes. No ha hecho falta saltarse nada: estaba ofrecido.",
+      "everyday": "Pasa lo mismo con un enlace de «cualquiera con el enlace» a una carpeta en la nube, o con el grupo de WhatsApp al que se manda una foto del DNI «un momento».",
+      "red": "Probar el acceso anónimo en FTP y en carpetas compartidas es de las primeras comprobaciones de cualquier auditoría. Cuesta diez segundos y a menudo entrega documentos internos.",
+      "blue": "Si hace falta un sitio para que alguien externo suba archivos, se le da su propia cuenta, sin permiso para leer lo de los demás. Y se revisa de vez en cuando qué ha ido cayendo ahí.",
+      "closing": "Sam (borrando el archivo de reparto del buzón): Ahí seguía a la vista de cualquiera. No vuelvo a usar el servidor de fotos como si fuera un pendrive.\nMara (parándose en seco): Espera… ¿y lo que escaneamos? Porque el escáner también guarda cosas «en una carpeta de la red»."
+    },
+    {
+      "id": 19,
+      "title": "La carpeta del escáner",
+      "sender": "Mara",
+      "brief": "El escáner de la tienda guarda lo que se escanea en una carpeta compartida del ordenador del almacén. Ayer escaneé una factura de la gestoría de doña Carmen, con mis datos fiscales. Después de lo del buzón de las fotos quiero saber una cosa muy concreta: ¿alguien que esté conectado a nuestra red, sin usuario ni contraseña, puede ver esa factura? El ordenador se llama almacen y tiene varias carpetas compartidas. No sé cuál usa el escáner ni cuáles piden clave. Si se puede leer, descarga el escaneo y ábrelo. Así sabremos qué carpeta hay que proteger.",
+      "mission": "Revisa qué carpetas compartidas del almacén dejan pasar a cualquiera sin clave y comprueba si se ve la factura de Mara.",
+      "concept": {
+        "title": "Carpetas compartidas en red",
+        "text": "Una máquina puede ofrecer carpetas a las demás por la red; es lo que usan las oficinas para «la carpeta común». El sistema se llama SMB y atiende en el puerto 445. Cada carpeta compartida decide quién entra: unas piden usuario y contraseña y otras aceptan a un invitado sin nombre.",
+        "analogy": "Son los armarios de una oficina: unos con llave y otros no. El riesgo está en el armario sin llave en el que alguien guarda lo que debía ir en el otro."
+      },
+      "tools": [
+        {
+          "cmd": "smbclient -L //máquina -N",
+          "does": "lista las carpetas compartidas de esa máquina, sin contraseña"
+        },
+        {
+          "cmd": "smbclient //máquina/carpeta -N",
+          "does": "entra en una carpeta compartida sin contraseña"
+        },
+        {
+          "cmd": "ls · get archivo · exit",
+          "does": "dentro: listar, copiar a tu máquina y salir"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que recuerda",
+          "text": "El escáner lo instaló Dani, el chico que venía con Arturo. Dijo que lo dejaba «fácil, para que no os pida nada». Recuerdo la frase porque me pareció un detalle."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El escáner no sabe escribir contraseñas, así que su carpeta se dejó abierta a invitados. No pensé en que el invitado puede ser cualquiera, no solo el escáner."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una gestoría, la bandeja de «documentos recién llegados» está en el mostrador porque es cómodo. Cómodo para el mensajero y para cualquiera que pase. Donde un aparato deja cosas él solo, casi nunca se pide llave."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Empieza listando las carpetas de la máquina. Después intenta entrar en cada una sin contraseña: la mayoría te dirá «acceso denegado» y una te dejará pasar. Dentro, mira los archivos, copia la factura con get, sal y léela con cat."
+        }
+      ],
+      "debrief": "De todas las carpetas compartidas, una aceptaba invitados, y era justo donde un aparato dejaba documentos sensibles. Has demostrado que la factura era legible para cualquiera conectado a la red, wifi incluida.",
+      "everyday": "Discos en red de casa con la carpeta «pública» activada, impresoras que guardan copia de lo escaneado, carpetas comunes del trabajo donde acaban nóminas. Mismo fallo, distinto tamaño.",
+      "red": "Enumerar carpetas compartidas y probar el acceso de invitado es rutina. En redes de oficina es una de las fuentes más habituales de contraseñas y documentos.",
+      "blue": "Cada carpeta, con el mínimo acceso que necesita. Si un aparato no admite contraseña, su carpeta se vacía sola cada poco y no se usa para nada más.",
+      "closing": "Mara (mirando la nota de instalación): Pues muy fácil lo dejó Dani, sí. Y apuntado en la propia carpeta.\nNico (cerrando permisos desde la terminal): Carpeta protegida con contraseña. Y hablando de aparatos: Javi lleva diez minutos en doble fila sin etiquetas."
+    },
+    {
+      "id": 20,
+      "title": "La contraseña que venía en la caja",
+      "sender": "Javi",
+      "brief": "Javi (con el motor encendido en la puerta): Tengo la furgoneta en doble fila y catorce cajas vuestras sin etiqueta.\nSam (señalando la caja de cartón): La cola está en pausa y nadie puso contraseña en etiquetas. Si nadie la cambió, será la que venía de fábrica. Dejé la guía rápida dentro de manuales.\nArturo (asomando desde la acera con café en mano): Si tocáis esa lista de fábrica perdéis el ajuste estándar de mantenimiento, aviso.\nJavi (mirando el parquímetro): Yo de contraseñas no entiendo, pero de multas entiendo muchísimo. Comprueba si abre la administración.",
+      "mission": "Contrasta el manual con el modelo del equipo y demuestra si la clave de fábrica abre la administración.",
+      "concept": {
+        "title": "Contraseñas de fábrica",
+        "text": "Muchos aparatos salen de la caja con un usuario y una contraseña iguales para todas las unidades, o fáciles de deducir, y lo ponen en su manual. Si nadie la cambia el primer día, no es un secreto: es un dato publicado.",
+        "analogy": "Es la maleta nueva con el candado en 0-0-0. Funciona como candado solo a partir del momento en que alguien le cambia la combinación."
+      },
+      "tools": [
+        {
+          "cmd": "cat manuales/archivo",
+          "does": "lee la guía que venía en la caja"
+        },
+        {
+          "cmd": "curl -I http://máquina/",
+          "does": "pide solo las cabeceras del panel"
+        },
+        {
+          "cmd": "curl -u usuario:contraseña http://máquina/ruta",
+          "does": "pide una página identificándote"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Javi · lo que se le ocurre",
+          "text": "En mi PDA pasa igual: la contraseña es el número de la furgoneta. Lo sabe toda la nave. Si aquí venía apuntada en un papel dentro de la caja, yo empezaría por ese papel."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La trajo Arturo y dijo que venía lista de fábrica, que no había que tocar nada. La enchufé, imprimió a la primera y no volví a entrar en el panel. Tenía que haberlo mirado yo. La guía decía que cambiara la contraseña en el primer uso. Primer uso hubo; cambio, no."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un gimnasio, las taquillas de alquiler vuelven a 1-2-3-4 cuando quedan libres. Quien conoce la norma abre cualquier taquilla recién ocupada. Con cualquier aparato nuevo, la pregunta es: ¿qué clave traía y quién la cambió?"
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "La guía dice de dónde sale la contraseña: de un dato que el aparato anuncia en una cabecera. Ya sabes pedir solo las cabeceras. Con el usuario y la contraseña, pide la dirección /admin usando la opción -u de curl, con los dos separados por dos puntos."
+        }
+      ],
+      "debrief": "No has adivinado nada: has leído un manual público y una cabecera que el aparato enseña a cualquiera. Con eso has entrado como administrador de la impresora.",
+      "everyday": "Routers, cámaras, vigilabebés y grabadores salen de fábrica así. Hay buscadores públicos que listan aparatos conectados a Internet que siguen con la clave de la caja.",
+      "red": "Probar las credenciales por defecto del modelo exacto es lo primero que se intenta contra cualquier panel. Por eso importaba tanto conocer la versión en el acto anterior.",
+      "blue": "Toda instalación incluye cambiar la contraseña de fábrica y apuntar la nueva en un gestor de contraseñas. Un aparato con la clave de la caja se trata como si no tuviera clave.",
+      "closing": "Javi (recogiendo el rollo recién impreso): ¡Ya salen! Catorce etiquetas. Cambiad esa clave ya, que hasta yo lo he entendido.\nNico (tecleando sin parar): Cambiada ahora mismo. «Lista de fábrica», decía Arturito…\nJavi (riendo camino de la furgoneta): No le llames así delante de él, que se pone malo.\nLara (mirando una línea en su libreta): Espera… me he quedado pensando en otro archivo que vi en la carpeta del escáner."
+    },
+    {
+      "id": 21,
+      "title": "La de siempre",
+      "sender": "Lara",
+      "brief": "Lara (enseñando un archivo de configuración de la carpeta): En la carpeta del escáner hay un archivo que Sam creó para subir fotos sin escribir la contraseña cada vez.\nSam (mirando a Mara): A mí me da igual que lo probéis en la copia de práctica, si así sabemos si mi clave sirve también para entrar en almacen.\nMara (asintiendo): Con permiso de los dos, compruébalo. Si entras como Sam, lee el aviso que dejó para mí en su carpeta y sal.",
+      "mission": "Comprueba si la contraseña del escáner le sirve también a cualquiera para entrar como Sam al almacén y leer su aviso.",
+      "concept": {
+        "title": "Reutilizar contraseñas",
+        "text": "SSH abre una terminal en otra máquina con un usuario de allí, igual que si estuvieras sentado delante. Si alguien usa la misma contraseña en varios sitios, basta con que se filtre en el más descuidado para abrir todos los demás.",
+        "analogy": "Es llevar la misma llave para el trastero, el portal y la caja del negocio. Quien encuentra la copia que dejaste bajo el felpudo del trastero ya tiene las tres."
+      },
+      "tools": [
+        {
+          "cmd": "smbclient //máquina/carpeta -N",
+          "does": "entra en una carpeta compartida sin contraseña"
+        },
+        {
+          "cmd": "ssh usuario@máquina",
+          "does": "abre una terminal en otra máquina con ese usuario"
+        },
+        {
+          "cmd": "ls -a",
+          "does": "lista también lo oculto"
+        },
+        {
+          "cmd": "exit",
+          "does": "cierra la terminal remota y vuelve a tu máquina"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que cuenta",
+          "text": "Yo tengo una contraseña buena, con mayúscula, guion y números. Como es buena, la uso para todo. Así no me lío."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El escáner necesitaba una cuenta para subir las fotos y Sam le puso la suya. Los aparatos guardan esas contraseñas escritas tal cual en un archivo, porque tienen que poder usarlas ellos solos."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "A un cerrajero le basta la llave de un buzón si el dueño mandó hacer todas las cerraduras iguales «para llevar menos llaves». Una contraseña fuerte y repetida vale lo que el sitio más flojo donde esté escrita."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Entra en la carpeta compartida escaner igual que probaste las carpetas en el nivel anterior, copia el archivo de configuración y léelo: tiene un usuario y una clave. Luego abre una terminal remota con ssh, ese usuario, una arroba y el nombre de la máquina. Dentro, mira las carpetas de su casa."
+        }
+      ],
+      "debrief": "Has encadenado dos cosas pequeñas: una carpeta abierta a invitados y una contraseña repetida. Juntas dan una terminal en otra máquina con la cuenta de un empleado. Así son casi todas las intrusiones reales: varios descuidos pequeños en fila.",
+      "everyday": "Cuando una web cualquiera sufre una filtración, los atacantes prueban esos mismos correos y contraseñas en bancos, correo y tiendas. Funciona porque mucha gente repite.",
+      "red": "Cada credencial encontrada se prueba en todos los servicios de la red. A eso se le llama movimiento lateral: pasar de un sitio poco importante a otro que sí lo es usando lo que aparece por el camino.",
+      "blue": "Una contraseña distinta por servicio, guardadas en un gestor. Los aparatos usan cuentas propias con permisos mínimos, nunca la de una persona. Y los accesos por SSH se registran y se revisan.",
+      "closing": "Sam (llevándose las manos a la cabeza): O sea, que mi contraseña buena de verdad estaba escrita en un archivo compartido del escáner. Vale. Hoy las cambio todas, cada una distinta.\nLara (abriendo un gestor vacío en pantalla): Cuando acabes nos sentamos cinco minutos y te enseño a usar uno de verdad.\nMara (señalando hacia el marco de entrada): Queda una cosa. Un aparato encima de la puerta que yo no he comprado."
+    },
+    {
+      "id": 22,
+      "title": "El aparato que nadie compró",
+      "sender": "Mara",
+      "brief": "Arturo (señalando con orgullo el cacharro sobre el dintel): Es solo un detalle en depósito, sin compromiso. No se conecta a nada, Mara: solo cuenta la gente que entra para vuestros turnos.\nMara (cuando Arturo ya cruzó la calle): No he firmado nada, tengo un contrato de mantenimiento que revisar con Carmen y quiero hablar con datos. Está enchufado a nuestra red.\nLara (cerrando la libreta): Esta vez no hay dirección, ni puerto, ni manual. Aplica lo que has aprendido estas dos semanas: encuéntralo, entra con acceso autorizado de práctica, lee su registro y comprueba qué prepara para enviar.",
+      "mission": "Localiza el aparato fuera del inventario, consigue un acceso autorizado de práctica y averigua qué está enviando.",
+      "concept": {
+        "title": "Método: del mapa al acceso",
+        "text": "Aquí no hay técnica nueva. Una revisión de seguridad es siempre el mismo recorrido: descubrir qué hay, enumerar qué ofrece cada cosa, buscar la puerta más floja, entrar y documentar lo que se ve. Lo que cambia de un caso a otro son los detalles, y por eso se trabaja con orden y tomando notas.",
+        "analogy": "Es revisar una casa antes de comprarla: primero el plano, luego cada habitación, luego los enchufes. Nadie empieza por el enchufe."
+      },
+      "tools": [
+        {
+          "cmd": "nmap -sn 10.10.1.0/24",
+          "does": "quién responde en la red"
+        },
+        {
+          "cmd": "nmap -p- -sV máquina",
+          "does": "todos sus puertos, con versiones"
+        },
+        {
+          "cmd": "curl -I · curl -u",
+          "does": "cabeceras y páginas con usuario"
+        },
+        {
+          "cmd": "ftp · ssh · ls -a",
+          "does": "buzones, terminales remotas y archivos ocultos"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que recuerda",
+          "text": "Arturo estuvo un rato con el portátil «configurando». Le oí decir que dejaba el manual y los papeles «subido por ahí, para el técnico». Aquí solo hay un sitio donde alguien de fuera puede subir cosas sin pedir permiso."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El aparato no lo puse yo, así que no está apuntado en /etc/hosts: es la dirección que responde y no tiene nombre. Estos cacharros suelen tener el panel en un puerto alto y dejan activado el acceso remoto del fabricante."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Cuando un perito llega a una nave después de un robo no corre hacia la caja fuerte: da la vuelta al edificio, apunta cada puerta, prueba cuál cede y solo entonces entra. El orden es el método, sea una nave, una web o una red."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Ve por orden y apunta cada dato antes de seguir: la dirección sin nombre del barrido; todos sus puertos con versiones; las cabeceras del panel; el manual del buzón anónimo de fotos; la zona técnica con el usuario y la clave que deduzcas; lo que diga esa página; la terminal remota; y, dentro, los archivos ocultos."
+        }
+      ],
+      "debrief": "Has hecho una revisión completa sin guion: descubrimiento, puertos, versiones, un manual público, una contraseña de fábrica, un acceso remoto y, dentro, la prueba de que el aparato tenía activado un envío diario de datos de la tienda a su fabricante sin que nadie lo hubiera aceptado. En esta red de práctica el envío está representado por su registro: lo que has demostrado es que estaba activado y qué datos incluía.",
+      "everyday": "Teles, altavoces, enchufes inteligentes y aparatos «de prueba» hablan con su fabricante. En un negocio, cualquier cosa que se enchufa a la red debería pasar antes por quien la administra.",
+      "red": "Este recorrido (descubrir, enumerar, entrar, mirar) es el esqueleto de una prueba de intrusión. En la próxima temporada lo repetirás contra aplicaciones y máquinas más difíciles.",
+      "blue": "La defensa puede cortarlo en cualquier eslabón: inventario al día, red separada para aparatos de terceros, contraseñas cambiadas, accesos remotos apagados y ningún buzón anónimo.",
+      "closing": "Mara (desenchufando el aparato con sus propias manos): «No se conecta a nada», decía. Contaba clientes, móviles y hasta el nombre de nuestra wifi para mandarlo fuera. El lunes hablo con él con estos datos delante.\nLara (entregándote la tapa del cuaderno): Guarda tu cuaderno de campo. Lo que has apuntado estas dos semanas es tuyo y sirve fuera de esta tienda."
+    }
+  ],
+  "actEnding": {
+    "title": "Temporada 2 completada · Fuera del navegador",
+    "scene": [
+      "Viernes, ocho de la tarde. Sam reparte vasos de zumo de pera en el obrador.",
+      "Mara: Dos semanas y ni un ataque. Y aun así: un buzón abierto, una carpeta sin llave, una impresora con la clave de la caja, una contraseña para todo y un chivato encima de la puerta.",
+      "Lara: Es lo normal. Casi nada de lo que se rompe lo rompe un genio. Lo abre un despiste.",
+      "Nico: He cerrado el buzón, he puesto claves nuevas y el mapa de la red está en la pared.",
+      "Arturo (recogiendo el ContaPasos en la puerta): Ese envío de datos lo dejaría activado Dani, que ya no trabaja conmigo.",
+      "Lara: El albarán de depósito lleva tu sello, y la cláusula del envío está en tu letra pequeña. Lo que hiciera Dani, se lo preguntaremos a Dani.",
+      "Mara: Y la impresora de sustitución, gracias. Las dos cosas son verdad.",
+      "Vera: Por cierto, ha llamado Tere, la del bar El Rincón. Quiere quince cajas a la semana y pregunta si puede hacer el pedido por la web."
+    ],
+    "learned": [
+      "Probar accesos anónimos y de invitado en servicios de archivos",
+      "Reconocer y comprobar contraseñas de fábrica",
+      "Ver cómo una contraseña repetida abre otra máquina",
+      "Hacer una revisión completa sin guion y documentarla"
+    ],
+    "next": "La próxima temporada vuelve a la web con todo lo que ahora sabes: un portal de pedidos para bares, cupones y lo que ocurre cuando una aplicación se fía demasiado de lo que le escriben. Puedes continuar desde el menú de temporadas."
+  }
+}

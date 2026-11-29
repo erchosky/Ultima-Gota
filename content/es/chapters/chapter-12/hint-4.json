@@ -2,5 +2,6 @@
   "id": "H12-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Envía notificationPreference con valor daily en PATCH /api/profile y consulta GET /api/me. Compara el valor persistido con el enviado."
+  "text": "Guía paso a paso: como demo.pera en /mesa manda PATCH /api/profile con notificationPreference en daily, luego lanza GET /api/me y vuelve con Vera para confirmarlo.",
+  "who": "Lara"
 }

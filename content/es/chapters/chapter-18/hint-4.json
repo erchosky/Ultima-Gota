@@ -2,5 +2,6 @@
   "id": "H18-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Usa mensaje=MARCA-PERA, encuentra #mensaje y relaciona URLSearchParams con la asignación a innerHTML en el fragmento didáctico. Registra entrada, transformación y destino."
+  "text": "Guía paso a paso: carga ?mensaje=MARCA-PERA-... de tu ejecución y revisa en su script público los cuatro datos: parámetro mensaje, URLSearchParams, destino #mensaje y propiedad innerHTML.",
+  "who": "Lara"
 }

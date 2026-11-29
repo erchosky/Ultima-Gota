@@ -57,7 +57,7 @@
   "predictionQuestion": "¿Debería un reintento con el mismo operationId descontar otra vez?",
   "guidedSteps": [
     "Repetir la recepción no debe repetir un efecto ya confirmado.",
-    "Compara operationId, aplicaciones y total del pedido205 de práctica.",
+    "Compara operationId, aplicaciones y total del pedido 205 de práctica.",
     "Reenvía exactamente la operación de cupón aceptada.",
     "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
   ],

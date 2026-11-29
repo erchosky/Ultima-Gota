@@ -1,0 +1,90 @@
+{
+  "docs": {
+    "hoja-ruta": {
+      "title": "Hoja de ruta de Javi · lunes (papel)",
+      "text": "08:30 Carga en la tienda: pedidos {{plaza}} y {{pedido}}.\n09:00 Bar de la plaza · pedido {{plaza}} · ENTREGADO · firma del camarero.\n— Bar de Tere · pedido {{pedido}} · PENDIENTE · sin firma. Todavía no he pasado.\nNota al margen: «pantalla de la PDA mojada, llovía»."
+    },
+    "parte": {
+      "title": "Parte de copias de Sam (impreso y colgado en la pared)",
+      "text": "Resumen sha256 de cada copia, impreso la mañana siguiente a hacerla:\n{{partes}}\nFirmado a boli: Sam."
+    },
+    "lado": {
+      "title": "Archivo de resumen guardado junto a: {{archivo}}",
+      "text": "sha256 = {{resumen}}\n{{nota}}\nEste archivo está en la misma carpeta que la copia: quien pueda cambiar la copia puede cambiarlo también."
+    },
+    "tarifa": {
+      "title": "Tarifa de noviembre (papel, pegada en el mostrador)",
+      "text": "{{precios}}\nLetra de Mara: «Si la web dice otra cosa, manda esta hoja.»"
+    },
+    "contrato": {
+      "title": "Contrato con ServiBarrio (copia de Mara, subrayada)",
+      "text": "Contrato original: mantenimiento de DOS equipos, lector e impresora de etiquetas. Firmado catorce meses antes del Día 0, por dos años; conserva su fecha de fin.\nLa hoja de préstamo de T2 describe la impresora de sustitución, no el ContaPasos.\nForma de atención: a petición del cliente. No concede acceso permanente ni administración de otros equipos.\nHoja de puesta en servicio posterior al fin de semana de T5, antes del turno de T6: se habilita la cuenta servibarrio para atender lector y sustitución. Su configuración efectiva deja acceso a cualquier hora; ese exceso es lo que se revisa hoy. No es una cuenta de la web, la BD o el portal ni demuestra un acceso durante el Día 0.\nEl contrato no informa de los envíos de recuento de etiquetas. Mara conserva el mantenimiento hasta su fin, acotado y por escrito."
+    },
+    "peticion-arturo": {
+      "title": "Lo que pide Arturo (correo impreso)",
+      "text": "«1. Que retiréis la alerta de mi impresora: es un falso positivo y me deja en mal lugar.\n2. Que se me mantenga el acceso de soporte tal como está, por contrato. Sin acceso no hay garantía.»\nEl acceso «tal como está»: cuenta servibarrio, administrador, desde fuera, a cualquier hora y sin avisar."
+    },
+    "peticion-dani": {
+      "title": "Lo que pide Dani (nota a mano)",
+      "text": "«Para mantener el lector desde casa necesito una excepción en la regla de Nico. Lo fácil: dejar pasar mi conexión a TODA la red del obrador, puerto de administración. Así no os vuelvo a molestar.»\nEn esa red están el lector y también el ordenador del obrador, que es la puerta del despacho de Carmen.\nPara mantener el lector hace falta llegar solo al lector."
+    },
+    "registro-wifi": {
+      "title": "Lista de aparatos de la wifi de la tienda (la lleva Nico)",
+      "text": "{{dani}} · móvil de Dani · alta el sábado de la revisión, para que pudiera enseñar el cable.\n{{sam}} · móvil de Sam.\n{{vera}} · móvil de Vera.\n{{pda}} · PDA de reparto de Javi.\nLa wifi apunta qué aparato se conecta y a qué servicio. No ve lo que se escribe en un mensaje."
+    },
+    "libreta": {
+      "title": "La libreta de espiral de doña Carmen",
+      "text": "Con su letra de contable, copiada a mano y subrayada dos veces: «Del obrador al disco, solo el puerto {{puerto}}. Lo demás, cerrado.»\nDebajo: «Una línea. Treinta años guardando llaves y era una línea.» {{curiosidad}}"
+    }
+  },
+  "mails": {
+    "pili": {
+      "title": "Factura de octubre",
+      "from": "Mercería Pili",
+      "date": "hace un mes",
+      "text": "De: Mercería Pili <pili@merceria-pili.example>\nResponder a: pili@merceria-pili.example\nPara: Carmen\nEnviado: 10:15\n\nCarmen, te mando lo de octubre. Como siempre, en recargo de equivalencia. Un beso, Pili.\nAdjunto: octubre.pdf (no se abre en esta bandeja de práctica)."
+    },
+    "merceria": {
+      "title": "URGENTE: factura pendiente de pago",
+      "from": "Mercería Pili",
+      "date": "hoy",
+      "text": "De: Mercería Pili <facturas@merceria-pili-cobros.example>\nResponder a: {{respuesta}}\nPara: Carmen\nEnviado: 10:42\n\nEstimada Carmen: adjunto factura pendiente. Debe abonarse HOY para evitar recargos.\nBase 240,00 € · IVA 21 % · Total 290,40 €.\nPuede pagarla aquí: «{{visible}}» → destino real del enlace: {{enlace}}\nAdjunto: factura-noviembre.zip (no se abre ni se ejecuta en esta bandeja de práctica)."
+    },
+    "emergencia": {
+      "title": "SOLUCIÓN DE EMERGENCIA para su comercio",
+      "from": "Arturo · ServiBarrio",
+      "date": "ayer",
+      "text": "De: Arturo <arturo@servibarrio.example>\nPara: 40 comercios del barrio, todos en copia visible\nEnviado: 18:03\n\n¿ESTÁ SU NEGOCIO PROTEGIDO? Últimamente hay MUCHOS ataques en la zona. Yo ya avisé. Cuota mensual muy razonable.\nEntre las cuarenta direcciones, a la vista de todos, están la de Mara, la de Carmen y la de la mercería. {{curiosidad}}"
+    },
+    "vasos": {
+      "title": "Pedido de vasos",
+      "from": "Mara",
+      "date": "hoy",
+      "text": "De: Mara <mara@ultimagota.example>\nResponder a: mara@ultimagota.example\nPara: Carmen\nEnviado: 09:20\n\nCarmen, te paso el tique de los vasos nuevos para el trimestre. No corre prisa."
+    },
+    "paquete": {
+      "title": "Tu paquete de vasos no se ha podido entregar",
+      "from": "Mensajería Mercurio",
+      "date": "hoy",
+      "text": "De: Mensajería Mercurio <avisos@mercurio-entregas-hoy.example>\nResponder a: avisos@mercurio-entregas-hoy.example\nPara: Vera\nEnviado: durante el ensayo\n\nHay un paquete retenido. Confirma tus datos en las próximas dos horas: «mercurio.example/seguimiento» → destino real del enlace: http://mercurio-entregas-hoy.example/datos\nLo ha preparado Lara para el ensayo. No lleva adjunto."
+    },
+    "mercurio": {
+      "title": "Resumen semanal de entregas",
+      "from": "Mercurio",
+      "date": "hoy",
+      "text": "De: Mercurio <integracion@mercurio.example>\nResponder a: integracion@mercurio.example\nPara: Vera\nEnviado: 08:00\n\nEntregas de la semana: todas confirmadas. Sin incidencias."
+    },
+    "tere-gracias": {
+      "title": "Gracias por lo del lunes",
+      "from": "Tere",
+      "date": "hoy",
+      "text": "De: Tere <tere@bar-tere.example>\nPara: Vera\nEnviado: 09:31\n\nLas cajas llegaron. Y el zumo de regalo también. Decidle a Javi que seque la pantalla."
+    },
+    "arturo-urgente": {
+      "title": "SOLUCIÓN DE EMERGENCIA · leer YA",
+      "from": "Arturo · ServiBarrio",
+      "date": "hoy",
+      "text": "De: Arturo <arturo@servibarrio.example>\nPara: Mara\nEnviado: 10:12, después de que Mara le colgara\n\nMara: no me cuelgues. Sé que tenéis un problema gordo AHORA MISMO. Y para que veas que no me lo invento, te reenvío el aviso:\n--- Mensaje reenviado · recibido a las 10:04 · remitente: Dani ---\n«están con un lío gordo en la tienda. yo que tú llamaba»\n---\nQue conste que esto me lo ha contado Dani; si alguien ha hecho algo mal, habrá sido él."
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "act": 3,
   "title": "Una respuesta que cuenta demasiado",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 14 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 5. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Vera",
   "prerequisites": [
     "UG-03",
@@ -36,7 +36,7 @@
     "id": "S14",
     "action": "interpretar una tabla pequeña de estados HTTP y distinguir un error útil de una filtración interna."
   },
-  "narrativeEntry": "Los mensajes de error que recibe soporte no son fáciles de comparar. Algunas respuestas dicen poco y otra muestra información interna de Mercurio. Vamos a preparar una tabla pequeña con peticiones válidas, sin sesión, sin permiso y con datos mal formados. Cada respuesta tiene un estado HTTP, un número que orienta sobre el resultado, y un cuerpo que puede aportar detalles. Lara te dará una referencia para 200, 400, 401, 403 y 404. No decidas solo por el número: una aplicación puede responder 200 con un mensaje de denegación. Busca qué contenido realmente aparece y qué información no necesitaba conocer quien hizo la consulta.",
+  "narrativeEntry": "Vera (agobiada con el móvil): Los clientes me mandan capturas de «error 403» o «404» y uno hasta soltaba rutas internas de Mercurio.\nArturo (burlón desde la acera): Bah, nadie lee lo que ponen los mensajes grises de error.\nJavi (llegando con el albarán): Pues a mí no me metáis en errores raros, que bastante lío llevo con las entregas.\nNico (serio): Tiene razón Vera: además hay una ruta antigua que contesta 200 aunque por dentro diga que no. Vamos a revisar los seis casos en la Mesa.",
   "whyItMatters": "soporte recibe errores confusos y algunos mensajes revelan detalles de la integración.",
   "learningObjective": "comparar solicitudes válidas, sin sesión, sin permiso y con formato incorrecto. Introduce 200, 400, 401, 403 y 404 con sus límites; no deduzcas autorización solo por el número.",
   "scenarioVersion": 1,
@@ -51,10 +51,9 @@
   ],
   "predictionQuestion": "¿Un estado 200 garantiza que una operación privada se haya permitido?",
   "guidedSteps": [
-    "Código y contenido son observaciones distintas.",
-    "Compara seis respuestas reales en la mesa: hay cinco códigos distintos porque dos casos devuelven200.",
+    "Compara seis respuestas reales en la mesa: hay cinco códigos distintos porque dos casos devuelven 200.",
     "Compara estado, mensaje y presencia de detalles internos ficticios.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H14-1",
@@ -81,10 +80,14 @@
     "resource": "GET /api/support/summary; POST /api/integration/preview; GET /api/products?id=999; GET /api/legacy/support",
     "observation": "clasificar respuestas por código y contenido, identificando un mensaje que expone información ficticia innecesaria."
   },
-  "debrief": "un 200 puede contener una denegación y un error no demuestra inyección. Nico prepara una corrección verificable.",
+  "debrief": "El código HTTP y el cuerpo cuentan partes distintas de la respuesta. Una ruta heredada puede devolver una denegación dentro de un 200. La ruta y la traza del error exponen detalles internos, pero verlos no demuestra haber accedido a esa integración.",
   "understandingCheck": {
     "question": "¿Qué demuestra el detalle interno que aparece en el error?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-14",
@@ -116,5 +119,7 @@
     "report": "reports/browser-act-three-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Prepara la chuleta de códigos de respuesta para que Vera entienda qué pasa en cada caso y localiza qué error filtra datos internos de Mercurio.",
+  "closingMessage": "Vera (pegando un pósit junto al monitor): Con esta chuleta sé cuándo es falta de sesión, cuándo falta permiso y cuándo el servidor habla de más.\nJavi: Y a Mercurio dejadlo en mis furgonetas, que bastante guerra me dan ya.\nNico: Apunto limpiar esa ruta vieja y los mensajes antes de cerrar."
 }

@@ -2,5 +2,6 @@
   "id": "H11-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Conserva las dos referencias X-Lab-Request distintas. Anota GET, dirección completa, Alba y las referencias en orden."
+  "text": "Guía paso a paso: en la tienda como Alba abre /mesa, envía GET /api/orders?id=204 dos veces seguidas y vuelve aquí para confirmárselo a Nico con un clic.",
+  "who": "Lara"
 }

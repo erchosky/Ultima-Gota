@@ -2,5 +2,6 @@
   "id": "H04-3",
   "level": 3,
   "type": "action",
-  "text": "Edita solo su texto con una marca inocua, anótala y recarga."
+  "text": "Cambia ese texto por una prueba inocua (como «Pera de prueba»), recarga la página para ver qué queda... y fíjate también en el enlace viejo de verano.",
+  "who": "Lara"
 }

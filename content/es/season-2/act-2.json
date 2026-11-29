@@ -1,0 +1,301 @@
+{
+  "act": {
+    "number": 2,
+    "title": "Lo que está encendido",
+    "intro": "A la mañana siguiente, a las siete y media, el ordenador del almacén casi no responde. Nico te abre una cuenta en una copia de ese equipo. Ya no se trata de qué hay guardado, sino de qué está en marcha."
+  },
+  "levels": [
+    {
+      "id": 9,
+      "title": "El ordenador que va a pedales",
+      "sender": "Sam",
+      "brief": "Sam (mirando el reloj nervioso): Son las siete y media y el ordenador del almacén tarda un minuto entero en abrir una carpeta.\nJavi (golpeando suavemente el mostrador con las llaves): Tengo catorce cajas de Mercurio por etiquetar antes de las nueve y la zona azul no perdona.\nSam (abriendo la terminal de prueba): Ayer iba bien y yo solo arranqué mis tareas de siempre. Mira qué proceso se está comiendo la máquina y contrástalo con el archivo de estado de cada tarea antes de apagar nada.",
+      "mission": "Encuentra qué tarea se está comiendo el procesador del almacén (su PID y la ruta de su archivo de estado) para que Sam vuelva a etiquetar a tiempo.",
+      "concept": {
+        "title": "Procesos: los programas que están en marcha",
+        "text": "Un programa guardado en el disco no hace nada. Cuando se pone en marcha se convierte en un proceso: tiene un número (PID), un dueño y gasta procesador y memoria. Un ordenador lento casi nunca está «viejo»: suele tener un proceso que se lo está comiendo.",
+        "analogy": "Las recetas guardadas en el cajón no gastan gas. Los fogones encendidos sí. La orden ps te enseña qué fogones están encendidos y cuál está al máximo."
+      },
+      "anatomy": {
+        "caption": "Así se lee una línea de ps aux",
+        "parts": [
+          [
+            "sam",
+            "de quién es el proceso"
+          ],
+          [
+            "1217",
+            "su número (PID)"
+          ],
+          [
+            "96.4",
+            "% de procesador que gasta"
+          ],
+          [
+            "6.4",
+            "% de memoria"
+          ],
+          [
+            "python3 /opt/…",
+            "qué programa es y dónde está"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "ps aux",
+          "does": "enseña todos los procesos, con su dueño y lo que gastan"
+        },
+        {
+          "cmd": "ps aux | grep texto",
+          "does": "se queda con las líneas que te interesan"
+        },
+        {
+          "cmd": "ls carpeta",
+          "does": "lista lo que hay en una carpeta"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña el contenido de un archivo"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "Al encender arranco cuatro cosas: las etiquetas, las fotos, el inventario y los albaranes. Una de las cuatro tiene que ser. Ayer por la tarde pasó algo raro con una de ellas, pero no me acuerdo de cuál."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Esas tareas las escribí para que, si algo falla, lo vuelvan a intentar. Lo que no puse fue una pausa entre un intento y el siguiente. Si una no puede hacer su trabajo, lo reintenta miles de veces por segundo, y eso es lo que ahoga la máquina."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En el taller de mi hermano hay un compresor que salta cada dos por tres cuando hay una fuga de aire. El ruido no es la avería: es la pista que lleva hasta ella. Un proceso al noventa por ciento tampoco es el problema, pero te dice en qué carpeta mirar."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "En la salida de ps aux, la tercera columna es el procesador. Busca el número más alto y lee, al final de esa línea, la ruta del programa. El archivo estado.txt que te interesa está en esa misma carpeta."
+        }
+      ],
+      "debrief": "Has encontrado el proceso que acaparaba el procesador y has leído por qué: un programa que reintentaba sin pausa algo que no podía conseguir. El ordenador no estaba roto ni infectado.",
+      "everyday": "El ventilador del portátil a tope, el móvil que quema en el bolsillo o la batería que no llega a la tarde suelen ser esto: un programa atascado. El administrador de tareas de tu ordenador enseña lo mismo que ps.",
+      "red": "Quien entra en una máquina ajena mira los procesos para saber a qué se dedica ese equipo, con qué usuario corre cada cosa y qué programas de seguridad tiene delante. Las rutas que aparecen ahí le dicen dónde buscar.",
+      "blue": "Quien defiende mira los procesos para detectar lo que no debería estar: un programa desconocido, uno con un dueño raro o uno que gasta demasiado. Para eso hay que saber antes qué es lo normal en esa máquina.",
+      "closing": "Sam (aplaudiendo cuando vuelven a salir etiquetas): ¡Era eso! Ya lo he parado y vuelve a ir fino. Las cajas salen a tiempo.\nNico (asomándose al almacén): Ya que estás dentro de esa máquina, échale un ojo a otra cosa que me ronda la cabeza."
+    },
+    {
+      "id": 10,
+      "title": "Ventanillas que dan a la calle",
+      "sender": "Nico",
+      "brief": "Lo de Sam me ha dejado pensando en qué más tengo encendido en ese equipo sin acordarme. Un programa puede atender peticiones que le llegan por la red; para eso abre un puerto, que es como una ventanilla con número. Algunas ventanillas solo atienden a la propia máquina y otras a cualquiera de la red de la tienda. Te he dejado en tu carpeta la lista de lo que debería estar escuchando. Compara. Si hay una ventanilla de más, entra a ver qué despacha. Me temo que es algo mío.",
+      "mission": "Compara los servicios que escuchan con el inventario y prueba el que sobra.",
+      "concept": {
+        "title": "Puertos: las ventanillas de una máquina",
+        "text": "Una máquina tiene una sola dirección, pero puede ofrecer muchos servicios a la vez. Cada uno atiende en un puerto, un número entre 1 y 65535. Además, cada servicio decide a quién atiende: si escucha en 127.0.0.1 solo responde a programas de la propia máquina; si escucha en 0.0.0.0 responde a cualquiera que llegue por la red.",
+        "analogy": "Un edificio tiene una sola dirección postal y muchas ventanillas numeradas. 127.0.0.1 es una ventanilla interior, solo para empleados. 0.0.0.0 es una ventanilla que da a la calle."
+      },
+      "anatomy": {
+        "caption": "Así se lee una línea de ss -tlnp",
+        "parts": [
+          [
+            "LISTEN",
+            "está esperando peticiones"
+          ],
+          [
+            "127.0.0.1",
+            "solo atiende a esta máquina"
+          ],
+          [
+            ":5432",
+            "número de puerto"
+          ],
+          [
+            "postgres",
+            "programa que atiende"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "ss -tlnp",
+          "does": "enseña qué puertos escuchan en esta máquina y qué programa atiende cada uno"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña el contenido de un archivo"
+        },
+        {
+          "cmd": "curl http://127.0.0.1:PUERTO/",
+          "does": "pide la página que sirve ese puerto de esta misma máquina"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Sam · lo que recuerda",
+          "text": "El martes vino Javi con la PDA de Mercurio y Nico estuvo toda la tarde probando «una cosa del reparto» en este ordenador. Se fue con prisa porque cerrábamos."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Para probar rápido suelo levantar un servidor web de usar y tirar con una sola orden. Por defecto escucha en todas las direcciones, no solo en la propia máquina. Y lo de «usar y tirar» depende de que me acuerde de tirarlo."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una biblioteca hay un mostrador para el público y una puerta que pone «solo personal». Si un día esa puerta amanece abierta a la sala, nadie ha forzado nada: alguien se la dejó así. La señal es la misma en cualquier sitio: algo interno atendiendo a quien no debe."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "En la salida de ss -tlnp fíjate en dos cosas de cada línea: el número que va detrás de los dos puntos y si delante pone 127.0.0.1 o 0.0.0.0. Tacha los que están en la lista de Nico tal como él los describe. Al que quede, pídele su página con curl desde esta misma máquina."
+        }
+      ],
+      "debrief": "Has hecho un inventario de puertos y lo has comparado con lo previsto. Sobraba un servidor de pruebas abierto a toda la red de la tienda, que permitía hacer cosas sin contraseña. Nadie lo atacó: se quedó encendido.",
+      "everyday": "El router de casa, una cámara o un disco en red tienen puertos abiertos. Muchos sustos empiezan por un servicio «de pruebas» o «temporal» que alguien olvidó apagar hace meses.",
+      "red": "Dentro de una red, un atacante busca primero los servicios olvidados: paneles de pruebas, bases de datos sin contraseña, versiones antiguas. Suelen estar peor cuidados que lo oficial.",
+      "blue": "Defender empieza por saber qué escucha en cada máquina y cerrar lo que no hace falta. Lo que solo usa la propia máquina se deja en 127.0.0.1. Lo demás, apagado.",
+      "closing": "Nico (sonrojándose un poco): Mío, sí. Lo apago ahora mismo. Gracias por no reírte demasiado.\nVera (llegando con el móvil en la mano): Nico, el que sea, la web de soporte está diciendo cosas muy raras hoy."
+    },
+    {
+      "id": 11,
+      "title": "El cartel de pruebas",
+      "sender": "Vera",
+      "brief": "Vera (enseñando tres whatsapps seguidos): A la gente que entra a soporte le sale arriba un cartel de «MODO PRUEBAS · los pedidos no son reales».\nArturo (apoyándose en la barra): Eso pasa cuando montáis la web sin sello de tienda verificada. Por treinta al mes os pongo el paquete estable hoy mismo.\nNico (suspirando): No he tocado la web, Vera. Ese aviso viene de un archivo de ajustes en /srv/tienda. Averigua cuál está cargando el programa al arrancar y salimos de dudas.",
+      "mission": "Averigua qué archivo de ajustes está cargando de verdad el portal para quitar el cartel de «MODO PRUEBAS» que ven los clientes de Vera.",
+      "concept": {
+        "title": "Variables de entorno: los ajustes que un programa lleva puestos",
+        "text": "Un mismo programa se comporta distinto según unos ajustes con nombre que recibe al arrancar: en qué modo trabaja, a qué puerto atiende, con qué clave se conecta. Se llaman variables de entorno. Suelen guardarse en archivos ocultos llamados .env, y ahí acaban también muchas contraseñas.",
+        "analogy": "Es la hoja que se le da a un camarero al empezar el turno. El camarero es el mismo, pero hoy pone «terraza cerrada» y «no se aceptan tarjetas»."
+      },
+      "tools": [
+        {
+          "cmd": "env",
+          "does": "enseña todas las variables de entorno"
+        },
+        {
+          "cmd": "env | grep TEXTO",
+          "does": "se queda con las que contienen ese texto"
+        },
+        {
+          "cmd": "ls -a carpeta",
+          "does": "lista también los archivos ocultos"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña el contenido de un archivo"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Vera · lo que recuerda",
+          "text": "El cartel salió ayer después de comer. Por la mañana no estaba. Nico estuvo enseñándole a Sam cómo se prueba un pedido sin cobrarlo."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Tengo un archivo de ajustes por cada parte de la tienda y una variable que le dice al programa cuál tiene que leer. Para la demostración la cambié a mano. No la volví a dejar como estaba."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En una farmacia, el cartel de «de guardia» no depende del farmacéutico: depende de un cuadrante colgado en la pared. Si el cartel está mal, no se discute con la persona; se mira el cuadrante. Con los programas, el cuadrante son sus variables."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Entre lo que responde env hay variables que empiezan por TIENDA. Una de ellas no es un ajuste: es la ruta de un archivo. Ese archivo empieza por punto, así que no lo verás con un ls normal, pero puedes abrirlo directamente."
+        }
+      ],
+      "debrief": "Has leído los ajustes con los que arrancó el programa y has encontrado el archivo que mandaba. El fallo era de configuración: el código de la web no había cambiado. De paso has visto que en ese archivo había una clave de pagos de demostración escrita tal cual.",
+      "everyday": "Muchas averías de «no he tocado nada» son un ajuste cambiado: el móvil en modo avión, la impresora «sin conexión», la tienda online en modo mantenimiento.",
+      "red": "Los archivos .env y las variables de entorno son de lo primero que busca un atacante: ahí están las claves de bases de datos, pagos y servicios externos, casi siempre sin cifrar.",
+      "blue": "Los ajustes de producción se cambian con un procedimiento y se anotan. Los archivos de ajustes no se dejan legibles para cualquier cuenta y nunca se publican junto al código.",
+      "closing": "Vera (respondiendo a los clientes): Cartel de pruebas fuera. Al final era una ficha de ajustes, no ningún paquete milagroso.\nMara (entrando con mala cara y un sobre): Menos mal, porque llevo cuatro madrugadas recibiendo un correo a las tres y diez y hoy quiero saber por qué."
+    },
+    {
+      "id": 12,
+      "title": "Las tres y diez de la madrugada",
+      "sender": "Mara",
+      "brief": "Mara (dejando cuatro correos impresos sobre la mesa): Llevo cuatro noches recibiendo a las tres y diez un aviso de «copia fallida», y a esa hora aquí no hay nadie.\nNico (ajustándose las gafas): La máquina tiene tareas programadas que se lanzan solas a una hora fija y apuntan lo que hacen en un registro.\nMara (señalando el reloj de pared): Quiero saber qué guion se dispara a las tres y diez y qué dice su registro. Si llevamos cuatro noches sin copia de los pedidos, prefiero enterarme hoy.",
+      "mission": "Sigue la tarea de las 03:10 hasta su programa y su registro para explicar el fallo.",
+      "concept": {
+        "title": "Tareas programadas",
+        "text": "Una máquina puede lanzar programas sola a una hora fija: copias, limpiezas, informes. En Linux lo hace un servicio llamado cron, que lee una tabla donde cada línea dice cuándo, con qué usuario y qué orden. Lo que nadie mira, nadie lo arregla: una tarea puede llevar meses fallando en silencio.",
+        "analogy": "Es el riego automático de un jardín: funciona sin que nadie esté. El día que el depósito está vacío sigue «regando» a su hora, y nadie se entera hasta que se secan las plantas."
+      },
+      "anatomy": {
+        "caption": "Así se lee una línea de tareas programadas",
+        "parts": [
+          [
+            "10",
+            "minuto"
+          ],
+          [
+            "3",
+            "hora"
+          ],
+          [
+            "* * *",
+            "cualquier día, mes y día de la semana"
+          ],
+          [
+            "root",
+            "con qué usuario se lanza"
+          ],
+          [
+            "/opt/…",
+            "qué orden ejecuta"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "crontab -l",
+          "does": "enseña las tareas programadas de tu usuario"
+        },
+        {
+          "cmd": "ls /etc/cron.d",
+          "does": "lista las tablas de tareas del sistema"
+        },
+        {
+          "cmd": "cat archivo",
+          "does": "enseña el contenido de un archivo"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que recuerda",
+          "text": "La copia de los pedidos se guarda en un disco pequeño que hay enchufado detrás del ordenador del almacén. Lo compré yo. La semana pasada vi a Sam cargando el móvil ahí detrás."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La tarea la puse yo en la tabla del sistema, no en la de ningún usuario. El programa copia y, si algo va mal, lo apunta en su registro y manda el correo. No comprueba antes si el disco está puesto."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "La alarma de una nave que salta sola cada noche a la misma hora no tiene fantasmas: tiene un temporizador. Cuando algo pasa siempre a la misma hora y sin nadie delante, busca la tabla de horarios antes que al culpable."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Las tareas del sistema están en /etc/cron.d. En cada línea, los dos primeros números son minuto y hora. Hay varios programas de copia parecidos: solo uno está a las 03:10 y sin almohadilla delante. Abre ese programa y verás en qué archivo escribe."
+        }
+      ],
+      "debrief": "Has leído una tabla de tareas programadas, has seguido el hilo hasta el programa y de ahí hasta su registro. La copia fallaba porque el disco de destino no estaba conectado. Cuatro noches sin copia de seguridad por un cable.",
+      "everyday": "Las copias automáticas del móvil o del ordenador fallan igual, en silencio: sin espacio, sin wifi, con el disco desenchufado. Comprobar de vez en cuando que la última copia existe es lo único que cuenta.",
+      "red": "Las tareas programadas interesan mucho a un atacante: se ejecutan solas y a menudo como administrador. Si puede modificar el programa que lanza una de ellas, la máquina trabajará para él cada noche.",
+      "blue": "Se revisa qué tareas hay, quién puede modificar sus programas y si alguien lee sus avisos. Una copia que falla debe hacer ruido hasta que alguien la arregle.",
+      "closing": "Sam (rascándose la nuca frente al enchufe): Vale, fui yo. Desenchufé el disco de copias para cargar el móvil y se me pasó volver a conectarlo.\nMara (pegando una etiqueta amarilla en el cable): Pues aquí tienes tu pegatina nueva: «NO TOCAR (va por ti, Sam)»."
+    }
+  ],
+  "actEnding": {
+    "title": "Acto II completado · Lo que está encendido",
+    "scene": [
+      "Mara: Entonces, ¿nos han atacado o no?",
+      "Lara: No. Un programa atascado, un servidor de pruebas olvidado, un ajuste cambiado y un disco desenchufado. Cuatro despistes.",
+      "Mara: Casi prefería un ataque. Eso se le puede echar en cara a alguien de fuera.",
+      "Nico: Me doy por aludido.",
+      "Sam: Y yo."
+    ],
+    "learned": [
+      "Ver qué programas están en marcha y cuál gasta más",
+      "Saber qué puertos escuchan y si dan a la red o solo a la máquina",
+      "Leer los ajustes con los que arranca un programa",
+      "Seguir una tarea programada hasta su registro"
+    ],
+    "next": "Hasta aquí has mirado una sola máquina por dentro. En la tienda hay más: el router, la impresora de etiquetas, el servidor de fotos. Esta mañana ha habido un corte de luz y Sam dice que «la impresora ha desaparecido»."
+  }
+}

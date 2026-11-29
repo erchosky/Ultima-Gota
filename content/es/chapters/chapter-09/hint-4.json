@@ -2,5 +2,6 @@
   "id": "H09-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Con demo.pera consulta /api/me, pulsa Cerrar sesión y vuelve a Mi cuenta. Registra perfil permitido antes y respuesta denegada en la consulta nueva posterior."
+  "text": "Guía paso a paso: abre /mi-cuenta con demo.pera (permitido), pulsa cerrar sesión y vuelve a entrar o recargar /mi-cuenta para registrar el 401; luego confirma con Mara.",
+  "who": "Lara"
 }

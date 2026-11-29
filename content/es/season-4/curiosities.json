@@ -1,0 +1,38 @@
+[
+  {
+    "id": "comentario",
+    "title": "Una firma en la configuración",
+    "clue": "Mira los comentarios del servicio de etiquetas.",
+    "story": "Dani dejó una configuración útil. La firma prueba una instalación, no una intención."
+  },
+  {
+    "id": "cumpleanos",
+    "title": "La etiqueta de cumpleaños",
+    "clue": "Sam conserva su cola de etiquetas.",
+    "story": "Una plantilla de cumpleaños espera al viernes entre pedidos de verdad."
+  },
+  {
+    "id": "historial",
+    "title": "Salir del editor",
+    "clue": "La cuenta del servicio también tiene historial oculto.",
+    "story": "Alguien buscó cómo salir de vim. Saber preguntar también cuenta."
+  },
+  {
+    "id": "cafetera",
+    "title": "Una cafetera muy informada",
+    "clue": "El catálogo tiene un aviso que no afecta a las etiquetas.",
+    "story": "No hace falta conectar la cafetera a todo lo que hay en el obrador."
+  },
+  {
+    "id": "pedido",
+    "title": "Las primeras quince cajas",
+    "clue": "No todas las copias guardan claves.",
+    "story": "Mara guardó el primer pedido de Tere. Ahora es una costumbre de los jueves."
+  },
+  {
+    "id": "tarjeta",
+    "title": "El teléfono tachado",
+    "clue": "La carpeta del escáner guarda papeles del mostrador.",
+    "story": "La tarjeta de Arturo tiene un teléfono tachado. No demuestra quién lo tachó ni por qué."
+  }
+]

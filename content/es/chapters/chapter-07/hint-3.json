@@ -2,5 +2,6 @@
   "id": "H07-3",
   "level": 3,
   "type": "action",
-  "text": "Introduce solo las credenciales encontradas y compara la respuesta de perfil con demo.pera."
+  "text": "Después de iniciar sesión, asegúrate de consultar «Mi cuenta» (/api/me) para comprobar qué identificador y nombre devuelve el servidor.",
+  "who": "Nico"
 }

@@ -2,5 +2,6 @@
   "id": "H10-4",
   "level": 4,
   "type": "explicit-guide",
-  "text": "Entra como Alba, comprueba /api/me, abre /pedido?id=203 y cambia a 204. Conserva la respuesta con ownerId de Bruno y repite 204 como Bruno en otra sesión autorizada."
+  "text": "Guía paso a paso: con Alba consulta /pedido?id=203 y luego /pedido?id=204 (anota la URL de /api/orders?id=204 en Red); luego inicia sesión como Bruno y abre el 204 para contrastarlo.",
+  "who": "Lara"
 }

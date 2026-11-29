@@ -4,7 +4,7 @@
   "act": 2,
   "title": "Una cuenta que seguía viva",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 07 después de las 10:00 (sin duración impuesta)",
+  "narrativeTime": "Revisión · día 3. Las horas del Día 0 pertenecen a sus registros históricos.",
   "sender": "Vera",
   "prerequisites": [
     "UG-03",
@@ -28,7 +28,7 @@
     "id": "S07",
     "action": "iniciar sesión y reconocer la identidad con la que se trabaja."
   },
-  "narrativeEntry": "Confirmo que demo.pera es una cuenta de pruebas nuestra. Puedes comprobar estas credenciales en la copia preparada; no las uses en ningún otro lugar. Al iniciar sesión, la tienda debería mostrar con qué identidad estás trabajando. Una bienvenida no basta: consulta también el perfil recibido del servidor y compáralo con la cuenta que introdujiste. No vamos a abrir pedidos ajenos todavía. Si una contraseña no funciona, el diagnóstico distinguirá un escenario sin preparar de una respuesta que deniega el acceso. Guarda la identidad y la referencia del recurso del que salieron los datos; el cuaderno mantendrá el secreto oculto cuando cierres el caso.",
+  "narrativeEntry": "Vera: Sí, demo.pera era nuestra cuenta de pruebas para las visitas. Si todavía sigue viva, cualquiera que haya abierto ese archivo tiene puerta de entrada.\nArturo: Yo por si acaso la borraba ya a ciegas, ¿eh?\nMara: ¿Y si la usa alguien de reparto o una prueba? Te autorizo a probarla en la copia preparada.\nLara: Inicia sesión con esas credenciales y comprueba qué identidad reconoce realmente el servidor, sin abrir pedidos de nadie todavía y sin dejar la contraseña en tus notas.",
   "whyItMatters": "nadie sabe si las credenciales de la campaña siguen funcionando. Vera confirma que la cuenta es de pruebas.",
   "learningObjective": "introducir las credenciales de laboratorio y comprobar el nombre y los datos mínimos de la cuenta autenticada.",
   "scenarioVersion": 1,
@@ -41,10 +41,9 @@
   ],
   "predictionQuestion": "¿Una pantalla que dice bienvenida basta para saber qué cuenta reconoce el servidor?",
   "guidedSteps": [
-    "Una sesión válida debe corresponder a una identidad comprobable del servidor.",
     "Usa el formulario de acceso de la tienda y después Mi cuenta.",
     "Introduce solo las credenciales encontradas y compara la respuesta de perfil con demo.pera.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y el equipo para confirmar lo que acabas de probar con un clic."
   ],
   "hintIds": [
     "H07-1",
@@ -71,10 +70,14 @@
     "resource": "POST /api/login; GET /api/me",
     "observation": "el servidor establece una sesión de esa cuenta y el perfil corresponde a su identidad. Mostrar una pantalla de bienvenida falsa no cuenta."
   },
-  "debrief": "unas credenciales expuestas importan si todavía conceden acceso. El cuaderno conserva la identidad, con la contraseña oculta por defecto.",
+  "debrief": "La cuenta de pruebas permite iniciar una sesión y consultar su perfil. Encontrar la credencial y comprobar que funciona son dos observaciones distintas. La comparación confirma que revocarla no impide el acceso de una cuenta legítima de control.",
   "understandingCheck": {
     "question": "¿Qué añade esta prueba al hallazgo del archivo?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-07",
@@ -106,5 +109,7 @@
     "report": "reports/browser-act-two-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Entra en la tienda con la cuenta de pruebas que encontraste y confirma si sigue viva y quién dice el sistema que eres.",
+  "closingMessage": "Vera (resoplando frente a la pantalla): Seguía funcionando… Entra sin rechistar.\nArturo: ¿Qué te dije, Mara? Ahí entraba hasta el repartidor del pan.\nLara (anotando): Podía entrar cualquiera que leyera el archivo público. Todavía no sabemos quién entró aquel día."
 }

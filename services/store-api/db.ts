@@ -6,7 +6,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, data TEXT N
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY,campaign TEXT NOT NULL,generation INTEGER NOT NULL,chapter INTEGER NOT NULL,corrected INTEGER NOT NULL DEFAULT 0,active INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS tickets(hash TEXT PRIMARY KEY,run TEXT NOT NULL,expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,run TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,run TEXT NOT NULL,data TEXT NOT NULL);`);
+CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,run TEXT NOT NULL,data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_run_seq ON events(run,seq);`);
 // Migración aditiva: no elimina escenarios ni las bases de progreso existentes.
 const columns=new Set((db.prepare('PRAGMA table_info(runs)').all() as {name:string}[]).map(r=>r.name));
 for(const column of ['resource_clean','account_disabled','orders_checked','profile_allowlist','error_clean','quantity_checked','description_text','message_text','review_text'])if(!columns.has(column))db.exec(`ALTER TABLE runs ADD COLUMN ${column} INTEGER NOT NULL DEFAULT 0`);
@@ -20,6 +21,7 @@ export function product(id:number):Product|undefined {
   return row ? JSON.parse(row.data) : undefined;
 }
 export function ticket(run:string) {
+  db.prepare('DELETE FROM tickets WHERE expires<=?').run(Date.now());
   const value=token(); db.prepare('INSERT INTO tickets VALUES(?,?,?)').run(hash(value),run,Date.now()+120_000); return value;
 }
 export interface Run {id:string;chapter:number;corrected:number;campaign:string;generation:number;resource_clean:number;account_disabled:number;orders_checked:number;profile_allowlist:number;error_clean:number;quantity_checked:number;description_text:number;message_text:number;review_text:number;demo_nonce:string}

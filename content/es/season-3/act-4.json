@@ -1,0 +1,383 @@
+{
+  "act": {
+    "number": 4,
+    "title": "Albaranes y logos",
+    "intro": "El portal deja descargar albaranes y subir el logo del bar. Son las dos únicas partes que tocan archivos del servidor. Esta noche se lanza la campaña de cajas, y el último encargo es de Mara: entrar como entraría un desconocido."
+  },
+  "levels": [
+    {
+      "id": 14,
+      "title": "El albarán de al lado",
+      "sender": "Javi",
+      "start": "/albaranes",
+      "brief": "Necesito los albaranes en la PDA, pero este enlace me deja escribir el nombre del archivo. Nico ha dejado unas notas en la lista para explicar dónde guarda cada cosa. Comprueba qué puede enseñar esa descarga fuera de los albaranes del bar y deja que mi documento normal siga abriendo.",
+      "mission": "Comprueba qué archivos permite pedir la página de albaranes y conserva solo los autorizados.",
+      "concept": {
+        "title": "Salirse de la carpeta",
+        "text": "Cuando una web abre un archivo cuyo nombre viene en la dirección, espera un nombre de su carpeta. Pero en las rutas, dos puntos seguidos significan «la carpeta de arriba». Si el servidor une su carpeta con lo que tú escribes y no lo revisa, puedes subir y bajar por el disco y pedirle archivos que nunca quiso enseñar.",
+        "analogy": "Pides en un archivo municipal «la carpeta 12 del armario B». Si el funcionario obedece al pie de la letra, también te trae «la carpeta 12, y de paso lo que hay en el despacho de al lado»."
+      },
+      "anatomy": {
+        "caption": "Así se sube una carpeta",
+        "parts": [
+          [
+            "/srv/portal/albaranes/",
+            "la carpeta que el portal quería usar"
+          ],
+          [
+            "../",
+            "sube un nivel: /srv/portal/"
+          ],
+          [
+            "config/archivo",
+            "y baja a la carpeta de al lado"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Mis albaranes",
+          "does": "la lista de documentos y las notas de Nico"
+        },
+        {
+          "cmd": "Barra de direcciones",
+          "does": "escribe una dirección del portal y pulsa Intro"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Javi · lo que vio",
+          "text": "El mensaje de error decía algo como «no existe el archivo» y luego una ruta larga que empezaba por srv. Y en la lista de albaranes hay un tercer enlace que no es un albarán: son notas de Nico."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "La página coge lo que viene detrás de «doc igual a», lo pega detrás de la carpeta de albaranes y abre el resultado. Pensé que solo llegarían los nombres de los enlaces que yo pongo. Las notas las dejé ahí para acordarme de dónde está cada cosa."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Un botones de hotel que lleva las maletas «a la habitación que diga la etiqueta» las llevará también a la suite del director si alguien cambia la etiqueta. Quien obedece una dirección escrita por otro debería comprobar que no sale de su planta."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Abre las notas de Nico desde la lista: dicen en qué carpeta están los albaranes y en cuál, al lado, la configuración, con el nombre del archivo. Desde la carpeta de albaranes, para llegar a la de al lado hay que subir un nivel y entrar en la otra. Escribe ese camino donde va el nombre del documento."
+        }
+      ],
+      "debrief": "Has pedido un archivo de fuera de la carpeta de albaranes y el portal te lo ha servido. Bastaron dos puntos y una barra para subir un nivel. El archivo de configuración tenía una clave de pagos de demostración.",
+      "everyday": "Aparece en cualquier web con «descargar factura», «ver PDF», «exportar» o «idioma=es»: siempre que el nombre de un archivo viaja en la dirección. Con este fallo se han leído contraseñas, claves y código de servidores reales.",
+      "red": "Quien ataca cambia el nombre del documento por rutas hacia archivos conocidos del sistema o de la aplicación. Los mensajes de error que enseñan rutas completas le dan el mapa.",
+      "blue": "El servidor no abre rutas escritas por el usuario. Usa un identificador y busca el archivo en una lista propia, o resuelve la ruta final y comprueba que sigue dentro de la carpeta permitida. Y los errores no enseñan rutas.",
+      "closing": "Javi (negando con la cabeza): Y yo que pensaba que me había equivocado tecleando la ruta.\nNico (corrigiendo sobre la marcha): Te equivocaste bien. Lo arreglo fácil: voy a quitar los «punto punto barra» de lo que llegue.\nLara (mirándole de reojo): Nico…\nNico (levantando un dedo): ¿Qué pasa ahora?\nLara (con media sonrisa): Nada. Aplícalo y lo volvemos a probar.",
+      "fix": {
+        "question": "¿Cuál es el arreglo sólido?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la descarga de albaranes.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Que el portal acepte un número de albarán y busque él el archivo, comprobando que pertenece a ese bar.",
+            "ok": true,
+            "why": "El usuario ya no escribe rutas: elige un documento de los suyos. No queda nada con lo que salirse de la carpeta."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "title": "El filtro de Nico",
+      "sender": "Lara",
+      "start": "/albaranes",
+      "brief": "Nico dice que borró los trozos de ruta que sobraban. Quiero comprobar qué pasa con el texto que queda después de borrarlos. Las notas de albaranes siguen disponibles; no hace falta recordar el archivo de otra partida. Prueba ese filtro y después la corrección que debe rechazar lo que no sea un documento permitido.",
+      "mission": "Vuelve a atacar el filtro provisional y comprueba una regla que conserve los albaranes válidos.",
+      "concept": {
+        "title": "Por qué fallan los filtros que borran",
+        "text": "Arreglar un fallo quitando los caracteres peligrosos parece razonable y casi nunca funciona. Si el filtro pasa una sola vez, se le puede dar un texto que al perder un trozo se recompone en lo prohibido. Y hay otras formas de escribir lo mismo. La defensa buena no limpia lo malo: acepta solo lo que reconoce como bueno.",
+        "analogy": "Es tachar en una carta la palabra «pasa». Si alguien escribe «papasasa» y tachas la que ves en medio, lo que queda a los lados se junta y vuelve a decir «pasa»."
+      },
+      "anatomy": {
+        "caption": "Así se recompone el texto",
+        "parts": [
+          [
+            "....//",
+            "lo que escribes"
+          ],
+          [
+            "..",
+            "queda"
+          ],
+          [
+            "../",
+            "esto es lo que el filtro borra"
+          ],
+          [
+            "/",
+            "queda"
+          ],
+          [
+            "→ ../",
+            "lo que queda, junto"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Mis albaranes",
+          "does": "igual que antes"
+        },
+        {
+          "cmd": "Barra de direcciones",
+          "does": "escribe una dirección del portal y pulsa Intro"
+        },
+        {
+          "cmd": "La página de error",
+          "does": "enseña la ruta que el portal ha intentado abrir después de filtrar"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Javi · lo que nota",
+          "text": "Yo he probado lo mismo de ayer y ahora me dice que no existe el archivo. Pero en el mensaje la ruta sale cambiada: los puntos que puse ya no están."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "El filtro recorre el texto, y cada vez que encuentra punto, punto, barra, lo quita. Lo hace una vez, de principio a fin, y abre lo que queda. Me parecía imposible de saltar: si no hay punto-punto-barra, no se puede subir."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un control de equipajes que retira «las botellas», alguien lleva una botella dentro de otra botella cortada. Retiran la de fuera y pasa la de dentro. Un control que quita cosas en lugar de decidir qué deja pasar siempre tiene un envoltorio que lo engaña."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Mira el mensaje de error después de un intento: te enseña exactamente qué ha quedado tras el filtro. Ahora construye el trozo de subir de forma que, si le arrancan del medio un punto-punto-barra, las piezas de los lados se junten formando otro punto-punto-barra."
+        }
+      ],
+      "debrief": "El filtro borraba «../» una sola vez, y lo que quedaba se recomponía en otro «../». Nico cambió el síntoma y dejó la causa: el portal seguía abriendo rutas escritas por el usuario.",
+      "everyday": "Filtros de palabras en comentarios, cortafuegos que borran etiquetas, limpiadores de nombres de archivo: todos tienen historias de alguien que escribió lo prohibido «envuelto» para que el propio filtro lo desenvolviera.",
+      "red": "Ante un filtro, el atacante averigua qué quita y cómo, y prueba variantes: duplicar, anidar, cambiar mayúsculas, codificar. Los mensajes de error que enseñan el resultado le ahorran el trabajo.",
+      "blue": "Lista de lo permitido, no de lo prohibido: aquí, solo nombres de albarán con un formato exacto. Y además comprobar la ruta final ya resuelta, no el texto de entrada.",
+      "closing": "Nico (admitiendo la derrota): Borrar trozos de texto no era arreglar. Ahora rechazo todo lo que no sea un albarán permitido y Tere sigue bajando el suyo.\nArturo (esperando otra vez junto a la puerta): Oye Mara, ¿confirmo a los bares lo del jueves o no?\nMara (sin apartar la vista del informe): Todavía no.\nVera (levantando la vista): Queda la subida del logo de Tere.",
+      "fix": {
+        "question": "¿Qué enseña este nivel sobre los arreglos?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la descarga de albaranes.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Que hay que aceptar solo lo que encaja con un formato conocido y rechazar todo lo demás.",
+            "ok": true,
+            "why": "Un nombre como «albaran-0412.txt» se describe con un patrón exacto. Lo que no encaje, no se abre. No hay nada que envolver."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "title": "El logo de Tere",
+      "sender": "Tere",
+      "start": "/logo",
+      "brief": "Tere (muy animada en el mostrador): ¡Ya puedo subir el logo del bar para que salga en los albaranes! Me lo ha hecho mi sobrina y el portal dice que solo admite PNG.\nMara (mirando el formulario): Suena bien.\nTere (leyendo un audio de su sobrina): Es que mi sobrina dice: «Tía, pregunta cómo comprueban que es una imagen, porque si solo miran el nombre del archivo, eso es poner una pegatina». Prueba a subir algo que no sea imagen con ese truco; yo con la pantalla rota no acierto.",
+      "mission": "Contrasta qué tipo de contenido entrega el logo y protege la subida conservando el logo de Tere.",
+      "concept": {
+        "title": "Subir archivos",
+        "text": "Dejar que un usuario suba un archivo es dejarle escribir en el servidor. Si la web solo comprueba el nombre, y además lo comprueba mal, se le puede colar otra cosa. El peligro llega después, cuando el servidor entrega ese archivo: si lo sirve como página en lugar de como imagen, el navegador de quien lo abra lo tratará como parte del portal.",
+        "analogy": "Es un guardarropa que acepta «solo abrigos» y lo comprueba leyendo la etiqueta que el propio cliente ha cosido. Nadie abre la bolsa."
+      },
+      "anatomy": {
+        "caption": "Así se lee el nombre en dos sitios",
+        "parts": [
+          [
+            "logo",
+            "nombre"
+          ],
+          [
+            ".png",
+            "lo que busca la comprobación: «contiene .png»"
+          ],
+          [
+            ".html",
+            "lo que mira la entrega: la última extensión"
+          ]
+        ]
+      },
+      "tools": [
+        {
+          "cmd": "Logo de mi bar",
+          "does": "el formulario: nombre del archivo y contenido"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "La cabecera X-Tipo-Entregado",
+          "does": "en Red: como qué tipo de archivo lo sirve el portal"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Tere · lo que hizo",
+          "text": "Yo subí logo-rincon.png y salió bien: dice que lo entrega como imagen. Mi sobrina dice que el nombre de un archivo puede tener más de un punto, que pruebe eso."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Para saber si es una imagen miro que el nombre contenga «.png». En cualquier sitio del nombre, no solo al final. Y para decidir cómo lo entrego después, miro lo que va detrás del último punto. Son dos comprobaciones distintas hechas en dos sitios."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "En un aeropuerto, un control mira que la maleta lleve la etiqueta de la compañía y otro, más adelante, decide a qué avión va leyendo otra etiqueta distinta. Si no leen lo mismo, una maleta puede pasar el primero como una cosa y viajar como otra."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Sube primero un nombre normal y mira en Red como qué tipo lo entrega. Luego piensa en un nombre que contenga el trozo que busca la comprobación pero que termine en otra extensión, de las que un navegador abre como página. Súbelo y mira qué dice el portal."
+        }
+      ],
+      "debrief": "El portal aceptó el archivo porque su nombre contenía «.png» y luego lo entregó según su extensión final, que no era de imagen. Dos comprobaciones que no miraban lo mismo. En un servidor real, ese archivo se abriría como página del propio portal.",
+      "everyday": "Fotos de perfil, currículums, justificantes, adjuntos de un formulario de contacto: cualquier subida es una puerta. Por ahí han entrado desde páginas falsas para robar sesiones hasta programas que toman el control del servidor.",
+      "red": "Quien ataca prueba dobles extensiones, mayúsculas, tipos declarados falsos y archivos que son dos cosas a la vez. Busca la diferencia entre lo que la web comprueba al subir y lo que hace al entregar.",
+      "blue": "Se comprueba el contenido real del archivo, no su nombre. El servidor le pone un nombre propio, lo guarda fuera de las carpetas que sirve la web y lo entrega siempre con el tipo que él decide, desde otro dominio si puede ser.",
+      "closing": "Tere (satisfecha): La pegatina era solo el nombre del archivo, y mi logo bueno sigue viéndose limpio tras el arreglo.\nSam (asomándose al cristal de entrada): Oye… ese chico que acaba de llamar a la puerta es el que venía a instalar cosas con Arturo.\nLara (acercándose a abrir): Es Dani. Dice que viene a devolver un cable; dile que espere un minuto mientras cerramos la revisión.",
+      "fix": {
+        "question": "¿Cómo se acepta una imagen con seguridad?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la subida de logos.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Comprobando el contenido, guardándolo con un nombre elegido por el servidor y entregándolo siempre como imagen.",
+            "ok": true,
+            "why": "Nada de lo que decide el usuario (nombre, extensión, tipo declarado) influye en cómo se guarda ni en cómo se sirve."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "title": "La noche de la campaña",
+      "sender": "Mara",
+      "start": "/",
+      "brief": "Mara (cerrando el cuaderno del mostrador): Antes de mandar la campaña quiero una última revisión independiente.\nLara (separando los dos entornos): Esta es la copia de control que guardamos antes de corregir las sesiones y los albaranes; tus arreglos siguen firmes en la tienda buena.\nNico (apuntando los datos): Para entrar como bar en esta copia tienes las credenciales de práctica: usuario tere y clave rincon-2026. Encadena lo aprendido hasta la preparación de campaña.",
+      "mission": "Encadena los hallazgos de esta copia anterior, alcanza la preparación de campaña y verifica sus correcciones.",
+      "concept": {
+        "title": "Revisión sin guion",
+        "text": "Aquí no hay técnica nueva. Hay un portal con casi todo arreglado y una pregunta: ¿queda algún camino? Se responde con método: recorrer cada parte, probar en cada una lo que ya sabes, apuntar lo que resiste y lo que cede, y encadenar. Un fallo pequeño rara vez basta; dos pequeños, seguidos, suelen bastar.",
+        "analogy": "Es la última vuelta del encargado antes de cerrar el local: no mira «si hay algo raro», repasa puerta por puerta, ventana por ventana, en el mismo orden de siempre."
+      },
+      "tools": [
+        {
+          "cmd": "Pestaña Página",
+          "does": "el portal tal como lo ve Tere: enlaces y formularios funcionan"
+        },
+        {
+          "cmd": "Pestaña Código",
+          "does": "el HTML que ha enviado el portal, incluido lo que la página no enseña"
+        },
+        {
+          "cmd": "Pestaña Red",
+          "does": "cada petición enviada y su respuesta completa, con estado y cabeceras"
+        },
+        {
+          "cmd": "Pestaña Cookies",
+          "does": "las cookies que guarda tu navegador de práctica; se pueden editar"
+        },
+        {
+          "cmd": "Pestaña Mesa",
+          "does": "escribe o retoca una petición a mano y envíala"
+        },
+        {
+          "cmd": "Barra de direcciones",
+          "does": "escribe una dirección del portal y pulsa Intro"
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que sabe",
+          "text": "Nico me ha enseñado su lista de arreglos: el buscador, la pantalla de entrar, el cupón, las cantidades, el precio, los pasos del pedido. De los albaranes me dijo «eso también, lo arreglé el primero». Y de cómo recuerda el portal quién ha entrado no me ha dicho nada."
+        },
+        {
+          "who": "Nico · cómo lo montó",
+          "text": "Lo que arreglé al final lo arreglé bien, porque ya había aprendido. Lo que arreglé al principio… Hay un arreglo de los primeros días, el del filtro, que Lara me dijo que rehiciera y no he vuelto a tocar. Y hay un cambio que dejé «provisional» y apunté en la configuración para no olvidarme. Arturo metía prisa con la fecha, pero la decisión de dejarlo para luego fue mía."
+        },
+        {
+          "who": "La libreta de Lara · en otro sitio",
+          "text": "Un fontanero que revisa una casa antes de entregarla abre todos los grifos, también los que cambió él la semana pasada. Los arreglos antiguos son los más sospechosos: se hicieron sabiendo menos. En cualquier sistema, vuelve a probar lo que ya se dio por cerrado."
+        },
+        {
+          "who": "Lara · un paso antes",
+          "text": "Recorre el menú entero y prueba en cada sección lo que aprendiste en su nivel. Casi todo aguantará. Cuando algo ceda, no busques ahí la página de Mara: busca información. Un archivo de configuración suele decir cómo funcionan otras partes. Con eso, vuelve a la parte del portal que decide quién eres."
+        }
+      ],
+      "debrief": "Has encontrado el camino que quedaba: un arreglo antiguo y flojo en los albaranes te dio el archivo de configuración; ese archivo decía cómo se construía la sesión y cuál era la cuenta de gerencia; con eso fabricaste la cookie. Ninguna de las dos cosas sola llegaba a la página de Mara.",
+      "everyday": "Las intrusiones reales casi nunca son un fallo espectacular. Son una cadena: un archivo que no debía leerse, un dato dentro que explica otra cosa, y una puerta que con ese dato se abre.",
+      "red": "Así trabaja una auditoría de verdad: se recorre todo, se vuelve sobre los arreglos antiguos y se encadena lo que se va encontrando hasta ver adónde llega. Lo que se entrega al cliente es ese camino, paso a paso.",
+      "blue": "Cada fallo cerrado deja una prueba que se repite sola. Los arreglos «provisionales» tienen fecha. Y las defensas se ponen en capas, para que un fallo pequeño no baste para llegar al final.",
+      "closing": "Mara (guardando el acta final): Esta copia demuestra por qué no valía abrir con el sistema provisional. La versión corregida ya tiene las pruebas pasadas.\nLara (sonriendo mientras apagan luces): Mañana sale el correo a los bares con todo documentado.",
+      "fix": {
+        "question": "Mara pregunta qué cambiar en la forma de trabajar para que no vuelva a pasar. ¿Qué eliges?",
+        "options": [
+          {
+            "text": "Rechazar temporalmente todas las peticiones para la descarga de albaranes.",
+            "ok": false,
+            "why": "El filtro corta el experimento y también una petición normal que necesita Tere. Vuelve a probar ambos usos para ver el efecto; puedes cambiar la propuesta sin penalización."
+          },
+          {
+            "text": "Que cada arreglo deje una prueba automática y que alguien distinto del autor revise antes de publicar.",
+            "ok": true,
+            "why": "Las pruebas evitan que un arreglo se deshaga sin que nadie lo note, y unos segundos ojos ven lo que el autor da por hecho."
+          },
+          {
+            "text": "Cambiar el aviso de la página para ocultar el resultado inesperado.",
+            "ok": false,
+            "why": "El aviso no cambia los permisos ni las reglas de la petición. Repite el experimento: el resultado indebido sigue siendo posible aunque la pantalla lo explique de otra manera."
+          }
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Temporada 3 completada · La campaña de cajas",
+    "scene": [
+      "Al día siguiente, a las nueve y cuarto de la mañana, sale el correo a los cuarenta bares.",
+      "Vera: Ya hay seis pedidos. Todos pagados. Ninguno en negativo.",
+      "Tere: El mío el primero, que conste. Y con el logo.",
+      "Mara ha pegado en la pared, al lado del mapa de la red, una hoja nueva: «Antes de abrir: atacarlo, usarlo y que lo mire otro».",
+      "Arturo ha llamado dos veces para preguntar por qué no salió anoche: se lo había prometido al bar de la plaza.",
+      "Mara: Sale cuando está comprobado. Y cuándo sale lo decido yo, Arturo.",
+      "Dani ha dejado por escrito qué cambiaría en el lector y en la impresora. Tiene sentido. También dice que la carpeta del escáner sin clave «se lo mandó Arturo».",
+      "Lara: En la nota que dejó dentro de esa carpeta lo contaba de otra manera. No digo que mienta. Lo apunto: una cosa es lo que propone, que se puede comprobar, y otra lo que cuenta.",
+      "Nico: Oye, Mara. Lo de anoche, lo de que alguien llegara a tu página… ¿Y si se puede llegar desde ahí al ordenador donde está el portal?",
+      "Lara: Esa es otra pregunta. Y otra temporada."
+    ],
+    "learned": [
+      "Leer archivos fuera de la carpeta prevista",
+      "Saltar un filtro que borra en lugar de validar",
+      "Encontrar la diferencia entre lo que se comprueba y lo que se entrega al subir archivos",
+      "Encadenar dos fallos pequeños en una revisión sin guion",
+      "Elegir el arreglo de cada fallo y saber por qué los otros no bastan"
+    ],
+    "next": "La próxima temporada cruza la puerta del obrador: qué pasa cuando un fallo de la web permite llegar a la máquina que hay detrás."
+  }
+}

@@ -4,8 +4,8 @@
   "act": 1,
   "title": "El precio fantasma",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 02 después de las 10:00 (sin duración impuesta)",
-  "sender": "Lara",
+  "narrativeTime": "Revisión · día 1. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Vera",
   "prerequisites": [
     "UG-01"
   ],
@@ -21,8 +21,8 @@
     "id": "S02",
     "action": "localizar una petición concreta en la pestaña Red del navegador."
   },
-  "narrativeEntry": "La ficha de pera ya abre donde queríamos. Sam conserva una hoja que indica 2,10 euros, pero en la página aparecen 2,40. Aún no sabemos dónde nace la diferencia. El navegador pide datos a la tienda y luego los presenta; esas peticiones se pueden observar en una herramienta llamada Red. Te mostraré cómo abrirla antes de recargar. Habrá varias filas porque la página también pide imágenes y estilos. Hoy solo necesitamos encontrar la petición del producto 2 y copiar su dirección y su método, la palabra que indica el tipo de petición. Leeremos su contenido en el próximo caso.",
-  "whyItMatters": "la ficha de un producto y la hoja de almacén muestran precios diferentes. Lara pide comprobar qué está consultando el navegador.",
+  "narrativeEntry": "Vera (leyendo el móvil): Mara, la clienta del segundo pregunta si la pera está a 2,10 € o a 2,40 €, que ve los dos precios. Me vuelve a escribir en cinco minutos.\nArturo (sacando una tarjeta del bolsillo): Eso pasa por montar webs con un chico en bici, Mara. Fírmame el alta de mantenimiento y te quito ese 2,40 € en cinco minutos.\nMara (cruzando los brazos): Aquí nadie borra nada a ciegas sin saber por qué salió mal.\nLara (señalando la pantalla): Antes de hacer caso al comercial, mira en Red qué ha pedido la página al almacén al abrir la pera, como quien mira la comanda que entró a cocina.",
+  "whyItMatters": "Una clienta pregunta a Vera cuál de los dos precios de la pera es el bueno. Antes de contestar hay que saber qué pide la página.",
   "learningObjective": "abrir Red, cargar la ficha por su identificador y seleccionar la petición de datos correspondiente. Explica cómo distinguirla de imágenes y estilos sin exigir conocerlos de antemano.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -34,10 +34,9 @@
   ],
   "predictionQuestion": "¿Verás una sola petición al recargar una ficha con imagen y datos?",
   "guidedSteps": [
-    "Una página puede pedir varias piezas; necesitamos la de datos del producto.",
-    "Abre Red en las herramientas de Firefox antes de recargar la ficha.",
+    "Abre las herramientas del navegador (F12, o clic derecho y «Inspeccionar»), entra en la pestaña Red y recarga la ficha.",
     "Busca la fila cuya dirección incluye /api/products e id=2; no el archivo de imagen.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H02-1",
@@ -64,10 +63,14 @@
     "resource": "GET /api/products?id=2",
     "observation": "registrar la dirección, el método visible y el producto solicitado. El método se observa; todavía no se modifica."
   },
-  "debrief": "la página provoca peticiones. El cuaderno conserva la petición para investigar su respuesta.",
+  "debrief": "Has localizado la petición que devuelve una ficha concreta y la has distinguido del catálogo, el código y los estilos. Todavía falta leer sus datos.",
   "understandingCheck": {
     "question": "¿Por qué hay varias filas en Red al abrir una ficha?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Revisa el recurso de cada fila: no todas las direcciones representan una ficha del catálogo.",
+      "Varias filas no prueban reintentos. Comprueba si piden el mismo recurso y si la primera consulta falló."
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-02",
@@ -99,5 +102,7 @@
     "report": "reports/browser-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "closingMessage": "Vera (apuntando el dato): Ya tengo dónde pregunta la página. Qué rápido cuando sabes qué fila mirar.\nArturo (guardando el maletín con gesto torcido): Bueno, ya veréis cuando queráis arreglarlo… eso lleva horas de técnico.\nNico (llegando con el portátil en la mano): Tengo la petición exacta. Ahora compruebo qué devolvió de verdad el servidor.",
+  "studentObjective": "Mira en Red qué petición exacta manda la web al abrir la pera para pasarle a Nico el método y la dirección."
 }

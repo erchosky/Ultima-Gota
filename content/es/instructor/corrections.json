@@ -1,0 +1,218 @@
+{
+  "5": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Usar el precio recibido del servidor en cada ficha."
+      },
+      {
+        "id": "screen",
+        "text": "Fijar 210 céntimos para todos los productos."
+      },
+      {
+        "id": "remove",
+        "text": "Cambiar el precio solo editando el texto del navegador."
+      }
+    ],
+    "feedback": "Fijar un precio para todos puede estropear otros productos; editar una vista local no corrige su presentación al recargar."
+  },
+  "6": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Retirar la credencial del recurso público conservando la página de campaña."
+      },
+      {
+        "id": "screen",
+        "text": "Dejar la credencial en un comentario del mismo archivo."
+      },
+      {
+        "id": "remove",
+        "text": "Cambiar el nombre del archivo y conservar su contenido público."
+      }
+    ],
+    "feedback": "Los comentarios y los nombres nuevos siguen enviando el dato al navegador. Revisa qué información queda distribuida."
+  },
+  "7": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Revocar la cuenta expuesta y comprobar que una cuenta autorizada mantiene acceso."
+      },
+      {
+        "id": "screen",
+        "text": "Retirar el enlace al inicio de sesión para todas las cuentas."
+      },
+      {
+        "id": "remove",
+        "text": "Ocultar el nombre de la cuenta expuesta en la bienvenida."
+      }
+    ],
+    "feedback": "Ocultar controles o textos no revoca una credencial; impedir todos los accesos también rompe el uso legítimo."
+  },
+  "10": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Comprobar en el servidor que cada pedido pertenece a la cuenta que lo pide."
+      },
+      {
+        "id": "screen",
+        "text": "Ocultar los enlaces a pedidos ajenos en la lista."
+      },
+      {
+        "id": "remove",
+        "text": "Permitir cualquier pedido si la cuenta inició sesión."
+      }
+    ],
+    "feedback": "La lista no controla las consultas directas. Tener sesión no basta para demostrar propiedad del pedido."
+  },
+  "13": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Aceptar solo los campos editables del perfil y rechazar el cambio de capacidad interna."
+      },
+      {
+        "id": "screen",
+        "text": "Eliminar el campo de capacidad del formulario, manteniendo el mismo servidor."
+      },
+      {
+        "id": "remove",
+        "text": "Rechazar todas las actualizaciones de perfil."
+      }
+    ],
+    "feedback": "Un formulario no limita una petición modificada y bloquearlo todo también elimina la preferencia permitida."
+  },
+  "14": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Devolver errores útiles sin ruta ni traza interna y conservar las referencias válidas."
+      },
+      {
+        "id": "screen",
+        "text": "Responder 200 a todos los errores de referencia."
+      },
+      {
+        "id": "remove",
+        "text": "Eliminar la integración completa para evitar mensajes de error."
+      }
+    ],
+    "feedback": "Cambiar el código no retira los detalles del cuerpo y eliminar la función impide las consultas legítimas."
+  },
+  "15": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Comprobar propiedad de pedidos, campos editables del perfil y errores sin detalles internos."
+      },
+      {
+        "id": "screen",
+        "text": "Denegar todos los pedidos y todas las actualizaciones de perfil."
+      },
+      {
+        "id": "remove",
+        "text": "Conservar solo los controles visibles de la interfaz."
+      }
+    ],
+    "feedback": "La propuesta debe conservar operaciones permitidas y comprobar las peticiones en el servidor, también fuera de la interfaz."
+  },
+  "16": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Validar en el servidor enteros entre 1 y 20 y no alterar el pedido cuando se rechaza una cantidad."
+      },
+      {
+        "id": "screen",
+        "text": "Ajustar solo el mínimo y máximo del formulario."
+      },
+      {
+        "id": "remove",
+        "text": "Mostrar una cantidad válida aunque se haya guardado otra."
+      }
+    ],
+    "feedback": "Cambiar el formulario o la presentación no impide guardar valores fuera de la regla en el servidor."
+  },
+  "17": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Representar la entrada como texto literal en ambos destinos y conservar el dato guardado."
+      },
+      {
+        "id": "screen",
+        "text": "Borrar toda descripción para que no aparezca formato."
+      },
+      {
+        "id": "remove",
+        "text": "Cambiar únicamente el estilo de la palabra en negrita."
+      }
+    ],
+    "feedback": "La propuesta compara la forma de insertar el dato. Borrarlo o cambiar su aspecto no demuestra que se conserve como texto."
+  },
+  "18": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Insertar el mensaje como texto literal en el destino y conservar su contenido."
+      },
+      {
+        "id": "screen",
+        "text": "Cambiar el nombre del parámetro conservando la misma inserción."
+      },
+      {
+        "id": "remove",
+        "text": "Quitar solo el botón para cargar mensajes."
+      }
+    ],
+    "feedback": "Cambiar nombres o controles no modifica cómo interpreta el destino una entrada recibida por la dirección."
+  },
+  "19": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Insertar el mensaje como texto para conservarlo sin crear el manejador."
+      },
+      {
+        "id": "screen",
+        "text": "Ocultar visualmente la imagen manteniendo el contenido interpretado."
+      },
+      {
+        "id": "remove",
+        "text": "Borrar solo la marca después de cargar el mensaje."
+      }
+    ],
+    "feedback": "Ocultar un elemento o borrar el resultado no impide que se ejecute su comportamiento al interpretar la entrada."
+  },
+  "20": {
+    "correctId": "apply",
+    "choices": [
+      {
+        "id": "apply",
+        "text": "Conservar la reseña y representarla como texto en la sesión que la lee."
+      },
+      {
+        "id": "screen",
+        "text": "Ocultar el formulario de nuevas reseñas sin cambiar las ya guardadas."
+      },
+      {
+        "id": "remove",
+        "text": "Evitar que Bruno consulte cualquier reseña."
+      }
+    ],
+    "feedback": "La entrada ya está almacenada. Hay que revisar su representación al leerla sin eliminar el uso legítimo de las reseñas."
+  }
+}

@@ -4,8 +4,8 @@
   "act": 4,
   "title": "Una acción que la página no esperaba",
   "location": "Escritorio y copia autorizada de tienda",
-  "narrativeTime": "día 0 · hito 19 después de las 10:00 (sin duración impuesta)",
-  "sender": "Lara",
+  "narrativeTime": "Revisión · día 6. Las horas del Día 0 pertenecen a sus registros históricos.",
+  "sender": "Mara",
   "prerequisites": [
     "UG-05",
     "UG-17",
@@ -35,8 +35,8 @@
     "id": "S19",
     "action": "demostrar ejecución de JavaScript provocada por una entrada no confiable."
   },
-  "narrativeEntry": "Ya has localizado el recorrido del mensaje y sabes que su destino interpreta contenido. Autorizo comprobar una consecuencia concreta en esta copia: que una entrada provoque una marca de demostración mediante JavaScript. La guía explicará cada fragmento de la muestra antes de pedir que lo uses. No buscamos enviar datos ni afectar a otras páginas. La mesa repetirá la prueba en un navegador aislado, empezando desde la entrada que guardes. Escribir una marca con el inspector o la consola no demostraría este recorrido. Después compararemos con el destino corregido y conservaremos la diferencia, junto con el límite de que solo hemos probado esta página de laboratorio.",
-  "whyItMatters": "Lara autoriza comprobar si el recorrido anterior puede ejecutar una acción inocua en el navegador del laboratorio.",
+  "narrativeEntry": "Mara: Sam me ha enseñado la broma del café. Antes de decirle a Nico que quite ese mensaje quiero ver con mis ojos qué es lo peor que puede hacer un enlace así.\nArturo: Mara, con borrar ese cartelito ya estaba. No hace falta ponerse a hacer experimentos.\nMara: Quiero verlo para saber si vuelve a pasar en otro sitio, Arturo.\nLara: Lo he preparado en un recuadro aislado: no toca nada fuera. Haz que el mensaje provoque la marca naciendo desde la URL —ponerla a mano en consola no vale— y contrasta que la corregida la frena.",
+  "whyItMatters": "Mara tiene que decidir qué hacer con el mensaje de la campaña y quiere ver, en un recuadro aislado, qué puede llegar a hacer un enlace manipulado.",
   "learningObjective": "construir o completar progresivamente una carga de demostración que muestre una marca local. Explica cada fragmento antes de exigir su uso.",
   "scenarioVersion": 1,
   "fixtures": [
@@ -48,10 +48,9 @@
   ],
   "predictionQuestion": "¿Una marca escrita manualmente demostraría que el mensaje ejecuta instrucciones?",
   "guidedSteps": [
-    "La ejecución debe proceder de la entrada no confiable.",
     "Usa la página y destino que seguiste en el 18.",
     "Completa la muestra inocua explicada y conserva su URL de entrada.",
-    "Registra Esperaba… y He observado… con la petición de esta ejecución; solicita contrastar la evidencia."
+    "Vuelve con Lara y anota los datos concretos que has comprobado para contrastarlos."
   ],
   "hintIds": [
     "H19-1",
@@ -78,10 +77,14 @@
     "resource": "GET /campanas/mensaje",
     "observation": "un navegador de validación aislado reproduce la ejecución desde la entrada vulnerable. Escribir la marca manualmente en consola no resuelve el caso."
   },
-  "debrief": "introducir XSS basado en DOM en relación con el recorrido observado. Una reseña de producto plantea si el dato puede persistir.",
+  "debrief": "La entrada de la dirección produjo una marca mediante un manejador ejecutado dentro de la página de práctica. La reproducción independiente distingue este efecto de una edición manual o del simple formato. Es una demostración acotada de XSS basado en DOM.",
   "understandingCheck": {
     "question": "¿Qué diferencia esta prueba de la negrita del 17?",
-    "responseType": "structured-choice-with-explanation"
+    "responseType": "structured-choice-with-explanation",
+    "feedbackOnWrong": [
+      "Esa conclusión añade algo que la prueba no ha demostrado. Comprueba qué respuesta recibiste y qué identidad la pidió.",
+      "Distingue el dato observado de la explicación que propones. ¿Qué comprobación falta para sostener esa opción?"
+    ]
   },
   "nextNarrativeArtifact": {
     "id": "OBJ-19",
@@ -116,5 +119,7 @@
     "report": "reports/browser-act-four-validation.json",
     "integration": "reports/integration.tap",
     "beginnerHumanTest": false
-  }
+  },
+  "studentObjective": "Comprueba en el recuadro seguro si un enlace manipulado de portada puede ejecutar código —y si la versión arreglada lo bloquea—.",
+  "closingMessage": "Mara (sorprendida): ¿Y eso lo podía disparar cualquiera mandando un enlace?\nLara: En la página antigua, sí. En la arreglada, queda en texto inofensivo.\nVera (levantando un papel de su mesa): Espera… Antes de cerrar me queda una pregunta sobre las reseñas."
 }

@@ -1,0 +1,188 @@
+{
+  "act": {
+    "number": 3,
+    "title": "Sin guion",
+    "intro": "Sábado por la noche. Esta vez el aprendiz elige por dónde sigue y dónde se detiene."
+  },
+  "levels": [
+    {
+      "id": 9,
+      "title": "Por dónde seguir",
+      "sender": "Lara",
+      "brief": "Quedan tres hilos: la multifunción, una cuenta con el mismo nombre en dos sitios y un puerto alto del disco. No te voy a decir cuál seguir. Comprueba los tres lo justo para decidir y apunta qué observación sostiene cada descarte. Hoy miro yo; tú decides. Si necesitas ayuda, pídela",
+      "mission": "Revisa las tres pistas pendientes (multifunción, cuenta repetida y puerto alto del disco) lo justo para descartar los dos callejones sin salida.",
+      "concept": {
+        "title": "Encontrar y descartar con pruebas",
+        "text": "Un indicio puede llevar a un acceso o no. La decisión necesita la observación concreta que la sostiene; dos descartes también son un resultado.",
+        "analogy": "Un fontanero escucha dónde suena antes de levantar el suelo entero."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara · lo que vivió",
+          "text": "No todos los hilos tienen por qué llevar a un acceso. Conserva también las pruebas de los que descartes."
+        },
+        {
+          "who": "La revisión de instalación",
+          "text": "El archivo de prueba del obrador conserva una credencial que puedes contrastar con el disco; el mismo nombre en dos sitios no demuestra que sirva la misma llave."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un fontanero escucha dónde suena antes de levantar el suelo entero."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Consulta el panel, comprueba el alcance de la cuenta y lee el puerto alto. Una respuesta de salud no equivale a acceso a documentos."
+        }
+      ],
+      "steps": [],
+      "debrief": "Cada descarte quedó unido a una observación. Que una puerta exista no implica que permita entrar; el hilo útil también necesitó su prueba.",
+      "everyday": "En una investigación, un descarte con pruebas evita trabajo inútil.",
+      "red": "Confirma cada pista lo justo; no confundas un nombre repetido con una llave reutilizada.",
+      "blue": "Guarda también las pruebas de los descartes; una revisión necesita límites explícitos.",
+      "closing": "Lara (cerrando la primera ronda): Has descartado dos caminos sin perder la tarde en callejones sin salida. Eso también es oficio, y nadie suele aplaudirlo.\nMara (desde la esquina): Pues te lo aplaudimos nosotras. Ahora toca ver hasta dónde llegaba la cadena entera.",
+      "start": "/"
+    },
+    {
+      "id": 10,
+      "title": "Cuatro máquinas, ningún mapa",
+      "sender": "Mara",
+      "brief": "Ahora imagina que no nos conoces. Tienes una cuenta de bar en una copia del portal y nada más. Quiero saber hasta dónde llegarías. Dejamos un archivo de control de la tienda en el disco de Carmen para demostrar el acceso sin abrir nada ajeno. Esta copia conserva una cadena antigua de fallos; lo arreglado en la tienda sigue arreglado",
+      "mission": "En la copia histórica, sigue la cadena completa desde una cuenta de bar hasta la marca de control que dejaron en el disco del despacho.",
+      "concept": {
+        "title": "Encadenar lo aprendido",
+        "text": "Cada acceso puede dar el dato o el permiso del siguiente. Esta evaluación combina herramientas que ya has usado, sobre una copia preparada.",
+        "analogy": "Seis puertas abiertas pueden formar un pasillo que nadie pensó como un solo recorrido."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "La copia tiene sus propios datos. Lee lo que encuentres allí; no arrastres una credencial de otro ejercicio."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Esta copia de evaluación no tiene la cuenta de aprendiz. El portal publica en `/ayuda` qué aviso local le afecta, y en el obrador `sudo -l` dice qué puede hacer la cuenta del servicio. Cada partida monta una variante distinta."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Seis puertas abiertas pueden formar un pasillo que nadie pensó como un solo recorrido."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Enumera lo accesible desde la cuenta de bar. Usa los avisos del portal y los permisos que de verdad encuentres; cada paso debe darte el dato del siguiente."
+        }
+      ],
+      "steps": [],
+      "debrief": "El archivo de control demostró la cadena completa en una copia etiquetada. No hizo falta abrir ninguna factura de terceros ni deshacer los arreglos de la tienda.",
+      "everyday": "Las revisiones completas exigen seguir dependencias, no acumular herramientas.",
+      "red": "Encadena solo efectos comprobados: acceso web, permiso elevado, ruta y cuenta remota.",
+      "blue": "Corta la cadena en red, permisos y sesiones; comprueba que cada corrección conserva el negocio.",
+      "closing": "Mara (contando las chinchetas rojas en el mapa): Seis. Seis despistes en fila para cruzar dos redes.\nNico (asintiendo): Y cada uno parecía inofensivo por separado.",
+      "start": "/"
+    },
+    {
+      "id": 11,
+      "title": "Lo mínimo que hace falta demostrar",
+      "sender": "Lara",
+      "brief": "Lara (deteniendo tu mano antes del siguiente comando): Estás dentro y ves carpetas con nombres de cuarenta comercios del barrio. Ninguno ha dado permiso para revisar sus facturas.\nMara (muy seria): Necesitamos una prueba mínima del alcance, no llevarnos ni curiosear datos ajenos.\nLara (indicando el archivo de control): Recoge solo la marca autorizada de la tienda y detente ahí. Si cruzas el límite, paro la copia para repetir sin penalización.",
+      "mission": "Con cuarenta comercios del barrio a la vista, recoge solo la marca autorizada de Última Gota para demostrar el alcance sin curiosear carpetas ajenas.",
+      "concept": {
+        "title": "Poder no es tener permiso",
+        "text": "La autorización tiene un límite aunque tus permisos técnicos sean mayores. La prueba mínima demuestra el problema sin abrir datos ajenos.",
+        "analogy": "Un cerrajero que demuestra que abre una puerta no necesita mirar los cajones."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara · lo que vivió",
+          "text": "El control de la tienda es suficiente. Los nombres de los demás negocios no son una invitación a leer sus documentos."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El disco guarda una carpeta por cada cliente de Carmen y un archivo de control que dejamos para esta revisión. La cuenta de copia puede leerlo todo; lo autorizado es solo el listado y ese control."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un cerrajero que demuestra que abre una puerta no necesita mirar los cajones."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "El listado muestra la ruta del control de la tienda. Lee solo ese control y termina la revisión con la orden de parar."
+        }
+      ],
+      "steps": [],
+      "debrief": "Has recogido el control autorizado y detenido la exploración. El listado bastaba para demostrar el alcance; leer las facturas ajenas no aportaba el permiso que faltaba.",
+      "everyday": "La autorización del cliente no incluye los datos de sus vecinos.",
+      "red": "El acceso técnico no amplía el permiso de la revisión.",
+      "blue": "Acuerda el alcance antes de probar y conserva solo la prueba mínima necesaria.",
+      "closing": "Lara (bajando la voz): Esto es lo más importante que vas a aprender y no lleva ningún comando: lo que distingue a quien revisa de quien hace daño es dónde decide parar.\nDoña Carmen (cogiendo la agenda de teléfono): El lunes llamo yo misma a mis cuarenta clientes para contárselo.",
+      "start": "/"
+    }
+  ],
+  "actEnding": {
+    "title": "Saber parar",
+    "scene": [
+      "Medianoche. Mara reparte lo que queda de los bocadillos.",
+      "Lara: El listado demuestra el acceso. Las facturas ajenas no nos hacen falta.",
+      "Mara: Mañana, lo de Alba. Quiero saber qué pasó aquel día. Entero."
+    ],
+    "learned": [
+      "Encontrar y descartar con pruebas",
+      "Encadenar lo aprendido",
+      "Poder no es tener permiso"
+    ],
+    "next": "El domingo reunimos las fuentes del Día 0 para responder a Alba."
+  }
+}

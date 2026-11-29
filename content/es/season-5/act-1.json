@@ -1,0 +1,278 @@
+{
+  "act": {
+    "number": 1,
+    "title": "Dos redes",
+    "intro": "Sábado por la mañana. El cable termina en un despacho que nadie había dibujado."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "title": "El cable de la gestoría",
+      "sender": "Nico",
+      "brief": "Nico (apuntando detrás de la mesa del obrador): He seguido el cable azul hasta una roseta marcada «GEST.». No salía en mi mapa.\nDoña Carmen (al teléfono en altavoz): Si van a tocar ese cable, díganme primero qué une antes de dejarme sin contabilidad.\nMara (autorizando el entorno): Carmen y yo autorizamos esta copia de la revisión. Entra en el obrador y compara sus conexiones sin tocar nada todavía.",
+      "mission": "Mira sin tocar nada las dos conexiones de red del ordenador del obrador para saber adónde va ese cable azul de la gestoría.",
+      "concept": {
+        "title": "Una máquina en dos calles",
+        "text": "Una máquina puede tener varias interfaces, cada una con una dirección. La tabla de rutas dice por cuál sale hacia cada red.",
+        "analogy": "Una casa en una esquina tiene puerta a dos calles."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Nico · lo que vivió",
+          "text": "La roseta GEST no salía en el dibujo que traje. Mira el nombre de cada interfaz además de su dirección."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El ordenador de las etiquetas tiene dos tarjetas de red: una la conecté yo a la tienda; la otra ya estaba puesta cuando llegué. `ip a` enseña las dos y `ip route` dice por cuál sale hacia cada red."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una casa en una esquina tiene puerta a dos calles."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Compara las conexiones del obrador con su tabla de rutas; necesitas ver ambas, no solo el nombre del equipo."
+        }
+      ],
+      "steps": [
+        "Compara las conexiones del obrador con su tabla de rutas; necesitas ver ambas, no solo el nombre del equipo.",
+        "Antes de probar, piensa qué resultado esperas. Pedir ayuda no penaliza."
+      ],
+      "debrief": "El obrador tiene dos interfaces y rutas hacia dos redes. Esa posición explica por qué puede ser un paso entre la tienda y el despacho.",
+      "everyday": "En un ordenador de trabajo, revisa qué redes conecta antes de compartir servicios.",
+      "red": "Busca equipos conectados a redes con distintos niveles de confianza.",
+      "blue": "Documenta todas las interfaces y separa las redes por función.",
+      "closing": "Nico (dibujando una segunda calle en el mapa de pared): Son dos redes distintas tocándose en este equipo.\nDoña Carmen (al otro lado de la línea): Ese cable lo instaló un chico muy apañado hace ya dos años.\nSam (mirando a Nico en voz baja): Dani.",
+      "start": "/"
+    },
+    {
+      "id": 2,
+      "title": "Saber la dirección no es llegar",
+      "sender": "Lara",
+      "brief": "Carmen nos ha dictado la dirección de su ordenador. Desde tu puesto parece que no existe. Desde el obrador me responde. Quiero las dos comprobaciones y las rutas que explican la diferencia. Antes de probar, piensa si saber una dirección basta para alcanzarla",
+      "mission": "Comprueba por qué el ordenador de doña Carmen responde desde el obrador y no desde tu puesto revisando las rutas de cada máquina.",
+      "concept": {
+        "title": "Saber una dirección no abre un camino",
+        "text": "Conocer una dirección no significa disponer de un camino hasta ella. Compara el mismo destino desde dos puestos.",
+        "analogy": "Saber el número de un portal no abre una calle cortada."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Lara · lo que vivió",
+          "text": "Compara desde qué puesto sale cada prueba; una respuesta distinta no siempre significa que el destino haya cambiado."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Tu puesto solo tiene una ruta: la de la tienda. El obrador tiene además la de su otra tarjeta. Nadie configuró un paso entre las dos redes; sencillamente esa máquina está en ambas."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Saber el número de un portal no abre una calle cortada."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Prueba el destino que dictó Carmen desde tu puesto y desde el obrador; consulta las rutas en los dos."
+        }
+      ],
+      "steps": [
+        "Prueba el destino que dictó Carmen desde tu puesto y desde el obrador; consulta las rutas en los dos.",
+        "Antes de probar, piensa qué resultado esperas. Pedir ayuda no penaliza."
+      ],
+      "debrief": "La misma dirección respondió desde el obrador y no desde la trastienda. Las rutas explican la diferencia: conocer una dirección no crea un camino hacia ella.",
+      "everyday": "Una dirección conocida puede estar detrás de una red a la que tu equipo no tiene ruta.",
+      "red": "Comprueba desde qué punto existe una ruta; una dirección por sí sola no da acceso.",
+      "blue": "Elimina rutas innecesarias y contrasta qué servicios siguen siendo necesarios.",
+      "closing": "Lara (anotando las dos rutas en rojo): Apunta esto, que es media seguridad de redes: saber una dirección no significa alcanzarla desde cualquier sitio.\nMara (mirando la pizarra): Y hoy vamos a comprobar quién alcanza qué desde aquí dentro.",
+      "start": "/"
+    },
+    {
+      "id": 3,
+      "title": "El equipo que está en las dos",
+      "sender": "Mara",
+      "brief": "En la revisión anterior llegaste al ordenador de las etiquetas. Hoy quiero saber si desde ahí podrías seguir hasta el despacho de Carmen. Ella ha dado permiso para mirar sus cuatro aparatos. No ha autorizado los documentos de sus clientes. Comprueba qué ve cada lado",
+      "mission": "Usa el ordenador del obrador como puente para ver qué aparatos están encendidos en el despacho de doña Carmen (sin abrir archivos de clientes).",
+      "concept": {
+        "title": "Mirar desde otro equipo",
+        "text": "Una orden se ejecuta desde la máquina donde tienes la sesión. Su alcance es el de esa máquina, no el de la tuya.",
+        "analogy": "Alguien dentro de un edificio puede mirar un pasillo que tú no ves desde fuera."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "Carmen ha autorizado cuatro equipos. Cuenta cuáles responden desde dentro y compáralos con lo que ve tu puesto."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El obrador no reparte tráfico de otros: no es un router. Pero un programa que se ejecuta dentro de él ve la red del despacho como propia. Por eso el mismo barrido da un resultado fuera y otro dentro."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Alguien dentro de un edificio puede mirar un pasillo que tú no ves desde fuera."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Haz el descubrimiento de la red del despacho desde los dos puestos. La dirección de red se obtiene quitando el último número de la interfaz del despacho."
+        }
+      ],
+      "steps": [],
+      "debrief": "El barrido del obrador encontró los equipos del despacho. Desde la trastienda no había ese alcance. El permiso de revisión sigue limitado a los cuatro aparatos acordados.",
+      "everyday": "Un servidor con varias interfaces puede conectar lugares que parecían separados.",
+      "red": "Un equipo intermedio puede ampliar el alcance de una sesión comprometida.",
+      "blue": "Limita qué puede alcanzar el equipo intermedio desde cada red.",
+      "closing": "Mara (cruzándose de brazos): O sea, que el ordenador de las etiquetas hace de puerta directa hacia el despacho de Carmen.\nNico (tragando saliva): Sí.\nLara (tomando nota): Y hasta hoy no lo sabía nadie.",
+      "start": "/"
+    },
+    {
+      "id": 4,
+      "title": "Un túnel con nombre y apellidos",
+      "sender": "Doña Carmen",
+      "brief": "Doña Carmen (sentada con su bolso frente al mostrador): Me están hablando de mi programa de facturas y todavía no he visto ni una pantalla desde aquí.\nNico (preparando el acceso temporal): Podemos enseñárselo abriendo un paso privado solo mientras miramos.\nDoña Carmen (muy seria): No quiero que lo pongan público para enseñármelo. Abra un paso al servicio justo y después ciérrelo delante de mí.",
+      "mission": "Abre un paso privado a través del obrador para enseñarle a doña Carmen su programa de facturas desde la trastienda, y ciérralo al acabar.",
+      "concept": {
+        "title": "Un paso privado hacia un servicio",
+        "text": "Un puerto de tu puesto puede reenviar peticiones a un servicio a través de una máquina intermedia. Cerrar el túnel debe quitar ese paso.",
+        "analogy": "Un pasillo privado tiene una entrada, una salida y un edificio por el que pasa."
+      },
+      "tools": [
+        {
+          "cmd": "help",
+          "does": "Manual local, alcance autorizado y puntos de partida; no ejecuta nada en tu ordenador."
+        },
+        {
+          "cmd": "cat /etc/hosts",
+          "does": "Direcciones de la tienda y el ordenador que dictó Carmen."
+        },
+        {
+          "cmd": "ssh / salir",
+          "does": "Cambia de equipo con la cuenta autorizada; la ruta depende del equipo desde el que trabajas."
+        },
+        {
+          "cmd": "nmap / curl",
+          "does": "Descubre servicios del modelo y consulta sus respuestas. help explica los argumentos."
+        }
+      ],
+      "hints": [
+        {
+          "who": "Doña Carmen · lo que vivió",
+          "text": "Al cerrar el paso, vuelve a pedir la misma dirección local. Si cambias de puerta no estarás comprobando ese túnel."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El acceso por SSH al obrador lo dejé para mantenimiento. Ese mismo acceso sabe llevar un puerto de tu puesto hasta una dirección que solo ve él: `-L puerto:destino:80`. La orden `tuneles` lista los que tienes abiertos."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Un pasillo privado tiene una entrada, una salida y un edificio por el que pasa."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Parte la orden en puerto de tu puesto, destino del despacho y equipo intermedio. Lee por el puerto local, cierra el túnel y repite la lectura."
+        }
+      ],
+      "steps": [
+        "Parte la orden en puerto de tu puesto, destino del despacho y equipo intermedio. Lee por el puerto local, cierra el túnel y repite la lectura.",
+        "Antes de probar, piensa qué resultado esperas. Pedir ayuda no penaliza."
+      ],
+      "debrief": "La página llegó a través del túnel y dejó de responder al cerrar ese mismo paso. El servicio no necesitó publicarse fuera del despacho.",
+      "everyday": "En mantenimiento remoto, limita el paso al servicio necesario y ciérralo al terminar.",
+      "red": "Un túnel puede llevar un servicio interno a un puesto que antes no lo alcanzaba.",
+      "blue": "Abre solo el servicio autorizado y comprueba que el paso se cierra al terminar.",
+      "closing": "Doña Carmen (mirando sus propias facturas en la pantalla de la tienda): Esto no me hace ninguna gracia. Cierre ese paso ya y sigan revisando.\nMara (cerrando la conexión): Cerrado. Ya lo comprobamos otra vez y queda cortado.",
+      "start": "/",
+      "anatomy": {
+        "caption": "Un túnel tiene tres direcciones que debes distinguir",
+        "parts": [
+          [
+            "ssh -L PUERTO:DESTINO:80",
+            "Puerto en tu equipo y servicio del despacho"
+          ],
+          [
+            "aprendiz@obrador",
+            "Equipo intermedio que sí alcanza el destino"
+          ],
+          [
+            "curl http://127.0.0.1:PUERTO/",
+            "La petición empieza en tu equipo y cruza el túnel"
+          ]
+        ]
+      }
+    }
+  ],
+  "actEnding": {
+    "title": "Dos calles en el mapa",
+    "scene": [
+      "Sam trae bocadillos al obrador. Nico dibuja una segunda calle en el mapa.",
+      "Dani: El cable va por detrás del estante y sale en la roseta de Carmen. Lo puse hace dos años.",
+      "Nico lo sigue: el recorrido coincide con el dibujo de Dani.",
+      "Arturo, llamando a la persiana: ¿Estáis cerrados? Me habían dicho que hoy estabais con lo de la gestoría.",
+      "Mara: ¿Quién te lo ha dicho?"
+    ],
+    "learned": [
+      "Una máquina en dos calles",
+      "Saber una dirección no abre un camino",
+      "Mirar desde otro equipo",
+      "Un paso privado hacia un servicio"
+    ],
+    "next": "Ahora Carmen puede enseñarnos sus cuatro aparatos sin publicar su programa."
+  },
+  "season": {
+    "number": 5,
+    "title": "El fin de semana de revisión",
+    "intro": "Mara cierra un fin de semana para revisar el cable de la gestoría. El sábado hay dos redes; el domingo, una historia que no era una sola.",
+    "how": "Trabaja en la terminal y coloca las pruebas recuperadas en el tablero. Los efectos abren cada nivel; no hay claves que entregar ni redacciones obligatorias."
+  }
+}

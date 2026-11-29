@@ -1,0 +1,257 @@
+{
+  "act": {
+    "number": 2,
+    "title": "Separar el grano",
+    "intro": "Martes. El panel avisa, pero una alarma es una pregunta. Hay clientes, intentos lentos y una pista de Dani por comprobar."
+  },
+  "levels": [
+    {
+      "id": 6,
+      "title": "Bruno no se acuerda",
+      "sender": "Vera",
+      "brief": "Vera: «El panel avisa de Bruno. Él dice que cambió la clave el domingo y hoy no le sale. Antes de molestarle otra vez, mira de dónde entraba otros días, el ritmo de los fallos y cómo termina la serie».",
+      "mission": "Comprueba en el historial si los fallos de Bruno de esta mañana son solo un despiste con la clave o algo distinto.",
+      "concept": {
+        "title": "Una alerta puede equivocarse",
+        "text": "Varios fallos merecen revisión, pero no prueban un ataque. El origen habitual, el ritmo y el restablecimiento posterior aportan contexto.",
+        "analogy": "Que alguien pruebe varias llaves puede ser un vecino que no recuerda cuál lleva."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Vera · lo que vivió",
+          "text": "Bruno ha pedido que le mandemos el enlace para cambiarla. Lo de olvidar la clave le pasa, lo de adivinar la de otro no lo sabemos por una alarma."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "La alerta cuenta fallos; no interpreta el historial. El visor permite compararlos con entradas correctas de otros días."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una llave atascada y cinco llaves falsas hacen ruido parecido. Mira a quién le pasó y qué consiguió antes de cerrar el portal."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Busca el mismo origen en días anteriores. Abre el acceso correcto posterior al restablecimiento, no uno de antes de los fallos."
+        }
+      ],
+      "debrief": "La serie es compatible con el cliente que olvidó su clave: origen habitual, ritmo irregular y recuperación seguida de entrada.",
+      "everyday": "Investiga una alerta de acceso antes de bloquear a una persona o llamar a eso una intrusión.",
+      "red": "El número de fallos aislado no distingue automatización de un usuario despistado.",
+      "blue": "Contrasta origen, tiempos y resultado final; documenta qué evidencia permite descartar esa alerta.",
+      "closing": "Vera (colgando el teléfono): Bruno ya ha entrado. Dice que perdón por hacernos saltar la alerta.\nIrene (firme): Que no pida perdón nunca por una alarma nuestra que funciona bien."
+    },
+    {
+      "id": 7,
+      "title": "Despacio y con buena letra",
+      "sender": "Irene",
+      "brief": "Irene: «Bruno hacía ruido en una cuenta. Aquí casi no hay ruido: un fallo, un rato, otro fallo en otra cuenta. Mira los tres días y agrupa por origen. Alguien puede ir despacio y seguir un reloj».",
+      "mission": "Mira los tres últimos días para localizar qué origen va probando contraseñas en cuentas distintas con mucha calma y mide su ritmo.",
+      "concept": {
+        "title": "Intentos lentos sobre muchas cuentas",
+        "text": "Un límite por cuenta no detecta necesariamente a quien reparte los intentos. Agrupar por origen y ampliar la ventana permite ver el patrón.",
+        "analogy": "Probar una puerta de cada calle llama menos la atención que aporrear siempre la misma."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        },
+        {
+          "cmd": "Horas y grupos",
+          "does": "Iguala relojes o agrupa fallos para comparar patrones; el original se conserva."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Irene · lo que vivió",
+          "text": "En diez minutos parece poca cosa. No te quedes con diez minutos."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El visor cuenta fallos y cuentas distintas por origen. Los registros conservan el tiempo de cada intento."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una gotera lenta llena un cubo igual. Cuenta el conjunto desde el mismo origen, aunque cada cuenta reciba pocos intentos."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Compara los grupos y mide el intervalo entre dos intentos seguidos del origen que prueba más cuentas. Luego comprueba que se repite."
+        }
+      ],
+      "debrief": "Has identificado un patrón regular sobre cuentas distintas que una alarma por cuenta no veía.",
+      "everyday": "Para revisar accesos, compara más de una agrupación y elige un periodo que permita ver actividad lenta.",
+      "red": "Repartir los intentos evita umbrales sencillos por usuario, pero deja otras relaciones visibles.",
+      "blue": "Agrupa por origen, compara diversidad y ritmo; no confundas la dirección con una identidad personal.",
+      "closing": "Irene (señalando el grupo ordenado en pantalla): Esto sí pide una medida: un goteo lento pero constante. Primero comprobamos qué ha llegado a conseguir.\nLara (mirando los registros web): Pues ya que estás ahí, mira cómo se ven ahora las búsquedas de Tere desde dentro."
+    },
+    {
+      "id": 8,
+      "title": "La comilla, vista desde dentro",
+      "sender": "Nico",
+      "brief": "Nico: «Mira las búsquedas: está la comilla de Tere, pero esta vez vista desde dentro. También está el zumo d’estiu que compra de verdad. Quiero separar la compra normal de los intentos y ver si alguno devolvió datos».",
+      "mission": "Distingue en el tráfico de búsqueda la compra legítima de Tere de los intentos reales de inyección y comprueba si alguno sacó datos.",
+      "concept": {
+        "title": "Intento frente a resultado",
+        "text": "Una cadena que parece una consulta muestra intención o prueba. El resultado y las filas devueltas dicen qué ocurrió en esta copia. Un código 200 solo indica que hubo respuesta.",
+        "analogy": "Intentar abrir una cerradura y llevarse lo de dentro son hechos diferentes."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Nico · lo que vivió",
+          "text": "Tere busca un nombre que existe. No le quites su apóstrofo para que el registro te quede bonito."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El buscador corregido trata esas entradas como datos. El original apunta cuántas filas devolvió, además del estado HTTP."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una marca en la cerradura prueba un intento. El registro del acceso permite comprobar si la puerta llegó a abrirse."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Compara las búsquedas desde el origen lento con d’estiu. La que incluye UNION nombra qué tabla quería consultar, pero eso no demuestra que la leyera."
+        }
+      ],
+      "debrief": "Los intentos no devolvieron datos; la búsqueda legítima con apóstrofo siguió funcionando.",
+      "everyday": "Al revisar un registro web, contrasta la entrada sospechosa con la respuesta y su efecto.",
+      "red": "Una carga visible no demuestra extracción; una respuesta correcta tampoco demuestra que el filtro sea vulnerable.",
+      "blue": "Conserva búsquedas legítimas y consultas parametrizadas; observa resultados, no solo palabras sospechosas.",
+      "closing": "Nico (revisando los intentos): Esta vez la comilla no ha roto ni devuelto nada.\nTere (al teléfono): Pues dejadla tranquila, que el Néctar d'estiu se llama así de toda la vida."
+    },
+    {
+      "id": 9,
+      "title": "Un aviso de Dani",
+      "sender": "Dani",
+      "brief": "Dani (apareciendo en la puerta sin rodeos): Cuando montamos el despacho dejé una cuenta de instalador con la clave de entonces. En el lector la cambiasteis; en el disco de copias no me suena.\nSam (apartando una silla para él): Pasa y siéntate.\nLara (abriendo el visor sin cambiar el gesto): Lo apunto como aviso tuyo. Vamos a comprobar si sigue abierta.",
+      "mission": "Comprueba en qué equipo sigue activa la cuenta de instalador de la que acaba de avisar Dani y cuándo fue la última vez que se usó.",
+      "concept": {
+        "title": "Verificar una pista",
+        "text": "Un aviso útil sigue necesitando datos. La misma cuenta puede tener estados distintos en aparatos distintos; una firma antigua no prueba un uso actual.",
+        "analogy": "Que quede una llave no significa que abra todas las puertas ni que alguien la haya usado hoy."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Dani · lo que vivió",
+          "text": "En el disco lo dejé yo. No te digo que hayan entrado; te digo que mires si sigue ahí."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "Los cambios del lector y la impresora no modificaron la cuenta del disco. El inventario actual y la última entrada son registros distintos."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Si alguien te dice que hay una llave olvidada, miras el llavero. Que acierte esa vez no vuelve ciertas sus otras frases."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Amplía a todo el historial: la última entrada correcta puede ser de hace años. Abre su dato original y contrástalo con las cuentas activas."
+        }
+      ],
+      "debrief": "La pista era cierta: queda una cuenta antigua activa en el disco. Su último uso registrado no demuestra una intrusión actual.",
+      "everyday": "Contrasta avisos de antiguos proveedores con inventario y registros, conservando sus fechas.",
+      "red": "Una cuenta abandonada puede seguir siendo una vía aunque no haya uso reciente.",
+      "blue": "Inventaría cuentas por equipo y retira las que ya no tienen una función autorizada.",
+      "closing": "Lara (anotando en la columna izquierda de su libreta): Confirmado el acceso abierto. Cerrado en la copia.\nSam (mirando a Dani): Bien avisado, Dani.\nDani (encogiéndose de hombros): Yo la dejé puesta hace tiempo, yo os lo digo."
+    },
+    {
+      "id": 10,
+      "title": "Lo que Dani exageró",
+      "sender": "Mara",
+      "brief": "Dani (entrando serio a media mañana): Os están sacando facturas ahora mismo. Hay un montón de intentos contra el programa del despacho. Si queréis, me quedo llevando la vigilancia por una cuota pequeña.\nMara (sin apresurarse): Mira primero cuántos de esos intentos han devuelto datos reales. Luego hablamos de cuotas.",
+      "mission": "Antes de aceptar la cuota de vigilancia de Dani, cuenta cuántos intentos contra facturas llegaron de verdad a devolver datos.",
+      "concept": {
+        "title": "Bloqueado no es conseguido",
+        "text": "El registro contiene accesos legítimos y peticiones denegadas. Hay que separar el origen investigado y mirar si transfirió datos.",
+        "analogy": "Probar el timbre no es entrar en la casa."
+      },
+      "tools": [
+        {
+          "cmd": "Visor de turno",
+          "does": "Filtra por cuenta, fuente, texto o periodo; abre una línea para ver el dato original."
+        },
+        {
+          "cmd": "Encargo con pruebas",
+          "does": "Relaciona solo registros que hayas abierto. Las elecciones se contrastan; redactar notas nunca resuelve el caso."
+        }
+      ],
+      "steps": [],
+      "hints": [
+        {
+          "who": "Mara · lo que vivió",
+          "text": "Carmen necesita abrir sus facturas. Si sumas sus lecturas a lo otro, la conclusión cambia sin motivo."
+        },
+        {
+          "who": "Nico · cómo quedó montado",
+          "text": "El original conserva el estado de la respuesta y los bytes. El visor también permite separar por origen y acción."
+        },
+        {
+          "who": "La libreta de Lara",
+          "text": "Una persiana forzada y una entrega rechazada no son la misma pérdida. Busca si salieron datos, además de contar golpes."
+        },
+        {
+          "who": "Lara · qué mirar antes",
+          "text": "Cuenta solo la serie investigada y abre sus resultados. Separa «hubo intentos» de «se llevaron datos»."
+        }
+      ],
+      "debrief": "Hay intentos reales y están denegados sin transferencia. Eso no sostiene una filtración en curso.",
+      "everyday": "Un informe de accesos debe distinguir intentos, rechazos y lecturas efectivas, con su alcance.",
+      "red": "Una alarma puede exagerarse sin inventar las líneas: basta con omitir su resultado.",
+      "blue": "Conserva pruebas de los rechazos y de las lecturas legítimas; comunica ambos con claridad.",
+      "closing": "Mara (mostrándole el resumen real): Dani, aquí no se ha sacado nada. Eso no es lo que acabas de decirme.\nDani (disimulando la prisa): Bueno… podían haber entrado si llegan a acertar.\nSam (dudando): Hombre, ayer nos avisó con verdad.\nLara (apuntando en la columna derecha): Las dos cosas quedan apuntadas. La una no borra la otra."
+    }
+  ],
+  "actEnding": {
+    "title": "El turno sigue",
+    "scene": [
+      "Irene: Un cliente despistado, alguien que va despacio y un aviso exagerado. No son la misma cosa.",
+      "Mara: ¿Y el que va despacio?",
+      "Irene: Sigue ahí. Ahora sabemos dónde mirar. Antes, Carmen necesita contrastar un correo."
+    ],
+    "learned": [
+      "Contrastar alertas con historial.",
+      "Reconocer intentos y separar resultados.",
+      "Verificar lo que alguien afirma."
+    ],
+    "next": "La factura de la mercería tiene algo que Carmen reconoce enseguida."
+  }
+}

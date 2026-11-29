@@ -1,0 +1,16 @@
+{
+  "title": "Temporada 1 completada",
+  "subtitle": "La primera revisión · 20 expedientes",
+  "scene": "Mara reúne al equipo con el cuaderno sobre la mesa. La queja de Alba tiene una reproducción y una propuesta comprobada: cada cuenta debe recibir únicamente su pedido. También quedan documentados otros fallos y sus controles. La primera revisión termina con un informe que el equipo puede explicar y repetir.",
+  "skills": [
+    "Seguir una dirección, localizar una petición y distinguir datos de presentación.",
+    "Reconocer una sesión, comprobar su cierre y contrastar la propiedad de un pedido.",
+    "Repetir peticiones, modificar datos autorizados y comparar permisos y correcciones.",
+    "Comprobar reglas del servidor y distinguir texto, HTML y ejecución entre sesiones."
+  ],
+  "proven": "Has reproducido los comportamientos de las copias de práctica y comprobado sus propuestas con pruebas independientes. El cuaderno conserva las observaciones, las identidades y los límites de cada caso.",
+  "limit": "El registro de las 08:54 es una evidencia histórica separada. Las pruebas actuales no identifican a quien actuó ni demuestran qué otros fallos se utilizaron durante el incidente.",
+  "farewell": "Lara: Una revisión no termina sabiendo todas las respuestas. Termina pudiendo explicar qué has probado, qué has corregido y qué necesitas para concluir lo demás. Esta temporada queda cerrada.",
+  "notebookLabel": "Revisar mi cuaderno",
+  "exportLabel": "Guardar mi temporada"
+}
