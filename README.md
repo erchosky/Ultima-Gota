@@ -9,6 +9,10 @@ Un juego narrativo en español para aprender ciberseguridad desde cero. Eres el 
 
 No hace falta saber nada. No se instala ninguna máquina virtual, no hay cuentas externas y no cuesta dinero: todo ocurre en tu ordenador, con datos inventados.
 
+## Por dónde empezaría
+
+Yo abriría la primera temporada y leería el encargo de la tienda antes de tocar nada. Cada expediente tiene su contexto. Lo que quiero que te lleves al terminar es poder explicar qué ha pasado, cómo lo has detectado y qué corregirías para que no vuelva a ocurrir.
+
 ## Qué vas a encontrar
 
 - **Temporada 1 · La primera revisión.** Una clienta ha visto un pedido que no era suyo. 20 expedientes para aprender a mirar una web por dentro con tu navegador.
