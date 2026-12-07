@@ -1,5 +1,10 @@
 # Última Gota
 
+Quería plantear el aprendizaje de ciberseguridad como si fuera un juego con una historia, en vez de soltarte un montón de comandos que no sabes ni para qué sirven. Aquí empiezas como aprendiz en una tienda de zumos de barrio y te van llegando problemas que tienes que investigar.
+
+Hay temporadas con retos de web, terminal, redes e investigación de incidentes. Haces el ejercicio, ves qué ha pasado y después te toca entender cómo se arregla. Todo ocurre en local con datos ficticios, pensado para empezar desde cero.
+
+
 Un juego narrativo en español para aprender ciberseguridad desde cero. Eres el aprendiz de una pequeña tienda de zumos de barrio, y cada ejercicio es un encargo de alguien con un problema de verdad.
 
 No hace falta saber nada. No se instala ninguna máquina virtual, no hay cuentas externas y no cuesta dinero: todo ocurre en tu ordenador, con datos inventados.
