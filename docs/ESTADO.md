@@ -64,7 +64,7 @@ Los fallos de `axe-core` (`label-content-name-mismatch`) y el solapamiento de `4
 ## Lo que NO está comprobado
 
 - **Personas principiantes:** nadie ha jugado la versión revisada en una prueba de usuario real. Los recorridos automáticos demuestran que se puede resolver y que no hay errores de accesibilidad automatizable, no si el ritmo o la claridad lingüística requieren ajustes finos. Protocolo en [PRUEBA-CON-PRINCIPIANTES.md](PRUEBA-CON-PRINCIPIANTES.md).
-- **Docker:** el árbol de servicios separado se prueba, y la imagen declara también `services/guardia`; no se ha construido ni ejecutado la imagen.
+- **Docker:** la imagen se ha construido y ejecutado en Docker para Mac (22 de diciembre de 2026) y el recorrido del primer acto pasa contra ella. Los demás recorridos no se han repetido dentro de Docker.
 - **Otros entornos:** macOS con Chrome/Chromium funciona en los recorridos probados; Firefox no dispone de carpeta de perfil en este entorno macOS, y Windows, Linux y Safari no se han probado.
 - **Defensa real:** T6 enseña relaciones mediante un modelo determinista, no la interfaz ni el comportamiento completo de un cortafuegos, un sistema operativo o un centro de operaciones real.
 
@@ -75,7 +75,7 @@ Los fallos de `axe-core` (`label-content-name-mismatch`) y el solapamiento de `4
 ## Pendiente, por orden recomendado
 
 1. **Prueba con 3–5 principiantes**, siguiendo el protocolo: primera mañana en el mostrador y Caso 1, transición a Acto II (06–10) usando la barra editable y la lupa integrada en tienda, terminal T2, arreglos T3, obrador, documentos T5 y visor T6. Observar comprensión, atascos, ritmo y uso de ayudas sin sustituirlo por bots.
-2. Comprobar Docker y los otros sistemas y navegadores (`Firefox`, Windows, Linux, Safari).
+2. Comprobar los otros sistemas y navegadores (`Firefox`, Windows, Linux, Safari).
 3. Valorar la retirada futura de capítulos históricos 21–50 solo después de resolver sus consumidores de pruebas y glosario. No son temporadas pendientes.
 4. Valorar una pista ambiental local opcional si se quiere ampliar el audio más allá de los efectos suaves y la radio actual.
 

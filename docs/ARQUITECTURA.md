@@ -237,7 +237,7 @@ Los recorridos de navegador usan la versión compilada: **ejecuta `npm run build
 - **Node.** Requiere Node.js 24 o posterior. La batería registrada en `ESTADO.md` se ejecutó con Node 22.23.2, antes de elevar el requisito. `node:sqlite` avisa de que es experimental.
 - **Chromium.** Los recorridos y los verificadores de T1 lo necesitan (`npx playwright install chromium`).
 - **Puertos.** Si 4310 o 4311 están ocupados por otra copia, el lanzador se detiene y lo dice.
-- **Docker.** Hay `Dockerfile` y `compose.yaml`, pero nunca se ha construido ni ejecutado la imagen.
+- **Docker.** `npm run prepare:docker` crea las claves y `docker compose up --build` arranca el juego en `http://localhost:4310`. El aula y la tienda están en una red sin salida a internet; como Docker no publica puertos ahí, el servicio `puerta` (`config/docker/puerta.mjs`) los reenvía.
 - **Para probar sin tocar la partida real:** arranca el juego con `UG_DATA_HOME` apuntando a una carpeta aparte, por ejemplo `UG_DATA_HOME=/tmp/ug-prueba npm start`.
 
 ## Continuidad de interfaz y observación docente

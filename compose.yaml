@@ -4,8 +4,6 @@ services:
     build:
       context: .
       target: store
-    ports:
-      - "127.0.0.1:4311:4311"
     environment:
       UG_BIND: 0.0.0.0
       UG_STORE_DATA: /data/store/store.sqlite
@@ -22,8 +20,6 @@ services:
     build:
       context: .
       target: classroom
-    ports:
-      - "127.0.0.1:4310:4310"
     environment:
       UG_BIND: 0.0.0.0
       UG_CLASSROOM_DATA: /data/classroom/progress.sqlite
@@ -38,9 +34,27 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+  puerta:
+    image: node:24.22.3-bookworm-slim
+    command: ["node", "/puerta.mjs"]
+    init: true
+    user: node
+    ports:
+      - "127.0.0.1:4310:4310"
+      - "127.0.0.1:4311:4311"
+    volumes:
+      - ./config/docker/puerta.mjs:/puerta.mjs:ro
+    networks: [lab, acceso]
+    depends_on: [store, classroom]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
 volumes:
   classroom_data:
   store_data:
 networks:
+  # Los servicios solo están en esta red, sin salida al exterior.
   lab:
     internal: true
+  # Solo la usa la puerta, para abrir los puertos en este equipo.
+  acceso:
