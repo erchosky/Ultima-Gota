@@ -238,7 +238,7 @@ Los recorridos de navegador usan la versión compilada: **ejecuta `npm run build
 - **Chromium.** Los recorridos y los verificadores de T1 lo necesitan (`npx playwright install chromium`).
 - **Puertos.** Si 4310 o 4311 están ocupados por otra copia, el lanzador se detiene y lo dice.
 - **Docker.** Hay `Dockerfile` y `compose.yaml`, pero nunca se ha construido ni ejecutado la imagen.
-- **Para probar sin tocar la partida real:** `.claude/launch.json` arranca el juego con `UG_DATA_HOME` en una carpeta aparte.
+- **Para probar sin tocar la partida real:** arranca el juego con `UG_DATA_HOME` apuntando a una carpeta aparte, por ejemplo `UG_DATA_HOME=/tmp/ug-prueba npm start`.
 
 ## Continuidad de interfaz y observación docente
 
