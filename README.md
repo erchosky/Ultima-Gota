@@ -1,19 +1,42 @@
 # Última Gota
 
+**Aprende ciberseguridad como aprendiz en una tienda de zumos de barrio.**
+
+![La tienda de Última Gota con sus personajes y objetos para investigar](docs/capturas/tienda.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 👉🏼👈🏻 A medias | Navegador, en local con Node.js 24 | React, TypeScript y Vite |
+
 Quería plantear el aprendizaje de ciberseguridad como si fuera un juego con una historia, en vez de soltarte un montón de comandos que no sabes ni para qué sirven. Aquí empiezas como aprendiz en una tienda de zumos de barrio y te van llegando problemas que tienes que investigar.
 
-Hay temporadas con retos de web, terminal, redes e investigación de incidentes. Haces el ejercicio, ves qué ha pasado y después te toca entender cómo se arregla. Todo ocurre en local con datos ficticios, pensado para empezar desde cero.
-
-
-Un juego narrativo en español para aprender ciberseguridad desde cero. Eres el aprendiz de una pequeña tienda de zumos de barrio, y cada ejercicio es un encargo de alguien con un problema de verdad.
+Hay temporadas con retos de web, terminal, redes e investigación de incidentes. Haces el ejercicio, ves qué ha pasado y después te toca entender cómo se arregla.
 
 No hace falta saber nada. No se instala ninguna máquina virtual, no hay cuentas externas y no cuesta dinero: todo ocurre en tu ordenador, con datos inventados.
 
-## Por dónde empezaría
+[Así se ve](#así-se-ve) · [Qué puedes hacer](#qué-puedes-hacer) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo arrancarlo](#cómo-arrancarlo) · [Aviso](#aviso) · [Para quien continúe el proyecto](#para-quien-continúe-el-proyecto)
 
-Yo abriría la primera temporada y leería el encargo de la tienda antes de tocar nada. Cada expediente tiene su contexto. Lo que quiero que te lleves al terminar es poder explicar qué ha pasado, cómo lo has detectado y qué corregirías para que no vuelva a ocurrir.
+## Así se ve
 
-## Qué vas a encontrar
+**Primer día en la tienda**
+
+![Lara te recibe en tu primer turno](docs/capturas/bienvenida.webp)
+
+**Temporada 2, en la terminal**
+
+![Terminal de práctica con órdenes y ayuda paso a paso](docs/capturas/terminal.webp)
+
+**Temporada 3, el portal**
+
+![Encargo de Tere sobre el buscador del portal](docs/capturas/portal.webp)
+
+**En el móvil**
+
+<img src="docs/capturas/movil.webp" alt="La tienda en un móvil" width="300">
+
+*Capturas de una partida nueva en local.*
+
+## Qué puedes hacer
 
 - **Temporada 1 · La primera revisión.** Una clienta ha visto un pedido que no era suyo. 20 expedientes para aprender a mirar una web por dentro con tu navegador.
 - **Temporada 2 · Fuera del navegador.** El ordenador del almacén no responde. 22 niveles en una terminal: archivos, procesos, redes y puertas que se abren sin llave.
@@ -25,7 +48,11 @@ Yo abriría la primera temporada y leería el encargo de la tienda antes de toca
 
 En cada caso haces algo, ves qué pasa y entiendes por qué. Después te pones del otro lado y eliges cómo se arregla.
 
-## Arrancar
+## Por dónde empezaría
+
+Yo abriría la primera temporada y leería el encargo de la tienda antes de tocar nada. Cada expediente tiene su contexto. Lo que quiero que te lleves al terminar es poder explicar qué ha pasado, cómo lo has detectado y qué corregirías para que no vuelva a ocurrir.
+
+## Cómo arrancarlo
 
 Necesitas Node.js 24 LTS o posterior. Desde esta carpeta:
 

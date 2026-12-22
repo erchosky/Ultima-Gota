@@ -182,7 +182,7 @@ export function buildDialogue(
               },
             }
           : {
-              label: "¿Cómo funciona la tienda de práctica sin saber informática?",
+              label: "¿Cómo funciona la tienda de práctica?",
               reply: {
                 speaker: "Lara",
                 role: "Encargada de revisión en tienda",

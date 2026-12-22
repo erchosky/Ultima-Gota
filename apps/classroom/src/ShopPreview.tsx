@@ -630,35 +630,6 @@ export default function ShopPreview({
         </div>
       </div>
 
-      {isCh1 && !summary.t1.current?.hasRun && world.room === "tienda" && (
-        <div className="shop-morning-tour" role="region" aria-label="Presentaciones de tu primer día">
-          <span className="shop-morning-label">Tu primer turno (opcional):</span>
-          {(
-            [
-              ["mara", "Mara (dueña)", "met-mara"],
-              ["vera", "Vera (recados)", "met-vera"],
-              ["estanteria-precios", "Estante (precios)", "met-estante"],
-              ["ordenador", "Ordenador (práctica)", "met-ordenador"],
-            ] as const
-          ).map(([id, label, seenKey]) => {
-            const met = world.seenEvents.includes(seenKey);
-            return (
-              <button
-                key={id}
-                type="button"
-                className={"shop-tour-chip" + (met ? " met" : "")}
-                onClick={() => {
-                  shopAudio.playInteract();
-                  openInteraction(id);
-                }}
-              >
-                {met ? "✓ " : ""}{label}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       <nav className="shop-rooms" aria-label="Estancias del barrio">
         {ROOM_ORDER.map((rId, idx) => {
           const meta = ROOMS[rId];
@@ -999,6 +970,35 @@ export default function ShopPreview({
           </section>
         )}
       </div>
+
+      {isCh1 && !summary.t1.current?.hasRun && world.room === "tienda" && (
+        <div className="shop-morning-tour" role="region" aria-label="Presentaciones de tu primer día">
+          <span className="shop-morning-label">Tu primer turno (opcional):</span>
+          {(
+            [
+              ["mara", "Mara (dueña)", "met-mara"],
+              ["vera", "Vera (recados)", "met-vera"],
+              ["estanteria-precios", "Estante (precios)", "met-estante"],
+              ["ordenador", "Ordenador (práctica)", "met-ordenador"],
+            ] as const
+          ).map(([id, label, seenKey]) => {
+            const met = world.seenEvents.includes(seenKey);
+            return (
+              <button
+                key={id}
+                type="button"
+                className={"shop-tour-chip" + (met ? " met" : "")}
+                onClick={() => {
+                  shopAudio.playInteract();
+                  openInteraction(id);
+                }}
+              >
+                {met ? "✓ " : ""}{label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="shop-status-strip">
         <div className="shop-hint-row">
