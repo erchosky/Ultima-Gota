@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import laraPortrait from "./assets/lara-retrato.jpg";
-import samPortrait from "./assets/sam-retrato.jpg";
+import laraPortrait from "./assets/lara-retrato.webp";
+import samPortrait from "./assets/sam-retrato.webp";
 interface Step {
   text: string;
   how?: string;

@@ -17,11 +17,11 @@ import { Scene, sceneLines, Briefing, MissionCard, CoachPanel, TeamLenses, HowTo
 import { ActOneUnified } from "./ActOneUnified";
 import { senderPortrait } from "./senderPortraits";
 import { shopAudio } from "./world/sound";
-import albaMostradorImg from "./assets/scenes/alba-mostrador.jpg";
-import revisionPrecioImg from "./assets/scenes/revision-precio.jpg";
-import almacenRevisionImg from "./assets/scenes/almacen-revision.jpg";
-import obradorEquipoImg from "./assets/scenes/obrador-equipo.jpg";
-import tiendaIlustradaImg from "./assets/tienda-ilustrada.jpg";
+import albaMostradorImg from "./assets/scenes/alba-mostrador.webp";
+import revisionPrecioImg from "./assets/scenes/revision-precio.webp";
+import almacenRevisionImg from "./assets/scenes/almacen-revision.webp";
+import obradorEquipoImg from "./assets/scenes/obrador-equipo.webp";
+import tiendaIlustradaImg from "./assets/tienda-ilustrada.webp";
 
 type Step = "prepare" | "investigate" | "review" | "correction" | "conclusion";
 const ACT_PULSE: Record<number, string> = {

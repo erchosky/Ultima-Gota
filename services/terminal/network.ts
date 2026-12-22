@@ -371,12 +371,6 @@ export function openSession(scenario: Scenario): Session {
   const m = buildMachine(scenario.world);
   return { net: scenario.net, stack: [{ m, cwd: m.home }], built: new Map() };
 }
-/** Terminal recién abierta: vuelve a la primera máquina. Los archivos descargados se conservan. */
-export function resetSession(s: Session) {
-  s.stack.length = 1;
-  s.stack[0].cwd = s.stack[0].m.home;
-  s.pending = s.remote = undefined;
-}
 export function promptOf(s: Session) {
   const p = s.pending;
   if (p?.kind === "ssh") return `${p.user}@${p.host}'s password:`;

@@ -21,9 +21,9 @@ import { senderPortrait } from "./senderPortraits";
 import { shopAudio } from "./world/sound";
 import type { Term } from "./GlossaryText";
 import type { ActionFeedback } from "./Workspace";
-import mostradorInicioImg from "./assets/scenes/mostrador-inicio.jpg";
-import albaMostradorImg from "./assets/scenes/alba-mostrador.jpg";
-import revisionPrecioImg from "./assets/scenes/revision-precio.jpg";
+import mostradorInicioImg from "./assets/scenes/mostrador-inicio.webp";
+import albaMostradorImg from "./assets/scenes/alba-mostrador.webp";
+import revisionPrecioImg from "./assets/scenes/revision-precio.webp";
 
 interface BeatMeta {
   short: string;

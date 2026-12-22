@@ -1,11 +1,11 @@
 import type { WorldRoomId, WorldSummary } from "../../../../shared/types";
 import type { NpcId } from "./portraits";
-import tiendaIlustradaUrl from "../assets/tienda-ilustrada.jpg";
-import almacenIlustradaUrl from "../assets/rooms/almacen-ilustrada.jpg";
-import obradorIlustradaUrl from "../assets/rooms/obrador-ilustrada.jpg";
-import plazaIlustradaUrl from "../assets/rooms/plaza-ilustrada.jpg";
-import barIlustradaUrl from "../assets/rooms/bar-ilustrada.jpg";
-import gestoriaIlustradaUrl from "../assets/rooms/gestoria-ilustrada.jpg";
+import tiendaIlustradaUrl from "../assets/tienda-ilustrada.webp";
+import almacenIlustradaUrl from "../assets/rooms/almacen-ilustrada.webp";
+import obradorIlustradaUrl from "../assets/rooms/obrador-ilustrada.webp";
+import plazaIlustradaUrl from "../assets/rooms/plaza-ilustrada.webp";
+import barIlustradaUrl from "../assets/rooms/bar-ilustrada.webp";
+import gestoriaIlustradaUrl from "../assets/rooms/gestoria-ilustrada.webp";
 
 export type InteractableId =
   | "lara"

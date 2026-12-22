@@ -24,12 +24,12 @@ import {
   npcPortraitUrl,
   portraitForSpeaker,
 } from "./world/portraits";
-import mostradorInicioImg from "./assets/scenes/mostrador-inicio.jpg";
-import albaMostradorImg from "./assets/scenes/alba-mostrador.jpg";
-import revisionPrecioImg from "./assets/scenes/revision-precio.jpg";
-import almacenRevisionImg from "./assets/scenes/almacen-revision.jpg";
-import obradorEquipoImg from "./assets/scenes/obrador-equipo.jpg";
-import gestoriaRevisionImg from "./assets/scenes/gestoria-revision.jpg";
+import mostradorInicioImg from "./assets/scenes/mostrador-inicio.webp";
+import albaMostradorImg from "./assets/scenes/alba-mostrador.webp";
+import revisionPrecioImg from "./assets/scenes/revision-precio.webp";
+import almacenRevisionImg from "./assets/scenes/almacen-revision.webp";
+import obradorEquipoImg from "./assets/scenes/obrador-equipo.webp";
+import gestoriaRevisionImg from "./assets/scenes/gestoria-revision.webp";
 import { shopAudio } from "./world/sound";
 import "./shop-preview.css";
 
